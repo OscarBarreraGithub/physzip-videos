@@ -174,6 +174,10 @@ ask what is missing and what is dull.
 
 ### 9. Take the feedback
 
+When the person says the film missed the point, answer that concern in the conversation. State the
+paper’s question, why it matters, and what the experiment establishes. Give them a chance to judge
+that premise before another render. If they ask to stop, stop production.
+
 Fix the problem first. If the person has to repeat a correction, or you discover a useful troubleshooting
 step, ask at a natural stopping point: “May I keep a short private Markdown note about what I got wrong
 and what to try next time? It stays on this device.”

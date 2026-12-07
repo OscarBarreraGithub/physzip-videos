@@ -11,8 +11,19 @@ the same lines in several voices:
 
     ./video audition NAME --lines 1-3 phonon:Russell phonon:Maeve kokoro:af_heart
 
-If a voice sounds flat, change the voice. If it sounds slow, shorten the pauses (`pace`) before raising
-the speed. A voice pushed beyond its natural speed sounds rushed.
+During an audition, try another voice if the first one sounds flat. If it sounds slow, try shorter
+pauses before raising the speed.
+
+## Matching an approved performance
+
+Use the recording the person chose as the reference. Reuse the take when the words still fit and time
+the pictures to it. For new words, check the speaker sample and model, the performance direction, how
+much text was recorded in one take, pacing and pauses, and any tone processing. A continuous read gives
+the speaker a chance to carry a thought across sentences. Cutting each sentence separately can change
+that phrasing even with the same speaker and speed setting.
+
+If the person hears a difference, compare those settings with the approved take and tell them what
+changed. A pronunciation check can confirm the words. The listener judges the delivery.
 
 ## The two listening checks
 
