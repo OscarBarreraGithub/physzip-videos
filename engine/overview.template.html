@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{NAME}}</title>
-<meta name="description" content="A coding agent turns an arXiv paper into a narrated video, tailored to your level or made as popular science of your own work. It is open source, and each correction a physicist shares improves every later video.">
+<meta name="description" content="Your coding agent turns an arXiv paper into a five-minute narrated video, tailored to your level or made as popular science of your own work.">
 <style>
-/* The base is the default page of phys.zip (physzip.com/templates/page.html). */
+/* The base is the default page of phys.zip (physzip.com/templates/page.html), set in one centred column. */
 :root {
   color-scheme: light;
   --ink: #181a1d;
@@ -20,7 +20,7 @@
   --card: min(22rem, 76vw);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 112.5%;
-  line-height: 1.45;
+  line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   color: var(--ink);
@@ -33,15 +33,13 @@ body { margin: 0; overflow-wrap: break-word; background: #fff; color: var(--ink)
 a { color: var(--link); text-underline-offset: .12em; }
 a:visited { color: #573c70; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-h1, h2, h3, p { margin: 0 0 .65rem; }
-h1, h2, h3 { line-height: 1.18; }
-h1, h2 { color: var(--heading); }
+h1, h2, p { margin: 0 0 .8rem; }
+h1, h2 { line-height: 1.18; color: var(--heading); }
 h1 { font-size: calc(4rem / 3); }
 h2 { font-size: var(--text-section); }
-h3 { font-size: 1rem; }
 main { padding-block: 1.5rem 2rem; }
 .metadata { font-size: var(--text-small); color: var(--muted); }
-.field-section, .field-footer { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: .85rem; }
+.field-section, .field-footer { border-top: 1px solid var(--rule); margin-top: 1.6rem; padding-top: 1rem; }
 button { font: inherit; font-size: var(--text-small); cursor: pointer; border: 1px solid #858a90; border-radius: 2px; background: #fff; color: var(--ink); padding: .2rem .55rem; }
 button:hover:not(:disabled) { background: var(--tint); }
 button:disabled { cursor: default; color: #a3a8ae; border-color: var(--rule); }
@@ -54,24 +52,8 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .demo video, .style video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
 .demo figcaption, .style figcaption { padding-top: .4rem; }
 
-/* a label on the left and its text on the right */
-.pairs { margin: .5rem 0 .8rem; border-top: 1px solid #e3e5e8; }
-.pairs > div { padding-block: .4rem; border-bottom: 1px solid #e3e5e8; }
-.pairs dt { font-weight: bold; color: var(--heading); }
-.pairs dd { margin: 0; }
-@media (min-width: 42em) {
-  .pairs > div { display: grid; grid-template-columns: 11.5rem 1fr; gap: 1.25rem; }
-}
-
-/* the steps */
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-.steps > li { counter-increment: step; margin-top: 1.25rem; }
-.steps > li:first-child { margin-top: .9rem; }
-.steps h3::before { content: counter(step) ". "; }
-
-/* the strip of styles */
-.strip-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; margin: .9rem 0 .5rem; }
-.strip-head b { color: var(--heading); }
+/* the strip of styles, and the voices */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: 1rem 0 .5rem; }
 .strip { position: relative; }
 .wheel { display: flex; gap: 1.1rem; overflow-x: scroll; scroll-snap-type: x proximity; padding-bottom: .7rem; }
 .wheel::-webkit-scrollbar { height: .65rem; }
@@ -86,77 +68,39 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 #next { right: .4rem; }
 .strip::after { content: ""; position: absolute; top: 0; right: 0; bottom: 1.4rem; width: min(3.5rem, 7vw); pointer-events: none; background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff); }
 .strip.at-end::after { display: none; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: 1rem 0 .4rem; }
-.row b { color: var(--heading); margin-inline-end: .2rem; }
 </style>
 </head>
 <body>
 <main class="frame">
-<article class="written-page">
+<article>
   <h1>{{NAME}}</h1>
-  <p>Give a coding agent an arXiv paper, and it makes a narrated video of about five minutes. You can tailor the video to your level to learn a new paper quickly, or make a popular-science video of your own work. The repository is open source, and each correction a physicist shares improves every later video.</p>
-  <p>Paste this into Claude Code or another coding agent.</p>
+  <p>Your coding agent turns an arXiv paper into a five-minute narrated video. Tailor it to your level to learn a new paper quickly, or make a popular-science video of your own work. Paste this into Claude Code or another agent.</p>
   <div class="prompt"><code id="prompt">Use {{LINK}} to make a video about...</code><button id="copy" type="button">Copy</button></div>
   {{DEMO}}
 
   <section class="field-section" id="learns">
     <h2>It learns from the physicists who use it</h2>
-    <p>When a video gets something wrong, you tell your agent, and it writes the correction down. With your OK the correction goes to the shared repository, where it is reviewed. After that, every physicist's agent starts from it.</p>
-    <p>One physicist says how Weyl is pronounced, and every later video says it correctly. The same goes for a step of a derivation that was skipped, a diagram that was drawn wrongly, or the reason a result matters to people in your subfield.</p>
-    <p>An agent working alone repeats its mistakes in every video. This one keeps what physicists have taught it, and it gets better each time someone shares a correction.</p>
+    <p>When a video gets something wrong, you tell your agent. With your OK the correction is shared on <a href="https://github.com/{{GITHUB}}">GitHub</a> and reviewed, and from then on every physicist's agent uses it. One physicist corrects how Weyl is pronounced, and every later video says it correctly.</p>
+    <p>Checks, voices, animation styles and drawing tools are shared in the same way. If agents draw the diagrams of your subfield badly, you can add a tool that draws them well, and they improve in everyone's videos. One can imagine doing the same for plots.</p>
   </section>
 
   <section class="field-section" id="how">
     <h2>How it works</h2>
-    <ol class="steps">
-      <li>
-        <h3>You say who the video is for</h3>
-        <dl class="pairs">{{LEVELS}}</dl>
-        <p>Or tell the agent who you are, and it tailors the video to your background.</p>
-      </li>
-      <li>
-        <h3>The agent writes the script</h3>
-        <p>The script follows the paper's own order and motivation and does not invent a story. A second agent then reads it against the paper and answers these checks. Anyone can add a check.</p>
-        <dl class="pairs">{{CHECKS}}</dl>
-      </li>
-      <li>
-        <h3>The agent makes the video</h3>
-        <p>It narrates the script, and a listening check tests how every physics name and term is pronounced. Then it draws the pictures in the style you choose.</p>
-        <div class="strip-head"><b>Animation styles</b><span class="metadata" id="count" aria-live="polite"></span><span class="metadata">Scroll sideways or use the arrows.</span></div>
-        <div class="strip" id="strip">
-          <button type="button" id="prev" aria-label="Previous style">&larr;</button>
-          <div class="wheel" id="wheel" tabindex="0" aria-label="Animation styles">{{STYLES}}</div>
-          <button type="button" id="next" aria-label="Next style">&rarr;</button>
-        </div>
-        <div class="row" id="voices"><b>Voices</b>{{VOICES}}</div>
-        <p class="metadata">{{VOICECREDIT}}</p>
-      </li>
-      <li>
-        <h3>You say what to change</h3>
-        <p>The first cut is a draft. Tell the agent what is missing, wrong or dull, and it revises the video. It keeps your remarks for your next video.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="field-section" id="tools">
-    <h2>Add a style or a drawing tool</h2>
-    <p>A style is the look of a video. A drawing tool tells the agent how to draw one kind of picture well, such as a Feynman diagram, a Penrose diagram, or an equation whose terms light up one at a time. Anyone can make either and share it.</p>
-    <p>Agents draw the pictures of some subfields badly. If the pictures of yours come out wrong, you can write the tool once, and they come out right in everyone's videos.</p>
-    <p>One can imagine doing the same for plots, with a shared tool for an exclusion plot or a phase diagram that every agent then uses.</p>
-  </section>
-
-  <section class="field-section" id="own">
-    <h2>A popular-science video of your own paper</h2>
-    <p>Tell the agent the paper is yours and ask for a general audience. It asks what you want people to take away, drafts an outline, and edits the script with you until it says what you mean. The result is a video of your own work that someone with no training in physics can follow.</p>
-  </section>
-
-  <section class="field-section" id="contribute">
-    <h2>Contribute</h2>
-    <p>You can share a lesson from a video you made, a pronunciation, a check, a style, a drawing tool, a voice, or your paper with its script. The agent shows you what it would send, and nothing is sent without your yes. It goes in as a <a href="https://github.com/{{GITHUB}}/issues/new/choose">GitHub issue</a> and is reviewed before it joins the repository.</p>
+    <p>You say who the video is for, whether a general audience, a physicist outside the subfield, one inside it, or someone who already has the idea. You can also say who you are and have the video tailored to you.</p>
+    <p>The agent writes a script that follows the paper, and a second agent checks it against the paper. A listening check tests how each physics term is pronounced. The video is drawn in the style you choose and read in the voice you choose.</p>
+    <div class="row"><span class="metadata">Styles</span><span class="metadata" id="count" aria-live="polite"></span><span class="metadata">Scroll sideways or use the arrows.</span></div>
+    <div class="strip" id="strip">
+      <button type="button" id="prev" aria-label="Previous style">&larr;</button>
+      <div class="wheel" id="wheel" tabindex="0" aria-label="Animation styles">{{STYLES}}</div>
+      <button type="button" id="next" aria-label="Next style">&rarr;</button>
+    </div>
+    <div class="row" id="voices"><span class="metadata">Voices</span>{{VOICES}}</div>
+    <p class="metadata">{{VOICECREDIT}}</p>
+    <p>If the paper is yours, say so. The agent drafts an outline and edits the script with you, and you get a popular-science video of your own work.</p>
   </section>
 
   <footer class="field-footer">
-    <p class="metadata">The code is at <a href="https://github.com/{{GITHUB}}">https://github.com/{{GITHUB}}</a>. An agent that was given this page fetches that repository and follows its AGENTS.md. MIT licence. Credits are in the repository.</p>
+    <p class="metadata">The code and the credits are at <a href="https://github.com/{{GITHUB}}">https://github.com/{{GITHUB}}</a>, under the MIT licence. An agent given this page fetches that repository and follows its AGENTS.md.</p>
   </footer>
 </article>
 </main>
@@ -184,7 +128,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
     const i = end ? cards.length : Math.round(wheel.scrollLeft / step()) + 1;
     const shown = Math.max(1, Math.floor((wheel.clientWidth + 8) / step()));
     const first = end ? Math.max(1, cards.length - shown + 1) : i;
-    $("count").textContent = shown > 1 ? `${first} to ${Math.min(cards.length, first + shown - 1)} of ${cards.length}` : `${first} of ${cards.length}`;
+    $("count").textContent = shown > 1 ? `${first} to ${Math.min(cards.length, first + shown - 1)} of ${cards.length}.` : `${first} of ${cards.length}.`;
     $("prev").disabled = wheel.scrollLeft < 4;
     $("next").disabled = end;
     $("strip").classList.toggle("at-end", end);

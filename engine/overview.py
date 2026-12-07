@@ -2,9 +2,9 @@
 
 Usage: PY -I engine/overview.py [OUT.html]        (./video overview)
 
-The page is one file with the style clips and the voice clips inside it. It is built from
-guide/levels.json, checks/, styles/ and voices/, so a new check, style or voice appears on the page when
-this is run again. contribute.json holds its name and the link that goes into the prompt.
+The page is one file with the style clips and the voice clips inside it. It is built from styles/ and
+voices/, so a new style or voice appears on the page when this is run again. contribute.json holds its
+name and the link that goes into the prompt.
 
 physzip/ is the folder phys.zip shows when this repository is connected as a zip. The page plays
 physzip/demo.mp4 under the prompt when that file is there.
@@ -19,7 +19,6 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import review  # noqa: E402
 import styles as styles_mod  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,13 +46,6 @@ def demo():
 
 def main():
     cfg = json.loads((ROOT / "contribute.json").read_text())
-    levels = json.loads((ROOT / "guide" / "levels.json").read_text())
-    lv = "".join(f'<div><dt>{e(v["name"])}</dt><dd>{e(v["wants"])}</dd></div>' for v in levels.values())
-    cks = ""
-    for cid, title, text in review.checks(None):
-        m = re.search(r"Pass when (.+?)\s*$", text.strip(), re.S)
-        line = re.sub(r"\s+", " ", m.group(1)) if m else title
-        cks += f"<div><dt>{e(title)}</dt><dd>{e(line[:1].upper() + line[1:])}</dd></div>"
     sts, n = "", 0
     for i, s in enumerate(styles_mod.all_styles()):
         clip = s["home"] / "preview.mp4"
@@ -65,8 +57,8 @@ def main():
         look = re.split(r"[:.]", s["summary"])[0].strip() + "."
         others = ", ".join(f'<a href="{e(c["url"])}">{e(c["who"])}</a>' if c.get("url") else e(c["who"]) for c in s.get("credit", []) if c["who"] != "this repository")
         sts += (f'<figure class="style"><video muted loop playsinline preload="auto" src="{uri(clip, "video/mp4")}" aria-label="{e(s["name"])} style, three second clip"></video>'
-                f'<figcaption><b>{e(s["name"])}</b>' + (" (default)" if i == 0 else "") + (" (experimental)" if s.get("status", "").startswith("Experimental") else "")
-                + f'<p>{e(look)}</p>' + (f'<p class="metadata">Built on {others}</p>' if others else "") + '</figcaption></figure>')
+                f'<figcaption>{e(s["name"])}' + (" (default)" if i == 0 else "") + (" (experimental)" if s.get("status", "").startswith("Experimental") else "")
+                + f'. {e(look)}' + (f'<p class="metadata">Built on {others}</p>' if others else "") + '</figcaption></figure>')
     book = json.loads((ROOT / "voices" / "voices.json").read_text())
     vs, made = "", []
     for v in book["voices"]:
@@ -79,7 +71,7 @@ def main():
         if credit not in made:
             made.append(credit)
     page = (ROOT / "engine" / "overview.template.html").read_text()
-    for k, v in {"DEMO": demo(), "LEVELS": lv, "CHECKS": cks, "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer.", "GITHUB": cfg["github"],
+    for k, v in {"DEMO": demo(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer.", "GITHUB": cfg["github"],
                  "NAME": e(cfg["name"]), "LINK": e(cfg.get("page") or "https://github.com/" + cfg["github"])}.items():
         page = page.replace("{{" + k + "}}", v)
     out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "physzip" / "index.html"
