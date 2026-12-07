@@ -19,6 +19,9 @@ that opens the issue already filled in, and you press Submit.
 
     ./video contribute send contributions/FILE.md --user-said-yes
 
+A contribution is reviewed before it goes into the repository. A maintainer reads each issue, and a
+pronunciation is checked against its source before it joins the shared list.
+
 ## What to contribute
 
 **A lesson.** One remark about a video and the rule it suggests: "the script used a term two lines before
@@ -40,6 +43,11 @@ for come from knowing the real motivation.
 
 **A style or a voice.** These carry files, so they come as a pull request. styles/README.md and
 voices/README.md say what a folder or an entry needs. Name the source and its licence in the credit.
+
+**A drawing technique.** A way to draw one kind of picture well: a diagram your subfield uses, or a kind
+of plot. It is a few sentences and one short example on a page in `skills/`, with code where the drawing
+needs it. Every agent reads those pages, so one good technique improves that picture in everyone's
+videos. skills/README.md says what a page needs.
 
 **A fix to a tool.** A false alarm from the linter, the audit or the listening check is worth reporting
 with the sentence that caused it.

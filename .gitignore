@@ -23,5 +23,7 @@ contributions/
 styles/*/.venv
 # the motion graphics style: the page is a source; what it loads is copied in on every run
 !**/hyperframes/index.html
+# the page phys.zip shows
+!/physzip/index.html
 **/hyperframes/lib/
 .hyperframes/

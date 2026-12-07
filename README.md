@@ -10,7 +10,8 @@ It reads the paper, asks who the video is for, writes a script that follows the 
 check the script against the paper, narrates it, checks the pronunciation by listening, draws the
 animation, and gives you an mp4 of about five minutes with a transcript.
 
-[overview.html](overview.html) is the one-page tour, with a clip of each animation style and each voice.
+[physzip/index.html](physzip/index.html) is the one-page tour, with a clip of each animation style and each voice.
+It is the page phys.zip shows for this repository.
 
 It is made for theoretical high-energy physics and maintained by the people who use it. It draws
 equations with single terms lit up, Feynman diagrams, Penrose diagrams, and the paper's own figures with

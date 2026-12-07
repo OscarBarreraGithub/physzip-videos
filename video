@@ -97,7 +97,7 @@ case "$cmd" in
   contribute                 what you could share with everyone; prepares it, sends nothing
   contribute sounds NAME     prepare the pronunciations a video added, for the shared list (voices/lexicon.json)
   contribute send FILE --user-said-yes     opens a GitHub issue, only after the person has read it and said yes
-  overview                   build overview.html from the guides, checks, styles and voices
+  overview                   build physzip/index.html from the guides, checks, styles and voices
 
   status NAME                which gates have passed for the files as they are now
   report NAME                write out/REPORT.md, the hand-over note to complete
