@@ -21,5 +21,5 @@ The overview page plays a smaller copy of `out/demo.mp4`. Make the copy and buil
       physzip/demo.mp4
     ./video overview
 
-Then copy `physzip/index.html` and `physzip/demo.mp4` to the `physzip-videos-page` repository, which is
-what phys.zip shows.
+Commit the rebuilt `physzip/index.html` and `physzip/demo.mp4` together. When the commit reaches
+`main`, [physics.mp4](https://phys.zip/video) serves both files from this repository.

@@ -46,8 +46,8 @@ place, on a machine with a GPU:
    that it needs a GPU. Use one of the model's stock voices.
 4. `./video voices ID` makes the clip and checks it. Then `./video audition NAME phonon:Russell ENGINE:VOICE`
    reads the same lines of a video in both, to compare on physics sentences.
-5. `./video overview` puts the voice on the page. Copy `physzip/index.html` to the `physzip-videos-page`
-   repository, which is what phys.zip shows.
+5. Run `./video overview` and commit the rebuilt `physzip/index.html` with the voice changes.
+   [physics.mp4](https://phys.zip/video) serves the page from this repository’s `main` branch.
 
 ### The first place: Higgs Audio v2, smart voice
 
