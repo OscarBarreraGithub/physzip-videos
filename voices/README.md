@@ -31,8 +31,8 @@ Only voices whose licence allows this use, and never a clone of a real person's 
 
 Every voice above runs on a CPU, and that stays the default. `"planned"` in `voices.json` holds two
 places for voices from larger models that need a GPU. The overview page shows each as a button with no
-clip and says below the row that a GPU is required. Nobody has chosen the two models yet. To fill a place,
-on a machine with a GPU:
+clip and says below the row that a GPU is required. The first is chosen and described below. The second is open. To fill a
+place, on a machine with a GPU:
 
 1. Run `./setup.sh` and `./video selftest` first, so the CPU voices and the checks work there.
 2. Wrap the model as a class in `engine/tts.py` beside `Pocket`, and add it to `ENGINES`. The class takes
@@ -45,3 +45,19 @@ on a machine with a GPU:
    reads the same lines of a video in both, to compare on physics sentences.
 5. `./video overview` puts the voice on the page. Copy `physzip/index.html` to the `physzip-videos-page`
    repository, which is what phys.zip shows.
+
+### The first place: Higgs Audio v2, smart voice
+
+- The weights are `bosonai/higgs-audio-v2-generation-3B-base` with the tokenizer
+  `bosonai/higgs-audio-v2-tokenizer`. The code and its usage notes (`README_V2.md`) are at
+  https://github.com/boson-ai/higgs-audio. Its authors recommend a GPU with 24 GB of memory.
+- In smart voice mode no reference audio is given, and the model chooses a voice from the text. The engine
+  here reads one sentence at a time, so each sentence could come out in a different voice. Make four smart
+  voice takes of one paragraph of physics, let the person choose one by ear, keep that take in
+  `voices/refs/`, and give it as the reference audio for every sentence. The reference is the model's own
+  output, so it is nobody's real voice.
+- The code is under Apache 2.0. The weights are under the Boson Higgs Audio 2 Community License, which is
+  built on the Meta Llama 3 Community License. Read the `LICENSE` in the model repository before adding the
+  voice. It asks a project that uses the model to show a credit line that it gives word for word. Put that
+  line in the credits of the main `README.md`, and show it to the person first.
+- Higgs Audio v3 has a research and non-commercial licence. Stay on v2.

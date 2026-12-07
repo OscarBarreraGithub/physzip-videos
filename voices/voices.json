@@ -24,7 +24,8 @@
   "planned": [
     {
       "name": "TBD",
-      "needs": "GPU"
+      "needs": "GPU",
+      "model": "Higgs Audio v2, smart voice (voices/README.md)"
     },
     {
       "name": "TBD",
