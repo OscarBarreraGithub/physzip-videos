@@ -13,8 +13,9 @@ that only they can give, and then make it easy for them.
 4. Run `./video selftest`. It builds a one-minute example and every check has to pass.
 5. Say one sentence when it is done: "The tools are ready." Then go on with the video.
 
-Do not ask permission for any of this. Everything `./setup.sh` installs stays inside this folder,
-apart from `uv` in the person's home folder and downloaded voice models in the usual cache folder.
+Do not ask permission for any of this. What `./setup.sh` installs stays inside this folder, apart from
+`uv`, the voice models and a copy of the Chromium browser, which go into the usual cache folders in the
+person's home folder. Nothing is installed system-wide.
 
 A style other than the default needs one more command the first time, `./video styles setup ID`.
 Run it when the person picks that style.

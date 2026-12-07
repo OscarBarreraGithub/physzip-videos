@@ -87,6 +87,7 @@ case "$cmd" in
   preview NAME               write index.html for watching in a browser with the narration
 
   styles                     the animation styles, with their credits (styles/)
+  styles setup ID            install the tool a style needs (manim, hyperframes, whiteboard)
   styles preview [ID]        make the three-second preview clip of each style again
   voices [ID]                make and check the sample clip of each voice (voices/)
   lessons                    what earlier videos taught: read before writing a script
