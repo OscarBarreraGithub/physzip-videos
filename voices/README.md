@@ -34,7 +34,10 @@ places for voices from larger models that need a GPU. The overview page shows ea
 clip and says below the row that a GPU is required. The first is chosen and described below. The second is open. To fill a
 place, on a machine with a GPU:
 
-1. Run `./setup.sh` and `./video selftest` first, so the CPU voices and the checks work there.
+1. Run `./setup.sh` and `./video selftest` first, so the CPU voices and the checks work there. On Linux
+   `./setup.sh` installs the CPU build of PyTorch. Install the CUDA build of `torch` and `torchaudio` into
+   `.venv` afterwards, and confirm that `torch.cuda.is_available()` is true. If the compute nodes have no
+   internet, download the weights on a login node first.
 2. Wrap the model as a class in `engine/tts.py` beside `Pocket`, and add it to `ENGINES`. The class takes
    `(voice, speed)`, sets `self.sr`, and `say(text)` returns mono float32 samples. Import the model's
    package inside `__init__`, so a computer with no GPU still runs every other voice. List the package in
