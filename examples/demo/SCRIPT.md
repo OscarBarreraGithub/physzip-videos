@@ -31,4 +31,4 @@ Source: the physics.mp4 project page, README.md, AGENTS.md and CONTRIBUTING.md.
 
 ## Notes
 
-The Feynman and Penrose diagrams share a film frame. The QED equation is an illustrative example. The opening request uses arXiv:1905.08255. The marked left panel of Figure 4 comes from G. Penington’s paper. The correction to Weyl is an example of an entry reviewed for the shared pronunciation list.
+The Feynman and Penrose diagrams share a film frame. The QED equation is an illustrative example. The opening request uses arXiv:1905.08255 beside the original PDF preview. The marked left panel of Figure 4 comes from G. Penington’s paper. The correction to Weyl is an example of an entry reviewed for the shared pronunciation list.

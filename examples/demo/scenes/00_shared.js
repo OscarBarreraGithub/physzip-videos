@@ -2,11 +2,11 @@
 // The page that pours and the film strip are drawn on the canvas directly.
 STYLE.label = false;
 STYLE.sectionCounter = false;
-const demoArxiv = 'arXiv:1905.08255';
+asset('page', 'paper/page-01.png');
 asset('fig4', 'paper/figures/fig4_left.png');
 
 // ---------- the paper's first page ----------
-function demoPage(x, y, w, alpha, im) {
+function demoPage(x, y, w, alpha, im = ASSETS.page.img) {
   const h = w * (im.naturalHeight || im.height) / (im.naturalWidth || im.width);
   if (alpha <= 0.002) return h;
   ctx.save(); ctx.globalAlpha *= alpha;
@@ -17,7 +17,7 @@ function demoPage(x, y, w, alpha, im) {
 }
 // The page pouring into the point (tx, ty). It is cut into columns; the columns nearest the point leave first,
 // narrow as they travel and ripple on the way. tau runs from 0 (the whole page) to 1 (all of it has gone in).
-function demoPour(x, y, w, tx, ty, tau, t, im) {
+function demoPour(x, y, w, tx, ty, tau, t, im = ASSETS.page.img) {
   const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, h = w * ih / iw, N = 320, K = 1.15;
   const X = [], Y0 = [], Y1 = [];
   for (let i = 0; i <= N; i++) {
@@ -33,25 +33,17 @@ function demoPour(x, y, w, tx, ty, tau, t, im) {
   }
 }
 // a page with bars for its lines, which stands for any paper
-const demoSheets = new Map();
-function demoSheet(identifier = '') {
-  if (demoSheets.has(identifier)) return demoSheets.get(identifier);
+var demoSheetC = null;
+function demoSheet() {
+  if (demoSheetC) return demoSheetC;
   const c = document.createElement('canvas'); c.width = 460; c.height = 650;
   const g = c.getContext('2d'), bar = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   bar(0, 0, 460, 650, '#fff');
-  if (identifier) {
-    g.fillStyle = '#252525';
-    g.font = '34px "JetBrains Mono", monospace';
-    g.textAlign = 'center';
-    g.fillText(identifier, c.width / 2, 106);
-  } else {
-    bar(70, 60, 320, 16, '#333'); bar(125, 88, 210, 16, '#333');
-    bar(175, 126, 110, 8, '#888');
-  }
+  bar(70, 60, 320, 16, '#333'); bar(125, 88, 210, 16, '#333');                                 // the title
+  bar(175, 126, 110, 8, '#888');                                                               // the author
   for (let i = 0; i < 7; i++) bar(84, 166 + i * 15, i === 6 ? 180 : 292, 6, '#999');           // the abstract
   for (let i = 0; i < 22; i++) bar(48, 298 + i * 15, i % 7 === 6 ? 230 : 364, 6, '#aaa');      // the text
-  demoSheets.set(identifier, c);
-  return c;
+  return demoSheetC = c;
 }
 // drops that leave the page with the columns and fall into the same point
 function demoDrops(x, y, w, h, tx, ty, tau) {

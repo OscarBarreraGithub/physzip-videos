@@ -83,7 +83,7 @@
     box(lerp(150, 330 - 64, m), lerp(486, 560 - 64, m), lerp(900, 128, m), lerp(176, 128, m),
         { r: lerp(18, 64, m), stroke: m > 0 ? COL.cyan : COL.line, fill: COL.card, alpha: 1 - seg(t, end1 + hold + 0.35, end1 + hold + 0.6), lw: 2 });
     const ta = 1 - seg(m, 0, 0.25), F = mono(32), cwd = textW('M', F);
-    const l1 = 'Use https://phys.zip/video', l2 = 'to make a video about ' + demoArxiv;
+    const l1 = 'Use https://phys.zip/video', l2 = 'to make a video about arXiv:1905.08255';
     const n1 = Math.floor(l1.length * seg(t, tGive + 0.05, tPaper));
     const n2 = Math.floor(l2.length * seg(t, tPaper, tNarrated));
     const s1 = l1.slice(0, n1);
@@ -93,8 +93,8 @@
 
     // ----- beat 2: the page pours into the agent -----
     const PX = 1200, PY = 196, PW = 500, PH = PW * 1170 / 827;
-    if (tau <= 0) demoPage(PX, PY, PW, 1, demoSheet(demoArxiv));
-    else if (tau < 1) { demoPour(PX, PY, PW, ox + 30, oy, tau, t, demoSheet(demoArxiv)); demoDrops(PX, PY, PW, PH, ox, oy, tau); }
+    if (tau <= 0) demoPage(PX, PY, PW, 1);
+    else if (tau < 1) { demoPour(PX, PY, PW, ox + 30, oy, tau, t); demoDrops(PX, PY, PW, PH, ox, oy, tau); }
     // beat 6, drawn here so that it goes in under the agent: the viewer's own paper
     const QX = 115, QY = 262, QW = 230, QH = QW * 650 / 460, qA = appear(t, tBased - 0.15, 0.3);   // above the agent, so that it falls straight in
     if (tau2 <= 0) demoPage(QX, QY, QW, qA, demoSheet());
