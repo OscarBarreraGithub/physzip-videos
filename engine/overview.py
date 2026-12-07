@@ -42,7 +42,7 @@ def demo():
         poster = uri(still, "image/jpeg")
     return ('<figure class="demo"><video controls playsinline preload="metadata" src="demo.mp4" '
             f'poster="{poster}" aria-label="A short video about this repository"></video>'
-            '<figcaption class="metadata">Under a minute on what it does. An AI agent made this video with the repository, and the voice is synthetic.</figcaption></figure>')
+            '<figcaption class="metadata">Made entirely by Fable 5.2 using this repository.</figcaption></figure>')
 
 
 def main():
