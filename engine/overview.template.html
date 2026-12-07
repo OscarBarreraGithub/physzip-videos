@@ -74,13 +74,13 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 <main class="frame">
 <article>
   <h1>{{NAME}}</h1>
-  <p>Your coding agent turns an arXiv paper into a five-minute narrated video. Tailor it to your level to learn a new paper quickly, or make a popular-science video of your own work. Paste this into Claude Code or another agent.</p>
+  <p>Your coding agent turns an arXiv paper into a five-minute narrated video. Tailor it to your level to learn a new paper quickly, or make a popular-science video of your own work. Give this to a capable agent:</p>
   <div class="prompt"><code id="prompt">Use {{LINK}} to make a video about...</code><button id="copy" type="button">Copy</button></div>
   {{DEMO}}
 
   <section class="field-section" id="learns">
     <h2>It learns from the physicists who use it</h2>
-    <p>When a video gets something wrong, you tell your agent. With your OK the correction is shared on <a href="https://github.com/{{GITHUB}}">GitHub</a> and reviewed, and from then on every physicist's agent uses it. One physicist corrects how Weyl is pronounced, and every later video says it correctly.</p>
+    <p>An agent on its own repeats the same mistakes in every video, and each of us corrects them separately. This repository collects those corrections. When you point out an error, your agent records it and, with your permission, submits it on <a href="https://github.com/{{GITHUB}}">GitHub</a>, where it is reviewed before it is accepted. Once one physicist has corrected the pronunciation of Weyl, for example, every later video pronounces it correctly.</p>
     <p>Checks, voices, animation styles and drawing tools are shared in the same way. If agents draw the diagrams of your subfield badly, you can add a tool that draws them well, and they improve in everyone's videos. One can imagine doing the same for plots.</p>
   </section>
 
