@@ -1,6 +1,7 @@
 // Helpers for the demo. The diagrams, the equation and the figure use the functions of engine/lib.js.
 // The page that pours and the film strip are drawn on the canvas directly.
-STYLE.label = false;   // this short video shows no section label at the top left
+STYLE.label = false;
+STYLE.sectionCounter = false;
 asset('page', 'paper/page-01.png');
 asset('fig4', 'paper/figures/fig4_left.png');
 
@@ -222,6 +223,26 @@ function framePenrose(p, w, look) { inLook(look, () => {
   note('horizon', h0[0] - 24, h0[1] + 16, seg(p, 0.62, 0.75) * w, { align: 'right', color: COL.cyan, size: 27 });
   note('future null infinity', (i0[0] + ip[0]) / 2 + 36, (i0[1] + ip[1]) / 2 - 16, seg(p, 0.22, 0.34) * w, { size: 27, color: bold ? COL.ink : COL.dim });
 }); }
+// Two examples share one frame as the narrator names the drawings.
+function frameDiagramPair(feynman, penrose, labels) {
+  function half(left, background, foreground, name, meaning, progress, draw, scale, centerX, centerY) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(left, 0, 480, 540); ctx.clip();
+    ctx.fillStyle = background; ctx.fillRect(left, 0, 480, 540);
+    ctx.save();
+    ctx.translate(left + 240 - scale * centerX, 278 - scale * centerY);
+    ctx.scale(scale, scale);
+    draw(progress, 0);
+    ctx.restore();
+    kicker(name, left + 240, 78, labels, foreground, 'center', 36);
+    text(meaning, left + 240, 501, serif(33), foreground, labels, 'center');
+    ctx.restore();
+  }
+  half(0, LOOKS.whiteboard.bg, LOOKS.whiteboard.col.ink, 'FEYNMAN', 'Particle interactions', feynman,
+    p => frameFeynman(p, 0, 'whiteboard'), 0.63, 480, 295);
+  half(480, LOOKS.manim.bg, LOOKS.manim.col.ink, 'PENROSE', 'Where light can travel', penrose,
+    p => framePenrose(p, 0, 'manim'), 0.70, 540, 265);
+}
 // an equation with its terms lit one after the other (a: the equation, l1 and l2: the two terms)
 function frameEquation(a, l1, l2, w) {
   const X = 480, Y = 230, S = 56;
@@ -246,7 +267,7 @@ function frameFigure(a, wipe, ring, lab, w, look) { inLook(look, () => {
     return;
   }
   [['QUANTUM EXTREMAL', 318], ['SURFACE', 162]].forEach(([s, bw], i) => {
-    box(600, y + 82 + i * 60, bw, 50, { r: 25, stroke: null, fill: COL.ink, alpha: la });
+    box(600, y + 82 + i * 60, bw, 50, { r: 25, stroke: null, fill: COL.ink, alpha: la * w });
     text(s, 600 + bw / 2, y + 116 + i * 60, caps(26, 700), '#f1ece2', la * w, 'center', 1.5);
   });
 }); }

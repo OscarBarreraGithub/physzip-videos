@@ -1,15 +1,15 @@
 {
   "title": "physics.mp4",
   "authors": "",
-  "source": "this repository: README.md and AGENTS.md",
+  "source": "physics.mp4 project page at https://physzip.com/video (intro), README.md, AGENTS.md and CONTRIBUTING.md (repository workflow)",
   "mode": "reader",
   "level": "a",
-  "viewer": "A physicist who uses a coding agent and has not seen this repository. This is a forty-second introduction to the repository itself and has no paper behind it, so judge its claims against README.md and AGENTS.md in the repository root.",
-  "minutes": 0.6,
+  "viewer": "A physicist who uses a coding agent. This demonstration explains the repository itself. Its sources are the README, AGENTS.md and CONTRIBUTING.md.",
+  "minutes": 0.9,
   "style": "slate",
   "voice": "phonon:Russell",
-  "speed": 0.9,
-  "pace": "relaxed",
+  "speed": 1,
+  "pace": "brisk",
   "say": {
     "*": [
       [
@@ -32,12 +32,16 @@
   },
   "ipa": {
     "narrates": [
-      "nɚɹˈeɪts",
-      "nˈæɹeɪts"
+      "n\u025a\u0279\u02c8e\u026ats",
+      "n\u02c8\u00e6\u0279e\u026ats"
     ],
     "physicist": [
-      "fˈɪzɪsˌɪst",
-      "fˈɪzɪsˌɪs"
+      "f\u02c8\u026az\u026as\u02cc\u026ast",
+      "f\u02c8\u026az\u026as\u02cc\u026as"
+    ],
+    "narrated": [
+      "n\u025a\u0279\u02c8e\u026a\u027e\u1d7bd",
+      "n\u02c8\u00e6\u0279e\u026a\u027e\u1d7bd"
     ]
   },
   "heard": [],

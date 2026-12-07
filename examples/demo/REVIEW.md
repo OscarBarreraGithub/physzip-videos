@@ -1,56 +1,49 @@
 # Review
 
-Script: c4a5bdd2e2e2
+Script: eafc4176df30
 Reviewer: second agent
-Round: 6
+Round: 1
 
 ## assumed-background
 
 Verdict: pass
 
-The narration changed in one place since the last round. 5.2 now opens with "For example" and ends "how Weyl is pronounced", where the last review quotes "how Weyl is said". I went through each term again at its first use. "Script" is introduced in 2.1 before 4.1 uses it. "Listening check" is explained in 4.1 by what it tests, and "pronunciation" in 4.1 comes before "pronounced" in 5.2. Coding agent, repository, arXiv number, second agent, "contribute", "open-source" and "reviewed" are this viewer's own, because the viewer uses a coding agent and knows how a public repository takes a change. Feynman diagram, Penrose diagram and Weyl are a physicist's own. 3.1 names the two diagrams as things that are drawn, and no later sentence depends on them. "Expertise level", "general-audience" and "popular science" in 6.1 are plain words. The step from one physicist's correction to every later video rests on 5.1, which puts the fix into the repository that 1.1 hands to every agent. No sentence explains what this viewer already has.
+At 3.1 the two diagrams appear with labels that tell an outside physicist what each depicts, particle interactions and where light can travel. The viewer can follow 5.1–5.3 knowing only that Weyl is a name whose pronunciation can be corrected.
 
 ## lost-in-the-cutting
 
 Verdict: pass
 
-I read every join again. 2.1 and 3.1 continue 1.1 with "It". 4.1 follows 3.1 as the checks on what was made, and 5.1 follows 4.1 as what you can do when a video is wrong all the same. 5.2 now opens with "For example", so the join from 5.1 to 5.2 is stated, and beat 5 is one idea with its instance. The last review said that nothing told the viewer who reviews a fix or against what. The repository now says it (CONTRIBUTING.md lines 21 to 22, quoted under true-to-the-paper), and 5.1 is no more certain than that line. The README has changed since the last round, and its line numbers have moved. Its step between a wrong video and a shared fix now reads: "your agent can ask to keep a short private note. You decide separately whether to share a de-personalized lesson." ("What to expect", lines 27 to 28). The script leaves out the private note. I did not count it, because "you can contribute" in 5.1 keeps the choice with the person and the note is not needed to follow 5.2. The join from 5.2 to 6.1 has no link, as before, and 6.1 is still the closing sentence that turns to the viewer. 6.1 still names two uses in one beat, and I read them as one idea with two instances, as the earlier reviews did. The loss of the README's expectation is counted under what-the-paper-did and true-to-the-paper.
-
-Could not judge: whether the picture can show 5.1 and 5.2 in one beat, both halves of 6.1, and each of the four pictures named in 3.1 for long enough to be recognised. I did not see the frames.
-
-Could not judge: whether the narration fits about 0.6 minutes. I count 119 words, where the last review counted 117, and I did not hear the audio. No finding in this review asks for more narration, and one of them would remove a word.
+The examples in 3.1 give the viewer things the agent can draw, and 4.2 identifies which parts of production are checked. The listening check leads straight into the Weyl example, where 5.2–5.4 carry one correction from submission through review to its use in another video.
 
 ## what-the-paper-did
 
-Verdict: fix
+Verdict: pass
 
-- script: Still not fixed. What the repository does is in 1.1, 2.1 and 3.1. What sets it apart is in 4.1, 5.1 and 5.2. 5.2 and 6.1 each give a consequence, something the viewer can now do. The take-away in 6.1 is still incomplete, and the same one of the five questions cannot be answered. I kept the five questions of the earlier rounds so that the rounds can be compared. Four are answered: what you give the agent and what comes back (1.1, 2.1), what it can draw (3.1), what checks the work before you see it (4.1), and what happens to a correction you share (5.1, 5.2). The fifth is "How good is the first video, and what do you do with it?". The README answers it under "What to expect", first paragraph (now lines 23 to 25): "A video made in one pass will be informative. It may not be entertaining, and it is likely to miss what makes the result interesting, as distinct from what the result is. You will have to go back and forth with the agent to get something good." 5.1 is about a mistake and its remedy is a contribution to the repository. The README's expectation is about a first video that is informative and misses what is interesting, and its remedy is the back and forth with the agent. Neither the narration nor the notes changed for this finding since the last round. The notes still say only that the draft sentence left with the old line 6 at the person's request. They do not say that the expectation is on screen with 6.1, or that the person was told what the new sentence drops and chose to leave it out. What to change: as before, show the README's expectation on screen with 6.1, which adds no narration and leaves the person's sentence as they gave it, or record in the notes that the person was asked and said no. This is round 6 and the finding has not moved. AGENTS.md step 4 (lines 118 to 119) says: "After three rounds, findings that remain go into the report for the person." If the writer will not change the frame or the notes, the finding belongs in that report and not in another round. One change answers this finding and the first one under true-to-the-paper.
+The agent turns the paper into a narrated, illustrated video (1.1, 2.1–3.1). An accepted pronunciation correction can improve other users’ videos (5.2–5.4), and the viewer can use the tool for personal study or public explanation (6.1).
+
+| Viewer question | Answer from the video |
+|---|---|
+| What does the agent read? | The paper (2.1). |
+| What can it do with an existing figure? | Point to a detail (3.1). |
+| Who checks the script? | A second agent compares it with the paper (4.2). |
+| When can other users benefit from a correction? | After review and acceptance into the shared repository (5.3–5.4). |
+| Who chooses the audience? | The user can select their own expertise level or a general audience (6.1). |
 
 ## follows-the-paper
 
 Verdict: pass
 
-I compared the order with the README as it now stands. The request is lines 5 to 7 and beat 1. The pipeline is lines 9 to 11 and 2.1. What it draws is lines 17 to 19 and 3.1. The two checks are "How a video is made", steps 2 and 3 (lines 37 to 42), and 4.1. The README also names the checks in the pipeline sentence, before the drawing. The script follows the later place, and the notes give the reason for it. The matter of beat 5 is the README's own: the second paragraph of "What to expect" (lines 27 to 29) and the section "What you can add" (lines 50 to 61), which comes after the steps in the README as beat 5 comes after the checks. The README now has "You decide separately whether to share a de-personalized lesson" (line 28), and 5.1 has "you can contribute". I read that as the same act, and "can" keeps the README's consent. "For example" in 5.2 is a link the repository makes: CONTRIBUTING.md lists a pronunciation under "What to contribute" (line 31), and the link from one correction to every video is its own, "so one correction fixes the word for everyone" (line 32). 6.1 still stands last, where the README has the level in step 1 (lines 33 to 35) and the author's own paper in lines 47 to 48, both before "What you can add". I did not count it, for the reasons the earlier reviews gave: it is said as a use and not as a step, and nothing from 2.1 to 5.2 depends on the level. The purpose link in 6.1, from tailoring to learning "quickly", is not one the README makes, and it is counted under true-to-the-paper. There is no hook or history from outside, the opening promises nothing the README does not deliver, and no sentence has the README or its authors do the next thing.
+The opening uses the request made on the project page, and 2.1–4.2 group the README’s script, illustrations, and checks by what the viewer sees and how it was checked. The script does not give those illustrative examples as an execution sequence, and 6.1 returns to the two uses in the project introduction.
 
 ## true-to-the-paper
 
-Verdict: fix
+Verdict: pass
 
-- 6.1: Still not fixed. The sentence says that you can "quickly learn new papers" and "create general-audience popular science videos", and no condition travels with it. The README states one under "What to expect", first paragraph (now lines 23 to 25): "A video made in one pass will be informative. It may not be entertaining, and it is likely to miss what makes the result interesting, as distinct from what the result is. You will have to go back and forth with the agent to get something good." AGENTS.md has the same under "What to say before you start" (lines 49 to 51): "It will probably be dull, and it will probably miss what makes the result interesting", and "The first cut is a draft to react to." This is a less favourable result that the source reports and the script leaves out. A popular science video is the case where a dull first cut counts most. Neither the narration of 6.1 nor the notes changed for this finding since the last round. What to change: put the condition on screen with 6.1, which adds no narration and leaves the person's sentence as they gave it, or record in the notes that the person was asked and wants the sentence to stand without it. After six rounds this belongs in the report for the person (AGENTS.md lines 118 to 119) if neither is done.
-- 6.1: Still not fixed. "quickly" has no source. The README gives the length of the video, "an mp4 of about five minutes" (line 11). For the making it says "You will have to go back and forth with the agent to get something good" (lines 24 to 25), and AGENTS.md step 0 gives "about ten minutes the first time" for the setup alone (lines 59 to 60). The last two reviews asked the writer to put the word to the person and record the answer. The notes still say that line 6 is the person's wording, and they record no answer about this word. What to change: drop the word or tie it to the five minutes, or record the person's answer in the notes. The same line of AGENTS.md applies: if the word stands unasked, the finding goes into the report for the person.
-
-The finding on 5.1 from the last round is dealt with, by the second of the two ways that review offered. The repository now states the review. CONTRIBUTING.md, under "How to send" (lines 21 to 22), says: "A contribution is reviewed before it goes into the repository. A maintainer reviews the proposal, and a pronunciation is checked against its source before it joins the shared list." AGENTS.md step 10 (line 186) has a lesson go to the inbox "for later public wiki review". So "where it is reviewed" is the source's claim for a lesson and for the pronunciation of 5.2, and 5.1 says it no more strongly than the source. Two parts of that finding were about the notes and are not done. The note on line 5 still gives the older account, that "a pull request has to pass the self-test and is reviewed", and does not give lines 21 to 22. The header and the first note still name only README.md and AGENTS.md as the source. A viewer sees neither, so I did not count them. The writer should still correct them, because the brief sends the next reader to README.md and AGENTS.md alone, and the review of a pronunciation is stated only in CONTRIBUTING.md.
-
-The rest holds. 1.1 to 4.1 say what README lines 5 to 19 and steps 2 and 3 say, with no number and no claim made stronger. "Open-source" in 5.1 rests on "MIT licence for the code and the text of this repository" (README line 90). "If a video gets something wrong" rests on CONTRIBUTING.md line 3: "someone makes a video, sees what is wrong with it, and writes that down." 5.2 rests on AGENTS.md step 6 (line 139), "Physics names and terms are held to the shared list in `voices/lexicon.json`", and on CONTRIBUTING.md lines 31 to 32: "every video's voice is held to it, so one correction fixes the word for everyone." `voices/lexicon.json` line 124 has "weyl" with the sounds of "vile". Both halves of 6.1 other than the two findings are in the sources: the levels are "How a video is made", step 1 (README lines 33 to 35), "popular science" for the general audience is AGENTS.md step 2 (line 86), and your own work is README lines 47 to 48.
-
-Could not judge: whether the README's expectation is already on screen with 6.1. The notes name what is on screen with 1.1 and 3.1 and say nothing of 6.1, and I did not see the frames.
-
-Could not judge: which name is on the frame with 1.1. The notes say that the repository's name is on screen and do not say which name. README line 1 now reads "physics.mp4", the address in line 7 ends in "physzip-videos", and the heading of the script still reads "phys.zip Videos". I did not see the frames. If the frame shows a name the README no longer uses, the viewer will look for a repository that is not called that, so the writer should check the frame against README line 1.
-
-Could not judge: that the field is in fact on the frame with 1.1. The notes say so, and I did not see the frames.
+The project page’s introduction supplies the duration and scope in 1.1, including “any physics paper” and “five-minute narrated video”. The README’s “How a video is made” supports both checks in 4.2, and CONTRIBUTING.md, “How to send”, says a pronunciation is “checked against its source before it joins the shared list”, matching the condition in 5.3–5.4.
 
 ## in-order
 
 Verdict: pass
 
-I read from 1.1 with a list of what the viewer has been given. 1.1 to 4.1 use only what is on the list, as before. 5.1 uses "a video" from 2.1 and "the repository" from 1.1, and its other words are this viewer's own. 5.2 uses "how Weyl is pronounced", which rests on "pronunciation" in 4.1, and its "For example" points back to 5.1 and to nothing later. The general sentence comes first and the example second. 6.1 uses "the videos" from 2.1 and the papers of 1.1 and 2.1. It comes back to the video after the checks and the correction, and it adds a use and not a step that an earlier beat needed. No sentence promises something for later, and the opening states no conclusion.
+The opening screen introduces the repository and example paper before the agent reads the paper in 2.1. The script exists when the second reader checks it in 4.2, and the listening check precedes the Weyl correction and its reuse in 5.1–5.4.

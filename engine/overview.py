@@ -51,7 +51,7 @@ def demo():
     return ('<figure class="demo"><div class="player"><video controls playsinline preload="none" src="demo.mp4" '
             f'poster="{poster}" aria-label="A short video about this repository"></video>'
             f'<button type="button" id="play" hidden><span>Play the video ({secs} seconds)</span></button></div>'
-            '<figcaption class="metadata">Made entirely by Fable 5.2 using this repository.</figcaption></figure>')
+            '<figcaption class="metadata">Made with this repository. Narrated with Higgs Audio v2.</figcaption></figure>')
 
 
 def cloud():
