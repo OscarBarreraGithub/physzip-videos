@@ -28,9 +28,11 @@ function draw(t) {
     const s0 = SECS[i].start, s1 = i + 1 < SECS.length ? SECS[i + 1].start : DUR;
     const a = (i === 0 ? 1 : seg(t, s0 - 0.2, s0 + 0.6)) * (1 - seg(t, s1 - 0.9, s1 - 0.4));
     if (a > 0) {
-      text(SECS[i].title.toUpperCase(), 120, 96, caps(15), COL.dim, a * 0.85, 'left', 3);
+      if (STYLE.label) {   // a scene file sets STYLE.label = false for a video that shows no section labels
+        text(SECS[i].title.toUpperCase(), 120, 96, caps(15), COL.dim, a * 0.85, 'left', 3);
+        ctx.save(); ctx.globalAlpha = a * 0.5; ctx.fillStyle = COL.cyan; ctx.fillRect(120, 108, 28, 2); ctx.restore();
+      }
       text(String(i + 1).padStart(2, '0') + ' / ' + String(SECS.length).padStart(2, '0'), 1800, 96, caps(13), COL.faint, a * 0.9, 'right', 2);
-      ctx.save(); ctx.globalAlpha = a * 0.5; ctx.fillStyle = COL.cyan; ctx.fillRect(120, 108, 28, 2); ctx.restore();
     }
   }
   AUDIT.chrome = false;

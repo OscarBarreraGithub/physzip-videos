@@ -104,13 +104,16 @@ def main():
         credit = f'<a href="{e(v["url"])}">{e(v["model"])}</a> by {e(v["by"])}'
         if credit not in made:
             made.append(credit)
+    held = [v["name"] for v in book.get("planned", [])]       # places held for voices that are not built yet
+    vs += "".join(f'<button type="button" class="tbd" aria-pressed="false">{e(x)}</button>' for x in held)
+    needs = f" GPU required for {' and '.join(e(x) for x in held)}." if held else ""
     page = (ROOT / "engine" / "overview.template.html").read_text()
-    for k, v in {"IDEA": idea(cfg.get("contact", "")), "DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer.", "GITHUB": cfg["github"],
+    for k, v in {"IDEA": idea(cfg.get("contact", "")), "DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer." + needs, "GITHUB": cfg["github"],
                  "NAME": e(cfg["name"]), "LINK": e(link), "SHORT": e(re.sub(r"^https?://", "", link))}.items():
         page = page.replace("{{" + k + "}}", v)
     out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "physzip" / "index.html"
     out.write_text(page)
-    print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB): {n} styles, {vs.count('<button')} voices")
+    print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB): {n} styles, {vs.count('data-src')} voices, {len(held)} held")
 
 
 if __name__ == "__main__":

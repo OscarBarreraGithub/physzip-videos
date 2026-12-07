@@ -45,6 +45,7 @@ button { font: inherit; font-size: var(--text-small); cursor: pointer; border: 1
 button:hover:not(:disabled) { background: var(--tint); }
 button:disabled { cursor: default; color: #a3a8ae; border-color: var(--rule); }
 button[aria-pressed="true"] { background: var(--heading); border-color: var(--heading); color: #fff; }
+button.tbd[aria-pressed="true"] { background: #fff5c2; border-color: #858a90; color: var(--ink); }
 
 /* the prompt and the demo */
 .prompt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .2rem 0 1rem; padding: .7rem .85rem; border: 1px solid var(--rule); border-inline-start: 3px solid var(--link); background: var(--tint); }
@@ -85,7 +86,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 #next { right: .4rem; }
 .strip::after { content: ""; position: absolute; top: 0; right: 0; bottom: 1.4rem; width: clamp(1.5rem, 6%, 3.5rem); pointer-events: none; background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff); }
 .strip.at-end::after { display: none; }
-.shot { margin: 1rem 0 0; max-width: 28rem; }
+.shot { margin: 1rem 0 0; max-width: 15rem; }
 .shot img { display: block; width: 100%; height: auto; outline: 1px solid var(--rule); }
 .strip { container-type: inline-size; }
 .two > section + section { border-top: 1px solid var(--rule); margin-top: 1.6rem; padding-top: 1rem; }
@@ -97,7 +98,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
   .top, .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
   .top { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
   .two > section + section { border-top: 0; margin-top: 0; padding-top: 0; }
-  .two .shot { margin-top: .2rem; max-width: 34rem; }
+  .two .shot { margin-top: .2rem; }
 }
 </style>
 </head>
@@ -143,7 +144,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
   <section class="field-section two" id="tip">
     <div>
     <h2>Pro tip</h2>
-    <p>If you have a ChatGPT or Claude subscription, you can ask your agent to configure a cloud environment with the tools from phys.zip/video.</p>
+    <p>If you have a ChatGPT or Claude subscription, you can ask your agent to configure a cloud environment with the tools from {{SHORT}}.</p>
     <p>If you then set a daily morning automation for your agent to fetch two or three interesting papers, you can bundle this with automatic video generation entirely on the cloud. You could have daily fifteen-minute overviews of relevant papers as you drink your morning coffee.</p>
     </div>
     {{CLOUD}}
@@ -234,7 +235,8 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
   player.onended = stop;
   document.querySelectorAll("#voices button").forEach(b => b.onclick = () => {
     const same = on === b; player.pause(); stop(); if (same) return;
-    player.src = b.dataset.src; player.play().catch(() => {}); on = b; b.setAttribute("aria-pressed", "true");
+    on = b; b.setAttribute("aria-pressed", "true");
+    if (b.dataset.src) { player.src = b.dataset.src; player.play().catch(() => {}); }
   });
 })();
 </script>

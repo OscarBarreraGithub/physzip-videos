@@ -1,7 +1,7 @@
 # Voices
 
 `voices.json` lists the voices offered by default. Each has a clip in `clips/` that says "This is the
-NAME voice from phys dot zip slash videos". Set `"voice"` in a video's `video.json` to the `voice` field
+NAME voice from phys dot zip slash video". Set `"voice"` in a video's `video.json` to the `voice` field
 of the one you want, for example `"phonon:Maeve"`.
 
 All of them run on a CPU with no account. The models are Phonon 31M by Gradium and Kokoro-82M by hexgrad,
@@ -26,3 +26,22 @@ every later video. `./video contribute sounds NAME` prepares the entries a video
 
 A voice from a new engine also needs a small class in `engine/tts.py` and its package in `requirements.txt`.
 Only voices whose licence allows this use, and never a clone of a real person's voice without their consent.
+
+## GPU voices
+
+Every voice above runs on a CPU, and that stays the default. `"planned"` in `voices.json` holds two
+places for voices from larger models that need a GPU. The overview page shows each as a button with no
+clip and says below the row that a GPU is required. Nobody has chosen the two models yet. To fill a place,
+on a machine with a GPU:
+
+1. Run `./setup.sh` and `./video selftest` first, so the CPU voices and the checks work there.
+2. Wrap the model as a class in `engine/tts.py` beside `Pocket`, and add it to `ENGINES`. The class takes
+   `(voice, speed)`, sets `self.sr`, and `say(text)` returns mono float32 samples. Import the model's
+   package inside `__init__`, so a computer with no GPU still runs every other voice. List the package in
+   a new `requirements-gpu.txt`, not in `requirements.txt`.
+3. Move the entry from `"planned"` to `"voices"`, with the fields in "Adding a voice". Say in `about`
+   that it needs a GPU. Use one of the model's stock voices.
+4. `./video voices ID` makes the clip and checks it. Then `./video audition NAME phonon:Russell ENGINE:VOICE`
+   reads the same lines of a video in both, to compare on physics sentences.
+5. `./video overview` puts the voice on the page. Copy `physzip/index.html` to the `physzip-videos-page`
+   repository, which is what phys.zip shows.

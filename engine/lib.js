@@ -24,7 +24,7 @@ const COL = {
 // What a style may change (styles/NAME/style.js runs right after this file): the palette in COL, the three font
 // stacks, these knobs, and any drawing function, by assigning a new one to its name.
 // COL.cyan is the first accent (what is being pointed at); COL.orange is the second (the result, what matters most).
-const STYLE = { name: 'slate', glow: 1, vignette: 0.5, noteScale: 1.3, kicker: 24, frameStart: null, overlay: null };
+const STYLE = { name: 'slate', glow: 1, vignette: 0.5, noteScale: 1.3, kicker: 24, frameStart: null, overlay: null, label: true };
 // The fonts in engine/fonts come first, so a video is laid out the same on every machine.
 let SERIF = 'Newsreader, "Iowan Old Style", Georgia, serif';
 let SANS = 'Figtree, "Avenir Next", "Helvetica Neue", Helvetica, sans-serif';

@@ -1,5 +1,5 @@
 {
-  "line": "This is the {name} voice from phys dot zip slash videos.",
+  "line": "This is the {name} voice from phys dot zip slash video.",
   "say": [
     [
       "phys dot zip slash",
@@ -21,6 +21,16 @@
     ]
   ],
   "default": "russell",
+  "planned": [
+    {
+      "name": "TBD",
+      "needs": "GPU"
+    },
+    {
+      "name": "TBD",
+      "needs": "GPU"
+    }
+  ],
   "voices": [
     {
       "id": "russell",
@@ -33,9 +43,9 @@
       "by": "Gradium",
       "url": "https://huggingface.co/gradium/phonon-31m-en",
       "licence": "Apache-2.0",
-      "seconds": 3.6,
+      "seconds": 3.5,
       "checked": true,
-      "wpm": 206
+      "wpm": 214
     },
     {
       "id": "miles",
@@ -48,9 +58,9 @@
       "by": "Gradium",
       "url": "https://huggingface.co/gradium/phonon-31m-en",
       "licence": "Apache-2.0",
-      "seconds": 3.8,
+      "seconds": 3.7,
       "checked": true,
-      "wpm": 191
+      "wpm": 199
     },
     {
       "id": "maeve",
@@ -63,9 +73,9 @@
       "by": "Gradium",
       "url": "https://huggingface.co/gradium/phonon-31m-en",
       "licence": "Apache-2.0",
-      "seconds": 3.8,
+      "seconds": 3.6,
       "checked": true,
-      "wpm": 195
+      "wpm": 203
     },
     {
       "id": "heart",
@@ -80,7 +90,7 @@
       "licence": "Apache-2.0",
       "seconds": 3.6,
       "checked": true,
-      "wpm": 204
+      "wpm": 209
     },
     {
       "id": "george",
@@ -95,7 +105,7 @@
       "licence": "Apache-2.0",
       "seconds": 4.3,
       "checked": true,
-      "wpm": 167
+      "wpm": 171
     }
   ]
 }
