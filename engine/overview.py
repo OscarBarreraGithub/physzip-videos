@@ -42,8 +42,12 @@ def demo():
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "3.6", "-i", str(clip), "-frames:v", "1",
                         "-vf", "scale=1280:-2", "-q:v", "5", str(still)], check=True)
         poster = uri(still, "image/jpeg")
-    return ('<figure class="demo"><video controls playsinline preload="none" src="demo.mp4" '
+    secs = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
+                                      capture_output=True, text=True, check=True).stdout))
+    # The button is shown by the page's script, which also hides the browser's own controls until the video plays.
+    return ('<figure class="demo"><div class="player"><video controls playsinline preload="none" src="demo.mp4" '
             f'poster="{poster}" aria-label="A short video about this repository"></video>'
+            f'<button type="button" id="play" hidden><span>Play the video ({secs} seconds)</span></button></div>'
             '<figcaption class="metadata">Made entirely by Fable 5.2 using this repository.</figcaption></figure>')
 
 

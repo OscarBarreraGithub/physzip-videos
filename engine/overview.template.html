@@ -51,6 +51,12 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .prompt code { flex: 1 1 18rem; min-width: 0; font: .92rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; }
 .demo { margin: 0; }
 .demo video, .style video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
+.player { position: relative; }
+.player button, .player button:hover:not(:disabled) { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; cursor: pointer; }
+.player span { display: flex; align-items: center; gap: .6rem; padding: .6rem 1.15rem; border-radius: 2rem; color: #fff; background: rgba(0, 0, 0, .74); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+.player span::before { content: ""; border-style: solid; border-width: .5rem 0 .5rem .82rem; border-color: transparent transparent transparent #fff; }
+.player .told span::before { display: none; }
+.player button:hover span { background: rgba(0, 0, 0, .9); }
 .demo figcaption, .style figcaption, .shot figcaption { padding-top: .4rem; }
 
 /* the strip of styles, and the voices */
@@ -152,6 +158,21 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
     $("copy").textContent = ok ? "Copied" : "Selected. Now copy.";
     setTimeout(() => $("copy").textContent = "Copy", 2200);
   };
+
+  // the demo: one clear button, and a word on what is happening until the video plays
+  const film = document.querySelector(".demo video"), play = $("play");
+  if (film && play) {
+    const say = t => { play.firstChild.textContent = t; play.classList.add("told"); };
+    let wait;
+    film.controls = false; play.hidden = false;
+    play.onclick = () => {
+      clearTimeout(wait); wait = setTimeout(() => say("Loading the video…"), 300);
+      if (film.error) film.load();
+      film.play().catch(e => { if (e.name !== "AbortError") film.dispatchEvent(new Event("error")); });
+    };
+    film.addEventListener("playing", () => { clearTimeout(wait); play.hidden = true; film.controls = true; });
+    film.addEventListener("error", () => { clearTimeout(wait); say("The video did not load. Press to try again."); });
+  }
 
   // styles: the arrows move one clip, the count follows, and a clip plays only while it is in view
   const wheel = $("wheel"), cards = [...wheel.querySelectorAll(".style")];
