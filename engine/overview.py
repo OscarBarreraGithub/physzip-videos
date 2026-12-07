@@ -50,8 +50,19 @@ def demo():
             'Made entirely by Fable 5.2 using this repository.</figcaption></figure>')
 
 
+def cloud():
+    """The screenshot of a cloud environment for the tip at the end of the page."""
+    shot = ROOT / "engine" / "overview.cloud.png"
+    if not shot.exists():
+        return ""
+    return (f'<figure class="shot"><img src="{uri(shot, "image/png")}" width="1022" height="832" '
+            'alt="The settings of a cloud environment named physzip-videos, with the repository attached to it">'
+            '<figcaption class="metadata">A cloud environment with the repository attached.</figcaption></figure>')
+
+
 def main():
     cfg = json.loads((ROOT / "contribute.json").read_text())
+    link = cfg.get("page") or "https://github.com/" + cfg["github"]
     sts, n = "", 0
     for i, s in enumerate(styles_mod.all_styles()):
         clip = s["home"] / "preview.mp4"
@@ -76,8 +87,8 @@ def main():
         if credit not in made:
             made.append(credit)
     page = (ROOT / "engine" / "overview.template.html").read_text()
-    for k, v in {"DEMO": demo(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer.", "GITHUB": cfg["github"],
-                 "NAME": e(cfg["name"]), "LINK": e(cfg.get("page") or "https://github.com/" + cfg["github"])}.items():
+    for k, v in {"DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer.", "GITHUB": cfg["github"],
+                 "NAME": e(cfg["name"]), "LINK": e(link), "SHORT": e(re.sub(r"^https?://", "", link))}.items():
         page = page.replace("{{" + k + "}}", v)
     out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "physzip" / "index.html"
     out.write_text(page)

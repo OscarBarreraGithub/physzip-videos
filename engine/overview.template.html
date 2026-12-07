@@ -55,7 +55,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .demo .still::before { content: ""; position: absolute; left: 50%; top: 50%; width: 4.4rem; height: 4.4rem; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
 .demo .still::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-38%, -50%); border-style: solid; border-width: .85rem 0 .85rem 1.4rem; border-color: transparent transparent transparent #fff; }
 .demo .still:hover::before { background: rgba(0, 0, 0, .8); }
-.demo figcaption, .style figcaption { padding-top: .4rem; }
+.demo figcaption, .style figcaption, .shot figcaption { padding-top: .4rem; }
 
 /* the strip of styles, and the voices */
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: 1rem 0 .5rem; }
@@ -71,8 +71,8 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .strip > button:disabled { display: none; }
 #prev { left: .4rem; }
 #next { right: .4rem; }
-.strip::after { content: ""; position: absolute; top: 0; right: 0; bottom: 1.4rem; width: min(3.5rem, 7vw); pointer-events: none; background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff); }
-.strip.at-end::after { display: none; }
+.shot { margin: 1rem 0 0; max-width: 28rem; }
+.shot img { display: block; width: 100%; height: auto; outline: 1px solid var(--rule); }
 </style>
 </head>
 <body>
@@ -101,6 +101,13 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
     </div>
     <div class="row" id="voices"><span class="metadata">Voices</span>{{VOICES}}</div>
     <p class="metadata">{{VOICECREDIT}}</p>
+  </section>
+
+  <section class="field-section" id="tip">
+    <h2>Pro tip</h2>
+    <p>If you have a ChatGPT or Claude subscription, you can ask your agent to configure a cloud environment with the tools from {{SHORT}}.</p>
+    <p>If you then set an automation for your agent to fetch two or three interesting papers every morning at a set time, you can bundle this with video generation. You can have your morning coffee with a 15-minute overview of three papers of the kind your agent has learned you like.</p>
+    {{CLOUD}}
   </section>
 
   <footer class="field-footer">
@@ -135,7 +142,6 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
     $("count").textContent = shown > 1 ? `${first} to ${Math.min(cards.length, first + shown - 1)} of ${cards.length}.` : `${first} of ${cards.length}.`;
     $("prev").disabled = wheel.scrollLeft < 4;
     $("next").disabled = end;
-    $("strip").classList.toggle("at-end", end);
   };
   $("prev").onclick = () => wheel.scrollBy({ left: -step(), behavior: "smooth" });
   $("next").onclick = () => wheel.scrollBy({ left: step(), behavior: "smooth" });
