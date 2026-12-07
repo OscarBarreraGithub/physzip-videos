@@ -39,17 +39,25 @@ def demo():
     clip = ROOT / "physzip" / "demo.mp4"
     if not clip.exists():
         return ""
+    probe = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "s:0", "-show_entries", "stream=index:format=duration",
+        "-of", "json", str(clip),
+    ]))
+    secs = round(float(probe["format"]["duration"]))
+    track = ""
     with tempfile.TemporaryDirectory() as tmp:
+        if probe.get("streams"):
+            captions = Path(tmp) / "demo.vtt"
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-map", "0:s:0", str(captions)], check=True)
+            track = f'<track kind="captions" srclang="en" label="English" src="{uri(captions, "text/vtt")}">'
         still = Path(tmp) / "still.jpg"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "3.6", "-i", str(clip), "-frames:v", "1",
                         "-vf", "scale=1280:-2", "-q:v", "5", str(still)], check=True)
         poster = uri(still, "image/jpeg")
-    secs = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
-                                      capture_output=True, text=True, check=True).stdout))
     # The button is shown by the page's script, which also hides the browser's own controls until the video plays.
     # On phys.zip the viewer adds its own play button after the video, and the script gives that one the label.
     return ('<figure class="demo"><div class="player"><video controls playsinline preload="none" src="demo.mp4" '
-            f'poster="{poster}" aria-label="A short video about this repository"></video>'
+            f'poster="{poster}" aria-label="A short video about this repository">{track}</video>'
             f'<button type="button" id="play" hidden><span>Play the video ({secs} seconds)</span></button></div>'
             '<figcaption class="metadata">Made with this repository. Narrated with Higgs Audio v2.</figcaption></figure>')
 
