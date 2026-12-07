@@ -154,10 +154,10 @@ def main():
     if cfg.get("level") not in ("a", "b", "c"):
         out.append(("ERROR", "video.json", 'no "level": ask the user whether the video is for level a, b or c (guide/1-background.md) and set it'))
     if cfg.get("mode") == "author":
-        for name, why in (("AUTHOR.md", "the author's answers"), ("OUTLINE.md", "the outline the author agreed to")):
+        for name, why in (("AUTHOR.md", "the author's answers are"), ("OUTLINE.md", "the outline the author agreed to is")):
             f = folder / name
             if not f.exists() or "TODO" in f.read_text():
-                out.append(("ERROR", name, f'the video is in author mode and {why} are not written down yet (guide/5-your-own-paper.md)'))
+                out.append(("ERROR", name, f'the video is in author mode and {why} not written down yet (guide/5-your-own-paper.md)'))
     for field in ("Audience:", "Source:"):
         if field not in header:
             out.append(("warn", "header", f'no "{field}" line in the header: say who the video is for and what it is based on'))

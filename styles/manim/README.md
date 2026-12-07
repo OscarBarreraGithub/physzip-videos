@@ -21,7 +21,8 @@ and `STYLE=manim ./video render pendulum`.
 
 ## Limits
 
-- The layout audit does not read Manim scenes. Overlapping or off-frame text shows only on the contact
-  sheets, so look at every sheet. The report says this.
+- The layout audit does not read Manim scenes. The adapter does one check of its own: text that reaches
+  past the edge of the frame stops the render, with the text and the time. Text that overlaps other text,
+  or that is too small, shows only on the contact sheets, so look at every sheet. The report says this.
 - If an animation runs past the next cue by more than 0.3 s, the render stops and names the cue.
 - It has been used for the example and for no full-length video yet.

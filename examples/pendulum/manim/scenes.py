@@ -145,7 +145,8 @@ class Video(Narrated):
         symbols = self.words("L is the length, g is the strength of gravity", [2.9, -0.95, 0], QUIET, 24)
         self.play(GrowArrow(g_arrow), FadeIn(l_gravity), FadeIn(symbols), run_time=0.4)
         self.at_word("5.2", "Weaker", lead=0.1)
-        weaker = self.words("weaker gravity gives a slower swing, as on the Moon", [2.9, -2.2, 0], SECOND, 28)
+        weaker = VGroup(self.words("weaker gravity gives a slower swing,", ORIGIN, SECOND, 28),
+                        self.words("as on the Moon", ORIGIN, SECOND, 28)).arrange(DOWN, buff=0.16).move_to([2.9, -2.3, 0])
         self.play(FadeIn(weaker, shift=UP * 0.15), run_time=0.3)
 
         # 6. A longer string, a slower swing. The square root: four times the length, twice the time.

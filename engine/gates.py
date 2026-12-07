@@ -105,7 +105,7 @@ def report(folder, rows):
             "- Nobody has listened to the narration. The checks compare words and sounds; they cannot judge whether the voice is pleasant, natural or well paced.",
             "- Nobody has watched the video in motion. The checks look at still frames.",
             *(["- The script was reviewed by the agent that wrote it, because no second agent could be started. That is a weaker review."] if "writer" in rev.get("reviewer", "") else []),
-            *([f"- The layout audit does not read the {style_cfg.get('name', style)} style. Text that overlaps or runs off the frame would only show on the contact sheets."] if style_cfg.get("engine", "canvas") != "canvas" else []),
+            *([f"- The layout audit does not read the {style_cfg.get('name', style)} style. Text that runs off the frame stops that style's render. Text that overlaps would only show on the contact sheets."] if style_cfg.get("engine", "canvas") != "canvas" else []),
             "<!-- Add: physics or maths you simplified and are unsure of, numbers you could not trace to the paper. -->", "",
             "## Weakest parts", "",
             "<!-- The two or three places you would improve first, by line number. -->", "",
