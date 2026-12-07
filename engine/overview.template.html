@@ -50,11 +50,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .prompt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .2rem 0 1rem; padding: .7rem .85rem; border: 1px solid var(--rule); border-inline-start: 3px solid var(--link); background: var(--tint); }
 .prompt code { flex: 1 1 18rem; min-width: 0; font: .92rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; }
 .demo { margin: 0; }
-.demo img, .style video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
-.demo .still { position: relative; display: block; }
-.demo .still::before { content: ""; position: absolute; left: 50%; top: 50%; width: 4.4rem; height: 4.4rem; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
-.demo .still::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-38%, -50%); border-style: solid; border-width: .85rem 0 .85rem 1.4rem; border-color: transparent transparent transparent #fff; }
-.demo .still:hover::before { background: rgba(0, 0, 0, .8); }
+.demo video, .style video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
 .demo figcaption, .style figcaption, .shot figcaption { padding-top: .4rem; }
 
 /* the strip of styles, and the voices */
