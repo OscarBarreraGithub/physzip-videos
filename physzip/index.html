@@ -53,10 +53,15 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .demo video, .style video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
 .player { position: relative; }
 .player button, .player button:hover:not(:disabled) { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; cursor: pointer; }
-.player span { display: flex; align-items: center; gap: .6rem; padding: .6rem 1.15rem; border-radius: 2rem; color: #fff; background: rgba(0, 0, 0, .74); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
-.player span::before { content: ""; border-style: solid; border-width: .5rem 0 .5rem .82rem; border-color: transparent transparent transparent #fff; }
+.player button span { display: flex; align-items: center; gap: .6rem; padding: .6rem 1.15rem; border-radius: 2rem; color: #fff; background: rgba(0, 0, 0, .74); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+.player button span::before { content: ""; border-style: solid; border-width: .5rem 0 .5rem .82rem; border-color: transparent transparent transparent #fff; }
 .player .told span::before { display: none; }
 .player button:hover span { background: rgba(0, 0, 0, .9); }
+.player button:disabled { cursor: default; }
+.player button:disabled span { display: none; }
+.player [role="status"]:not(:empty) { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); width: max-content; max-width: 92%; padding: .45rem 1rem; border-radius: 2rem; text-align: center; color: #fff; background: rgba(0, 0, 0, .74); }
+.player button:disabled + [role="status"]:not(:empty) { top: 50%; bottom: auto; transform: translate(-50%, -50%); padding: .6rem 1.15rem; }
+.player [role="status"] a { color: #fff; }
 .demo figcaption, .style figcaption, .shot figcaption { padding-top: .4rem; }
 
 /* the strip of styles, and the voices */
@@ -159,9 +164,14 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
     setTimeout(() => $("copy").textContent = "Copy", 2200);
   };
 
-  // the demo: one clear button, and a word on what is happening until the video plays
+  // the demo: one clear button, and a word on what is happening until the video plays.
+  // phys.zip's viewer takes the file out of the page and puts its own button after the video. That button
+  // fetches the file and starts the video, and a note after it reports progress, so it gets our label and
+  // our button goes. Anywhere else our button starts the video.
   const film = document.querySelector(".demo video"), play = $("play");
-  if (film && play) {
+  const theirs = film && film.parentNode.querySelector("button[data-physzip-play]");
+  if (theirs && play) { theirs.replaceChildren(play.firstElementChild); play.remove(); }
+  else if (film && play && film.getAttribute("src")) {
     const say = t => { play.firstChild.textContent = t; play.classList.add("told"); };
     let wait;
     film.controls = false; play.hidden = false;
