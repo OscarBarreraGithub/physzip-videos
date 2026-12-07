@@ -6,8 +6,11 @@ The page is one file with the style clips and the voice clips inside it. It is b
 voices/, so a new style or voice appears on the page when this is run again. contribute.json holds its
 name and the link that goes into the prompt.
 
-physzip/ is the folder phys.zip shows when this repository is connected as a zip. The page plays
-physzip/demo.mp4 under the prompt when that file is there.
+physzip/ is the folder phys.zip shows when this repository is connected as a zip. When physzip/demo.mp4
+is there, the page shows a still from it that links to the video. phys.zip puts a video that plays inside
+a page into every load of the page, and it fetches a linked one only when someone opens it. Read
+https://physzip.com/guide/artifact-style.md ("Video and first load") before changing how the page
+carries video.
 """
 import base64
 import html
@@ -30,7 +33,7 @@ def uri(path, mime):
 
 
 def demo():
-    """The player for demo.mp4, with a still from the video shown until it is played. Empty when there is no demo."""
+    """A still from demo.mp4 that links to the video. Empty when there is no demo."""
     clip = ROOT / "physzip" / "demo.mp4"
     if not clip.exists():
         return ""
@@ -39,9 +42,12 @@ def demo():
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "3.6", "-i", str(clip), "-frames:v", "1",
                         "-vf", "scale=1280:-2", "-q:v", "5", str(still)], check=True)
         poster = uri(still, "image/jpeg")
-    return ('<figure class="demo"><video controls playsinline preload="metadata" src="demo.mp4" '
-            f'poster="{poster}" aria-label="A short video about this repository"></video>'
-            '<figcaption class="metadata">Made entirely by Fable 5.2 using this repository.</figcaption></figure>')
+    secs = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
+                                      capture_output=True, text=True, check=True).stdout))
+    return ('<figure class="demo"><a class="still" href="demo.mp4" rel="enclosure">'
+            f'<img src="{poster}" width="1280" height="720" alt="Watch the video: the opening frame of a short video about this repository"></a>'
+            f'<figcaption class="metadata"><a href="demo.mp4" rel="enclosure">Watch the video</a> ({secs} seconds). '
+            'Made entirely by Fable 5.2 using this repository.</figcaption></figure>')
 
 
 def main():

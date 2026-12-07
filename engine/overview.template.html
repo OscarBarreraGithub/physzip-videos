@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="help" type="text/markdown" href="https://physzip.com/guide/artifact-style.md" title="Creating or reviewing a PhysZip page">
 <title>{{NAME}}</title>
 <meta name="description" content="Your coding agent turns an arXiv paper into a five-minute narrated video, tailored to your level or made as popular science of your own work.">
 <style>
@@ -49,7 +50,11 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .prompt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .2rem 0 1rem; padding: .7rem .85rem; border: 1px solid var(--rule); border-inline-start: 3px solid var(--link); background: var(--tint); }
 .prompt code { flex: 1 1 18rem; min-width: 0; font: .92rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; }
 .demo { margin: 0; }
-.demo video, .style video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
+.demo img, .style video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
+.demo .still { position: relative; display: block; }
+.demo .still::before { content: ""; position: absolute; left: 50%; top: 50%; width: 4.4rem; height: 4.4rem; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+.demo .still::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-38%, -50%); border-style: solid; border-width: .85rem 0 .85rem 1.4rem; border-color: transparent transparent transparent #fff; }
+.demo .still:hover::before { background: rgba(0, 0, 0, .8); }
 .demo figcaption, .style figcaption { padding-top: .4rem; }
 
 /* the strip of styles, and the voices */
@@ -79,14 +84,14 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
   {{DEMO}}
 
   <section class="field-section" id="learns">
-    <h2>It learns from the physicists who use it</h2>
-    <p>An agent on its own repeats the same mistakes in every video, and each of us corrects them separately. This repository collects those corrections. When you point out an error, your agent records it and, with your permission, submits it on <a href="https://github.com/{{GITHUB}}">GitHub</a>, where it is reviewed before it is accepted. Once one physicist has corrected the pronunciation of Weyl, for example, every later video pronounces it correctly.</p>
-    <p>Checks, voices, animation styles and drawing tools are shared in the same way. If agents draw the diagrams of your subfield badly, you can add a tool that draws them well, and they improve in everyone's videos. One can imagine doing the same for plots.</p>
+    <h2>Community-driven corrections</h2>
+    <p>Any video-making repository will have the same flaw. AI does not yet understand which parts of a paper make it interesting. If we all contribute how and when our agents mess up, the video generation will improve for everyone. When you point out an error, your agent records it and offers you the option to submit the mistake (never your prompts) on <a href="https://github.com/{{GITHUB}}">GitHub</a>. This can be a mispronunciation, a faulty animation, or a failure to understand the motivation in a paper.</p>
+    <p>Voices, animation styles and plotting tools are shared in the same way. If agents draw some particular class of diagrams poorly, you can vibe-code a tool that draws them well, and they'll improve in everyone's videos.</p>
   </section>
 
   <section class="field-section" id="how">
     <h2>How it works</h2>
-    <p>You say who the video is for, whether a general audience, a physicist outside the subfield, one inside it, or someone who already has the idea. You can also say who you are and have the video tailored to you.</p>
+    <p>You say who the video is for, whether a general audience, a physicist outside the subfield, one inside it, or someone looking for subtleties. You can also say who you are and have the video tailored to Claude's perception of how much you know (more on this soon).</p>
     <p>The agent writes a script that follows the paper, and a second agent checks it against the paper. A listening check tests how each physics term is pronounced. The video is drawn in the style you choose and read in the voice you choose.</p>
     <div class="row"><span class="metadata">Styles</span><span class="metadata" id="count" aria-live="polite"></span><span class="metadata">Scroll sideways or use the arrows.</span></div>
     <div class="strip" id="strip">

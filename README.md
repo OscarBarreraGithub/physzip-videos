@@ -11,7 +11,8 @@ check the script against the paper, narrates it, checks the pronunciation by lis
 animation, and gives you an mp4 of about five minutes with a transcript.
 
 [physzip/index.html](physzip/index.html) is the one-page tour, with a clip of each animation style and each voice.
-It is the page phys.zip shows for this repository.
+It is the page phys.zip shows for this repository. Before changing it, read
+phys.zip's guide for pages: https://physzip.com/guide/artifact-style.md
 
 It is made for theoretical high-energy physics and maintained by the people who use it. It draws
 equations with single terms lit up, Feynman diagrams, Penrose diagrams, and the paper's own figures with
