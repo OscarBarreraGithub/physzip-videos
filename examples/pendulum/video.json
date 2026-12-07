@@ -1,0 +1,21 @@
+{
+  "title": "Why a pendulum keeps time",
+  "authors": "",
+  "source": "textbook mechanics; the small example that ./video selftest builds",
+  "level": "a",
+  "viewer": "Someone who has seen a pendulum swing and has not studied physics. This example exists to test the tools and has no paper behind it, so judge it against textbook mechanics.",
+  "minutes": 1,
+  "style": "slate",
+  "voice": "phonon:Russell",
+  "speed": 1.0,
+  "pace": "tight",
+  "say": {
+    "*": [],
+    "phonon": [],
+    "kokoro": [],
+    "pocket": []
+  },
+  "ipa": {},
+  "heard": [],
+  "audit_allow": []
+}

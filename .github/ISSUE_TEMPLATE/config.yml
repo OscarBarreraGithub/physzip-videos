@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Send it privately instead
+    url: https://phys.zip/videos
+    about: The form on the overview page sends a contribution to PhysZip without making it public.

@@ -1,0 +1,17 @@
+{
+  "title": "",
+  "authors": "",
+  "source": "",
+  "mode": "reader",
+  "level": "",
+  "viewer": "",
+  "minutes": 5,
+  "style": "slate",
+  "voice": "phonon:Russell",
+  "speed": 1.0,
+  "pace": "tight",
+  "say": { "*": [], "phonon": [], "kokoro": [], "pocket": [] },
+  "ipa": {},
+  "heard": [],
+  "audit_allow": []
+}

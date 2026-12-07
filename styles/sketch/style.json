@@ -1,0 +1,13 @@
+{
+  "name": "Sketch",
+  "summary": "A whiteboard drawn by hand: wobbly marker lines that shimmer slightly, handwritten labels, blue and red markers.",
+  "engine": "canvas",
+  "scripts": ["node_modules/roughjs/bundled/rough.js"],
+  "fonts": [{ "family": "Caveat", "file": "fonts/Caveat.ttf", "weight": "400 700" }],
+  "status": "Same scenes and checks as Slate; lines, circles and boxes are redrawn by rough.js.",
+  "credit": [
+    { "what": "Hand-drawn line rendering", "who": "rough.js by Preet Shihn", "url": "https://github.com/rough-stuff/rough", "licence": "MIT" },
+    { "what": "The look it imitates", "who": "Excalidraw", "url": "https://github.com/excalidraw/excalidraw", "licence": "MIT" },
+    { "what": "Caveat typeface", "who": "Pablo Impallari", "url": "https://fonts.google.com/specimen/Caveat", "licence": "SIL Open Font License 1.1" }
+  ]
+}

@@ -1,0 +1,13 @@
+# Installed by ./setup.sh into .venv (torch comes first, from the CPU index on Linux).
+# Voices
+ptts==0.8.0            # Phonon 31M, the default voice engine
+kokoro-onnx==0.6.1     # Kokoro voices, and the espeak pronouncing dictionary used by the sound check
+# Listening checks
+faster-whisper==1.2.1  # word-level recognition and word timing
+transformers>=4.44     # the wav2vec2 phoneme recogniser
+wordfreq>=3.1          # which words are rare enough to be checked sound by sound
+# Audio and papers
+soundfile>=0.12
+librosa>=0.10          # pitch statistics for voice auditions
+numpy
+pypdf>=4               # PDF text when pdftotext is not installed

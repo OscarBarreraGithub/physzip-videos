@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# One command for every step. Run ./video with no arguments for the list.
+set -u
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PY="$ROOT/.venv/bin/python"
+cmd="${1:-help}"; [ $# -gt 0 ] && shift
+
+folder() { # a video is named by its folder under videos/ or examples/, or by a path
+  local n="${1:-}"
+  [ -n "$n" ] || { echo "which video? give its name, for example: ./video $cmd pendulum" >&2; exit 2; }
+  for d in "$n" "$ROOT/videos/$n" "$ROOT/examples/$n"; do [ -f "$d/SCRIPT.md" ] && { (cd "$d" && pwd); return; }; done
+  echo "no video called '$n' (looked for videos/$n/SCRIPT.md and examples/$n/SCRIPT.md)" >&2; exit 2
+}
+py() { [ -x "$PY" ] || { echo "not set up yet: run ./setup.sh" >&2; exit 2; }; PYTHONWARNINGS=ignore "$PY" -I "$ROOT/engine/$1" "${@:2}"; }
+style_engine() { # canvas, or the engine a style names in its style.json
+  "$PY" -I -c 'import json,os,sys
+d,root=sys.argv[1],sys.argv[2]
+c=json.load(open(d+"/video.json")) if os.path.exists(d+"/video.json") else {}
+f=root+"/styles/"+(os.environ.get("STYLE") or c.get("style") or "slate")+"/style.json"
+print(json.load(open(f)).get("engine","canvas") if os.path.exists(f) else "canvas")' "$1" "$ROOT"; }
+js() { [ -d "$ROOT/node_modules/mathjax-full" ] || { echo "not set up yet: run ./setup.sh" >&2; exit 2; }; node "$ROOT/engine/$1" "${@:2}"; }
+
+case "$cmd" in
+  setup)    "$ROOT/setup.sh" "$@" ;;
+  doctor)   "$ROOT/setup.sh" --check ;;
+  paper)    py paper.py "$@" ;;
+  new)      py new.py "$@" ;;
+  lint)     d=$(folder "${1:-}") || exit 2; py lint.py "$d" ;;
+  review)   d=$(folder "${1:-}") || exit 2; py review.py "$d" "${@:2}" ;;
+  voices)   py voiceclip.py "$@" ;;
+  styles)   py styles.py "$@" ;;
+  contribute) py contribute.py "$@" ;;
+  lessons)  py contribute.py lessons ;;
+  overview) py overview.py "$@" ;;
+  voice)    d=$(folder "${1:-}") || exit 2; py narrate.py "$d" "${@:2}" ;;
+  check)    d=$(folder "${1:-}") || exit 2; py check.py "$d"; a=$?; echo; py phonecheck.py "$d"; b=$?; [ $a = 0 ] && [ $b = 0 ] ;;
+  terms)    d=$(folder "${1:-}") || exit 2; py phonecheck.py --terms "$d" ;;
+  try)      d=$(folder "${1:-}") || exit 2; py phonecheck.py --try "$d" "${@:2}" ;;
+  hear)     d=$(folder "${1:-}") || exit 2; py phonecheck.py --sentence "$d" "${@:2}" ;;
+  audition) d=$(folder "${1:-}") || exit 2; py audition.py "$d" "${@:2}" ;;
+  math)     d=$(folder "${1:-}") || exit 2; js tex.mjs "$d" ;;
+  stills)   d=$(folder "${1:-}") || exit 2; [ -n "${2:-}" ] || { echo 'which frames? for example: ./video stills NAME "3.1@0.9,4.2@0.5"' >&2; exit 2; }
+            [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; STILLS="$2" js render.mjs "$d" ;;
+  sheet)    d=$(folder "${1:-}") || exit 2
+            if [ "$(style_engine "$d")" = manim ]; then "$PY" -I "$ROOT/styles/manim/render.py" --sheets "$d"
+            else [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; js sheet.mjs "$d" "${@:2}"; fi ;;
+  audit)    d=$(folder "${1:-}") || exit 2
+            if [ "$(style_engine "$d")" != canvas ]; then echo "the layout audit reads canvas scenes; this video uses another engine. Look at the contact sheets: ./video sheet $(basename "$d")"; exit 0; fi
+            [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; js audit.mjs "$d" ;;
+  render)   d=$(folder "${1:-}") || exit 2
+            if [ "$(style_engine "$d")" = manim ]; then "$PY" -I "$ROOT/styles/manim/render.py" "$d"
+            else [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; js render.mjs "$d" "${@:2}"; fi ;;
+  preview)  d=$(folder "${1:-}") || exit 2; [ -f "$d/math.json" ] && js tex.mjs "$d" >/dev/null; node -e "import('$ROOT/engine/page.mjs').then(m => { m.writeIndex('$d'); console.log('open in a browser: file://$d/index.html'); process.exit(0); })" ;;
+  status)   d=$(folder "${1:-}") || exit 2; py gates.py "$d" "${@:2}" ;;
+  report)   d=$(folder "${1:-}") || exit 2; py gates.py "$d" --report ;;
+  selftest) # build the small example from nothing and require every gate to pass
+            d="$ROOT/examples/pendulum"; rm -rf "$d/audio" "$d/out" "$d/timeline.js" "$d/math.js" "$d/index.html"
+            for step in lint review voice check audit sheet render; do echo "== ./video $step pendulum"; "$0" $step pendulum || { echo "selftest FAILED at: $step"; exit 1; }; done
+            "$0" status pendulum && echo "selftest passed: $d/out/pendulum.mp4" ;;
+  help|-h|--help|*)
+    cat <<'TXT'
+./video COMMAND [NAME] ...        NAME is a folder under videos/ or examples/. Read AGENTS.md first.
+
+  setup                      install everything into this folder (same as ./setup.sh)
+  doctor                     report what is installed
+  selftest                   build examples/pendulum end to end; every check must pass
+
+  paper ARXIV_ID [NAME]      fetch a paper into videos/NAME/paper and start the video folder
+  paper ARXIV_ID --mine      the same, for a paper the person wrote: adds the author's questions and an outline
+  new NAME ["Title"]         start an empty video folder
+
+  lint NAME                  the script: style, speakability, format                         gate
+  review NAME                the second reader: writes the brief, then judges REVIEW.md      gate
+  voice NAME                 narrate it: audio, timeline.js, captions, TRANSCRIPT.md
+  check NAME                 listen to it: every word, then the sounds of every term         gate (two parts)
+  terms NAME                 the terms held to exact sounds, with their target sounds
+  hear NAME 12.3             one sentence word by word: the sounds wanted and the sounds heard
+  try NAME 12.3 WORD a b c   hear respellings of WORD inside sentence 12.3
+  audition NAME [--lines 1-3] voice@speed[@pace] ...    the same lines in several voices
+
+  math NAME                  typeset math.json (the picture commands below do this themselves)
+  stills NAME "3.1@0.9,7.2"  full-size frames into out/stills (GRID=1 adds a coordinate grid)
+  sheet NAME [14-17]         contact sheets, one frame per sentence, into out/sheets
+  audit NAME                 layout of every frame: off-frame, overlapping, small or unread text    gate
+  render NAME                the mp4, then a check of the finished file                              gate
+  preview NAME               write index.html for watching in a browser with the narration
+
+  styles                     the animation styles, with their credits (styles/)
+  styles preview [ID]        make the three-second preview clip of each style again
+  voices [ID]                make and check the sample clip of each voice (voices/)
+  lessons                    what earlier videos taught: read before writing a script
+  contribute                 what you could share with everyone; prepares it, sends nothing
+  contribute send FILE --to github|physzip --user-said-yes     only after the person has read it and said yes
+  overview                   build overview.html from the guides, checks, styles and voices
+
+  status NAME                which gates have passed for the files as they are now
+  report NAME                write out/REPORT.md, the hand-over note to complete
+TXT
+    ;;
+esac

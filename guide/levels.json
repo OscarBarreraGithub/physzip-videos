@@ -1,0 +1,20 @@
+{
+  "a": {
+    "name": "Outside the subfield",
+    "viewer": "A first-year graduate student, or a researcher who works in another subfield.",
+    "wants": "An intuitive, high-level picture of the paper.",
+    "script": "Built mostly from the paper's motivation, introduction and conclusions. The body of the paper appears as a short account of what was done and what came out of it. Every term of the subfield is explained before it is used."
+  },
+  "b": {
+    "name": "In the subfield",
+    "viewer": "Someone who knows the subfield and has not read this paper.",
+    "wants": "A self-contained, high-level picture of the whole paper.",
+    "script": "A short motivation, then the paper section by section in its own order. The standard tools of the subfield are named and used without being taught. What is particular to this paper is explained."
+  },
+  "c": {
+    "name": "Already has the idea",
+    "viewer": "Someone who more or less knows what the paper claims.",
+    "wants": "The mechanics of what the paper did, in depth.",
+    "script": "The paper itself: the setup, the key steps of the derivation or method, the results and their limits. The motivation takes a few sentences."
+  }
+}

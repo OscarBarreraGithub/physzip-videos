@@ -1,0 +1,101 @@
+{
+  "line": "This is the {name} voice from phys dot zip slash videos.",
+  "say": [
+    [
+      "phys dot zip slash",
+      "fizz dot zip, slash"
+    ]
+  ],
+  "heard": [
+    [
+      "fizz",
+      "phys"
+    ],
+    [
+      "fiz",
+      "phys"
+    ],
+    [
+      "physics",
+      "phys"
+    ]
+  ],
+  "default": "russell",
+  "voices": [
+    {
+      "id": "russell",
+      "name": "Russell",
+      "voice": "phonon:Russell",
+      "speed": 1.0,
+      "pace": "tight",
+      "about": "American, lively and clear. The default.",
+      "model": "Phonon 31M",
+      "by": "Gradium",
+      "url": "https://huggingface.co/gradium/phonon-31m-en",
+      "licence": "Apache-2.0",
+      "seconds": 3.6,
+      "checked": true,
+      "wpm": 206
+    },
+    {
+      "id": "miles",
+      "name": "Miles",
+      "voice": "phonon:Miles",
+      "speed": 1.0,
+      "pace": "tight",
+      "about": "American, calm and even.",
+      "model": "Phonon 31M",
+      "by": "Gradium",
+      "url": "https://huggingface.co/gradium/phonon-31m-en",
+      "licence": "Apache-2.0",
+      "seconds": 3.8,
+      "checked": true,
+      "wpm": 191
+    },
+    {
+      "id": "maeve",
+      "name": "Maeve",
+      "voice": "phonon:Maeve",
+      "speed": 1.0,
+      "pace": "tight",
+      "about": "British, warm.",
+      "model": "Phonon 31M",
+      "by": "Gradium",
+      "url": "https://huggingface.co/gradium/phonon-31m-en",
+      "licence": "Apache-2.0",
+      "seconds": 3.8,
+      "checked": true,
+      "wpm": 195
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "voice": "kokoro:af_heart",
+      "speed": 1.05,
+      "pace": "tight",
+      "about": "American, measured. Pronounces rare terms most reliably.",
+      "model": "Kokoro-82M",
+      "by": "hexgrad",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "licence": "Apache-2.0",
+      "seconds": 3.6,
+      "checked": true,
+      "wpm": 204
+    },
+    {
+      "id": "george",
+      "name": "George",
+      "voice": "kokoro:bm_george",
+      "speed": 1.05,
+      "pace": "tight",
+      "about": "British, a lower voice with a lecture pace.",
+      "model": "Kokoro-82M",
+      "by": "hexgrad",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "licence": "Apache-2.0",
+      "seconds": 4.3,
+      "checked": true,
+      "wpm": 167
+    }
+  ]
+}

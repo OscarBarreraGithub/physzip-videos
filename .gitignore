@@ -1,0 +1,23 @@
+node_modules/
+.venv
+models/
+__pycache__/
+*.pyc
+.DS_Store
+# made by the tools; rebuilt from the sources
+index.html
+timeline.js
+math.js
+TRANSCRIPT.md
+audio/
+out/
+# a fetched paper stays on your machine: its text and figures belong to its authors
+paper/
+# your own videos live here; remove this line to keep them in your fork
+/videos/*
+!/videos/README.md
+# what you learned on your own videos, and what you prepared to send; shared only when you say so
+lessons/mine.md
+contributions/
+# installed for a style
+styles/*/.venv

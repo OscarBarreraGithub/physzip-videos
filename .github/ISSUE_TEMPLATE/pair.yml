@@ -1,0 +1,27 @@
+name: A paper and its video script
+description: The notes, outline, script and review of a video you made, as an example of how a paper was turned into a video.
+title: "Paper and script: "
+labels: ["paper-script-pair"]
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: The paper
+      description: arXiv number or reference. Say whether you are an author.
+    validations:
+      required: true
+  - type: textarea
+    id: pair
+    attributes:
+      label: The files
+      description: Paste the file that `./video contribute pair NAME` wrote. It holds the notes, the outline, the script, the review and the feedback log. It does not hold the paper's text.
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you submit
+      options:
+        - label: I read what is written above and I am happy for it to be public.
+          required: true

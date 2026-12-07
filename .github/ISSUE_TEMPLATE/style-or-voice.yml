@@ -1,0 +1,16 @@
+name: A style or a voice
+description: Propose an animation style or a voice. A pull request with the files is better when you can make one.
+title: "Style or voice: "
+labels: ["style-or-voice"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What it is
+      description: Its name, what it looks or sounds like, and where it comes from (repository, licence, author).
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files or a link to them

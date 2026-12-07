@@ -1,0 +1,12 @@
+{
+  "name": "Slate",
+  "summary": "Light drawings on a dark ground: serif italics for notes, small capitals for labels, one cool and one warm accent. The default.",
+  "engine": "canvas",
+  "default": true,
+  "status": "Used for full videos; every check supports it.",
+  "credit": [
+    { "what": "Drawing engine and look", "who": "this repository", "url": "", "licence": "MIT" },
+    { "what": "Newsreader, Figtree and JetBrains Mono typefaces", "who": "Production Type; Erik Kennedy; JetBrains", "url": "https://fonts.google.com", "licence": "SIL Open Font License 1.1" },
+    { "what": "Equation typesetting", "who": "MathJax", "url": "https://github.com/mathjax/MathJax-src", "licence": "Apache-2.0" }
+  ]
+}

@@ -1,0 +1,31 @@
+name: A lesson from making a video
+description: Something that made a video bad or good, and the rule you would add.
+title: "Lesson: "
+labels: ["lesson"]
+body:
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What happened
+      description: What was wrong with the video, or what made it better. One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule you would add
+      description: What an agent should do next time. If you changed a file (a check, a guide, a lint rule), paste the change.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where it belongs
+      description: A check of the second reader, the script guide, the linter, a style, a voice, or you are not sure.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you submit
+      options:
+        - label: I read what is written above and I am happy for it to be public.
+          required: true

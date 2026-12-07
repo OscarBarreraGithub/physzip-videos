@@ -1,0 +1,27 @@
+{
+  "name": "Manim",
+  "summary": "The mathematical animation look of 3Blue1Brown: objects that are created, moved and transformed, rendered by Manim instead of the canvas engine.",
+  "engine": "manim",
+  "status": "Experimental. It has made the one-minute example and no full-length video yet. The layout audit does not read Manim scenes, so the contact sheets are the only check of the layout.",
+  "credit": [
+    {
+      "what": "Animation engine",
+      "who": "Manim Community Edition",
+      "url": "https://github.com/ManimCommunity/manim",
+      "licence": "MIT"
+    },
+    {
+      "what": "Manim itself, and the look",
+      "who": "Grant Sanderson (3Blue1Brown)",
+      "url": "https://github.com/3b1b/manim",
+      "licence": "MIT"
+    },
+    {
+      "what": "Equation typesetting without a LaTeX install",
+      "who": "Typst",
+      "url": "https://github.com/typst/typst",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "limited": true
+}
