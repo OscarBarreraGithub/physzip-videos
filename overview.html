@@ -21,11 +21,9 @@
   a { color: var(--link); text-underline-offset: .12em; }
   a:visited { color: #573c70; }
   button { cursor: pointer; }
-  input, select, textarea, button { font: inherit; }
-  button, select, input[type="text"], textarea { border: 1px solid #858a90; border-radius: 2px; background-color: #fff; color: var(--ink); padding: .18rem .4rem; max-width: 100%; }
-  button, select { background-color: #f3f4f5; }
+  button { font: inherit; }
+  button { border: 1px solid #858a90; border-radius: 2px; background-color: #f3f4f5; color: var(--ink); padding: .18rem .4rem; max-width: 100%; }
   button:active { background-color: #e3e6e9; }
-  button.primary { background: var(--link); color: #fff; border-color: var(--link); padding: .32rem .72rem; }
   :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   h1, h2, h3, p { margin: 0 0 .65rem; }
   h1, h2, h3 { line-height: 1.18; }
@@ -37,7 +35,7 @@
   code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
   main { padding-block: 1.5rem 2rem; }
   main > section { border-top: 1px solid var(--rule); margin-top: 1.35rem; padding-top: .85rem; }
-  .metadata, .field small { font-size: .91rem; color: var(--muted); }
+  .metadata { font-size: .91rem; color: var(--muted); }
   .notice { color: #6d470b; }
 
   .masthead { color: var(--heading); background: #f6f7f8; border-top: 3px solid var(--brand); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }
@@ -77,16 +75,6 @@
   .example video { display: block; width: min(100%, 36rem); aspect-ratio: 16 / 9; background: #111; border: 0; }
   .example figcaption { margin-top: .4rem; max-width: 72ch; }
 
-  .field { display: grid; gap: .2rem; margin: .75rem 0; }
-  .field input, .field select { width: min(100%, 34rem); }
-  .field textarea { width: min(100%, 44rem); min-height: 7rem; resize: vertical; }
-  .field small { display: block; max-width: 40rem; }
-  .check { display: block; margin: .55rem 0; }
-  .check input { margin-inline: 0 .4rem; }
-  .action-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .65rem; }
-  .feedback { margin: .45rem 0; }
-  .feedback:empty { display: none; }
-  .feedback.error { color: #8b2727; }
   footer { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: .85rem; }
   footer p { max-width: 55rem; }
 
@@ -152,22 +140,7 @@
   <div><dt>A paper and its script</dt><dd>The notes, outline, script, review and feedback log of a video you made. It names the paper and leaves out its text and your video.</dd></div>
   <div><dt>A style or a voice</dt><dd>A folder or an entry in the repository, with credit to its source.</dd></div>
 </dl>
-<p><b>Nothing is sent without your yes.</b> The agent prepares the contribution as a file, shows you what is in it, and asks each time.</p>
-<p>It can go to a public <a href="https://github.com/OscarBarreraGithub/physzip-videos/issues/new/choose">GitHub issue</a>, or privately to PhysZip, where we read it and publish what is useful. You can also send one from here.</p>
-
-<form id="form">
-  <label class="field">What is it
-    <select id="kind"><option value="lesson">A lesson from making a video</option><option value="pair">A paper and its script</option><option value="changes">A check, or a change to the instructions</option><option value="other">Something else</option></select>
-  </label>
-  <label class="field">Title <input type="text" id="title" maxlength="120" placeholder="The script explained a term two lines after using it"></label>
-  <label class="field">The contribution <small>Write it here, or paste the file your agent prepared with ./video contribute.</small>
-    <textarea id="body" placeholder="What happened, and what an agent should do next time."></textarea>
-  </label>
-  <label class="field">Contact <small>Optional, for credit or a reply.</small> <input type="text" id="contact" maxlength="120"></label>
-  <label class="check"><input type="checkbox" id="consent">I have read what is written above and I agree to share it.</label>
-  <div class="action-row"><button type="button" class="primary" id="private">Send privately to PhysZip</button><button type="button" id="public">Open as a public GitHub issue</button></div>
-  <p id="result" class="feedback" role="status"></p>
-</form>
+<p><b>Nothing is sent without your yes.</b> The agent prepares the contribution as a file, shows you what is in it, and asks each time. On a yes it opens a public GitHub issue. You can also <a href="https://github.com/OscarBarreraGithub/physzip-videos/issues/new/choose">open an issue yourself</a>.</p>
 </section>
 
 <footer>
@@ -177,7 +150,7 @@
 </main>
 <script>
 (() => {
-  const GITHUB = "OscarBarreraGithub/physzip-videos", SUBMIT = "https://physzip.com/api/videos/contributions", $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id);
   $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("prompt").textContent); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy prompt", 1600); } catch (e) {} };
 
   // the wheel: the buttons move one style; a clip plays only while it is in view
@@ -201,31 +174,6 @@
     const same = on === b; player.pause(); stop(); if (same) return;
     player.src = b.dataset.src; player.play().catch(() => {}); on = b; b.setAttribute("aria-pressed", "true"); b.textContent = "Stop";
   });
-
-  // the form: nothing is sent until a button is pressed with the box ticked
-  const say = (cls, msg) => { $("result").className = "feedback" + (cls === "bad" ? " error" : ""); $("result").textContent = msg; };
-  const read = () => {
-    const d = { kind: $("kind").value, title: $("title").value.trim(), body: $("body").value.trim(), contact: $("contact").value.trim(), consent: $("consent").checked, via: "form" };
-    if (!d.title || !d.body) { say("bad", "Give it a title and write the contribution first."); return null; }
-    if (!d.consent) { say("bad", "Tick the box to say that you have read it and agree to share it."); return null; }
-    return d;
-  };
-  $("public").onclick = () => {
-    const d = read(); if (!d) return;
-    const label = d.kind === "pair" ? "paper-script-pair" : "lesson";
-    const url = "https://github.com/" + GITHUB + "/issues/new?" + new URLSearchParams({ title: d.title, labels: label, body: d.body });
-    if (url.length > 7000) { navigator.clipboard && navigator.clipboard.writeText(d.body).catch(() => {}); window.open("https://github.com/" + GITHUB + "/issues/new/choose", "_blank", "noopener"); say("ok", "It is too long for a link, so the text was copied. Paste it into the issue that opened, and press Submit there."); }
-    else { window.open(url, "_blank", "noopener"); say("ok", "GitHub opened with the issue filled in. It is public once you press Submit there."); }
-  };
-  $("private").onclick = async () => {
-    const d = read(); if (!d) return;
-    say("", "Sending.");
-    try {
-      const r = await fetch(SUBMIT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
-      if (r.ok) { say("ok", "Received. Thank you. We read everything before anything is published."); $("form").reset(); }
-      else say("bad", "PhysZip did not accept it (HTTP " + r.status + "), so nothing was sent. You can open it as a GitHub issue instead.");
-    } catch (e) { say("bad", "PhysZip could not be reached, so nothing was sent. You can open it as a GitHub issue instead."); }
-  };
 })();
 </script>
 </body>

@@ -5,23 +5,19 @@ Usage: PY -I engine/contribute.py                      what there is to contribu
        PY -I engine/contribute.py lesson               prepare your own lessons (lessons/mine.md)
        PY -I engine/contribute.py changes              prepare the instruction files you changed, as a diff
        PY -I engine/contribute.py pair NAME            prepare one video's notes, outline, script, review and feedback log
-       PY -I engine/contribute.py send FILE --to github|physzip --user-said-yes
+       PY -I engine/contribute.py send FILE --user-said-yes
 
 Preparing writes one file into contributions/. That file is exactly what would be sent, and nothing is
 sent by preparing it. Sending is a separate command, and it is run only after the person has read the
-file and said yes. `--to github` opens a public issue. `--to physzip` sends it privately to the people
-who maintain this repository, who read it and publish what is useful.
+file and said yes. It opens a public issue on the GitHub repository.
 """
 import json
-import os
 import re
 import shutil
 import subprocess
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,7 +55,7 @@ def entries(text):
 def write(kind, title, body, note=""):
     OUT.mkdir(exist_ok=True)
     path = OUT / f"{time.strftime('%Y-%m-%d-%H%M')}-{kind}.md"
-    path.write_text(f"# {title}\n\nKind: {kind}\nContact (optional, for credit or questions): \n\n---\n\n{body.strip()}\n")
+    path.write_text(f"# {title}\n\nKind: {kind}\n\n---\n\n{body.strip()}\n")
     print(f"Prepared {path.relative_to(ROOT)} ({len(body.split())} words). Nothing has been sent.\n")
     for pat, what in PRIVATE:
         hits = sorted({h for h in re.findall(pat, body) if "noreply" not in h and "example" not in h})
@@ -70,10 +66,8 @@ def write(kind, title, body, note=""):
     print(f"""
 Next:
   1. Show the person the file, or read it to them. It is exactly what would be sent.
-  2. Ask them: "May I send this? As a public GitHub issue, privately to PhysZip, or not at all."
-  3. Only on a clear yes:   ./video contribute send {path.relative_to(ROOT)} --to github --user-said-yes
-                      or:   ./video contribute send {path.relative_to(ROOT)} --to physzip --user-said-yes
-They can also send it themselves with the form at {CFG['page']}.""")
+  2. Ask them: "May I open this as a public GitHub issue?"
+  3. Only on a clear yes:   ./video contribute send {path.relative_to(ROOT)} --user-said-yes""")
 
 
 def overview():
@@ -128,49 +122,30 @@ def pair(name):
           ". It leaves out the paper's text, the audio, the video and the description of the viewer. Make sure the person knows that.")
 
 
-def send(path, to, yes):
+def send(path, yes):
     path = Path(path) if Path(path).exists() else ROOT / path
     if not path.exists():
         raise SystemExit(f"no file {path}")
     if not yes:
-        raise SystemExit(f"Not sent. Sending needs the person's yes.\nShow them {path} and ask whether it may be sent, and where. Then add --user-said-yes.")
+        raise SystemExit(f"Not sent. Sending needs the person's yes.\nShow them {path} and ask whether it may be opened as a public GitHub issue. Then add --user-said-yes.")
     text = path.read_text()
     if "TODO" in text:
         raise SystemExit("The file still has a TODO in it. Finish it, show it again, then send.")
     title = text.splitlines()[0].lstrip("# ").strip()
     kind = (re.search(r"^Kind: (\w+)", text, re.M) or [None, "lesson"])[1]
-    contact = (re.search(r"^Contact[^:]*:[ \t]*(.*)$", text, re.M) or [None, ""])[1].strip()
     body = text.split("\n---\n", 1)[-1].strip()
-    if to == "github":
-        label = {"lesson": "lesson", "pair": "paper-script-pair", "changes": "lesson"}.get(kind, "lesson")
-        if shutil.which("gh"):
-            r = subprocess.run(["gh", "issue", "create", "-R", CFG["github"], "--title", title, "--body-file", "-"], input=body, text=True, capture_output=True)
-            if r.returncode == 0:
-                print("Opened", r.stdout.strip())
-                return
-            print("gh could not open the issue:", (r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "no message")
-        url = f"https://github.com/{CFG['github']}/issues/new?" + urllib.parse.urlencode({"title": title, "labels": label, "body": body})
-        if len(url) < 7000:
-            print("Give the person this link. It opens the issue filled in, and they press Submit:\n\n" + url)
-        else:
-            print(f"It is too long for a link. Ask the person to open https://github.com/{CFG['github']}/issues/new/choose and paste the contents of {path}.")
-        return
-    if to == "physzip":
-        data = json.dumps({"kind": kind, "title": title, "body": body, "contact": contact, "consent": True, "via": "agent"}).encode()
-        url = os.environ.get("PHYSZIP_CONTRIBUTIONS_URL") or CFG["physzip"]
-        req = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "User-Agent": "physzip-videos/0.1"})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                print(f"Sent privately to PhysZip (HTTP {r.status}). It will be read before anything is published.")
-        except urllib.error.HTTPError as e:
-            print(f"PhysZip answered HTTP {e.code}, so this was not received." + (" The private route is not open yet." if e.code in (404, 405) else "") +
-                  f"\nThe file is still at {path}. The person can use the form at {CFG['page']}, or it can go to GitHub with --to github.")
-            sys.exit(1)
-        except Exception as e:
-            print(f"Could not reach PhysZip ({e}). Nothing was sent. The file is still at {path}.")
-            sys.exit(1)
-        return
-    raise SystemExit("--to github or --to physzip")
+    label = {"lesson": "lesson", "pair": "paper-script-pair", "changes": "lesson"}.get(kind, "lesson")
+    if shutil.which("gh"):
+        r = subprocess.run(["gh", "issue", "create", "-R", CFG["github"], "--title", title, "--body-file", "-"], input=body, text=True, capture_output=True)
+        if r.returncode == 0:
+            print("Opened", r.stdout.strip())
+            return
+        print("gh could not open the issue:", (r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "no message")
+    url = f"https://github.com/{CFG['github']}/issues/new?" + urllib.parse.urlencode({"title": title, "labels": label, "body": body})
+    if len(url) < 7000:
+        print("Give the person this link. It opens the issue filled in, and they press Submit:\n\n" + url)
+    else:
+        print(f"It is too long for a link. Ask the person to open https://github.com/{CFG['github']}/issues/new/choose and paste the contents of {path}.")
 
 
 def main():
@@ -186,8 +161,7 @@ def main():
     elif a[0] == "pair" and len(a) > 1:
         pair(a[1])
     elif a[0] == "send" and len(a) > 1:
-        to = sys.argv[sys.argv.index("--to") + 1] if "--to" in sys.argv and sys.argv.index("--to") + 1 < len(sys.argv) else ""
-        send(a[1], to, "--user-said-yes" in sys.argv)
+        send(a[1], "--user-said-yes" in sys.argv)
     else:
         raise SystemExit(__doc__)
 

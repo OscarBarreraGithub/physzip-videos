@@ -77,7 +77,7 @@ def main():
                "MathJax, Typst, Phonon by Gradium, Kokoro by hexgrad, faster-whisper, the wav2vec2 phoneme models from Facebook AI, eSpeak NG, "
                "and the Newsreader, Figtree, Caveat and JetBrains Mono typefaces. Each style and voice names its sources and their licences.")
     page = (ROOT / "engine" / "overview.template.html").read_text()
-    for k, v in {"LEVELS": lv, "CHECKS": cks, "STYLES": sts, "VOICES": vs, "EXAMPLE": example, "CREDITS": e(credits), "GITHUB": cfg["github"], "PHYSZIP": cfg["physzip"],
+    for k, v in {"LEVELS": lv, "CHECKS": cks, "STYLES": sts, "VOICES": vs, "EXAMPLE": example, "CREDITS": e(credits), "GITHUB": cfg["github"],
                  "NSTYLES": {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(names), str(len(names))), "DEFAULTSTYLE": names[0] if names else "",
                  "NVOICES": {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}.get(vs.count('class="voice"'), str(vs.count('class="voice"')))}.items():
         page = page.replace("{{" + k + "}}", v)

@@ -44,7 +44,7 @@ and works on the script with you. [guide/5-your-own-paper.md](guide/5-your-own-p
 
 | what | where | how |
 |---|---|---|
-| A lesson: what made a video bad or good | [lessons/](lessons/) | an issue, or privately through the form on the overview page |
+| A lesson: what made a video bad or good | [lessons/](lessons/) | an issue |
 | A check for the second reader | [checks/](checks/) | one file |
 | A paper and the script made from it | | `./video contribute pair NAME` |
 | An animation style | [styles/](styles/) | a folder |

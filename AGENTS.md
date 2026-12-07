@@ -153,11 +153,10 @@ Then:
     ./video contribute lesson             prepares a file in contributions/ and sends nothing
     ./video contribute pair NAME
 
-Show the person the prepared file. Ask whether it may be sent, and where: as a public GitHub issue, or
-privately to PhysZip, where the maintainers read it and publish what is useful. Send only on a clear yes:
+Show the person the prepared file. Ask whether it may be opened as a public GitHub issue. Send only on
+a clear yes:
 
-    ./video contribute send contributions/FILE.md --to github --user-said-yes
-    ./video contribute send contributions/FILE.md --to physzip --user-said-yes
+    ./video contribute send contributions/FILE.md --user-said-yes
 
 If they say no, or do not answer, nothing is sent and you do not ask again for that video.
 CONTRIBUTING.md has the detail, including pull requests for styles and voices.
