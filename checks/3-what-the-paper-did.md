@@ -9,6 +9,11 @@ After reading the paper, write down in your own words:
 2. What is new in it compared with what was known before.
 3. What a reader should take away from it.
 
+Compare that account with the takeaway you wrote from the narration alone. Cite the passage in the
+introduction or conclusion that establishes the authors’ question. If your takeaway only describes the
+task and its score, look for the spoken sentence that explains why that task tests the authors’ idea.
+Record a finding if the link is missing, even when the example is clear and the result is accurate.
+
 Then look for each of the three in the script. Each has to be stated in a sentence a viewer could repeat,
 and at least once outside the opening lines. Quote the sentence ids where you found them.
 
