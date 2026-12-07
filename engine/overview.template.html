@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{NAME}}</title>
-<meta name="description" content="Your coding agent turns an arXiv paper into a narrated video at the level you ask for. Corrections are shared, so every video improves the next.">
+<meta name="description" content="A coding agent turns an arXiv paper into a narrated video, tailored to your level or made as popular science of your own work. It is open source, and each correction a physicist shares improves every later video.">
 <style>
 /* The base is the default page of phys.zip (physzip.com/templates/page.html). */
 :root {
@@ -17,7 +17,7 @@
   --tint: #f4f5f7;
   --text-small: calc(8rem / 9);
   --text-section: calc(7rem / 6);
-  --card: min(23rem, 76vw);
+  --card: min(22rem, 76vw);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 112.5%;
   line-height: 1.45;
@@ -29,7 +29,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; overflow-wrap: break-word; background: #fff; color: var(--ink); }
 [hidden] { display: none !important; }
-.frame { margin-inline: clamp(.8rem, 2.6vw, 2.5rem); }
+.frame { max-width: 44rem; margin-inline: auto; padding-inline: clamp(.8rem, 2.6vw, 1.5rem); }
 a { color: var(--link); text-underline-offset: .12em; }
 a:visited { color: #573c70; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -42,21 +42,20 @@ h3 { font-size: 1rem; }
 main { padding-block: 1.5rem 2rem; }
 .metadata { font-size: var(--text-small); color: var(--muted); }
 .field-section, .field-footer { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: .85rem; }
-.written-page p, .written-page li { max-width: 72ch; }
 button { font: inherit; font-size: var(--text-small); cursor: pointer; border: 1px solid #858a90; border-radius: 2px; background: #fff; color: var(--ink); padding: .2rem .55rem; }
 button:hover:not(:disabled) { background: var(--tint); }
 button:disabled { cursor: default; color: #a3a8ae; border-color: var(--rule); }
 button[aria-pressed="true"] { background: var(--heading); border-color: var(--heading); color: #fff; }
 
 /* the prompt and the demo */
-.prompt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: 52rem; margin: .2rem 0 1rem; padding: .7rem .85rem; border: 1px solid var(--rule); border-inline-start: 3px solid var(--link); background: var(--tint); }
+.prompt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .2rem 0 1rem; padding: .7rem .85rem; border: 1px solid var(--rule); border-inline-start: 3px solid var(--link); background: var(--tint); }
 .prompt code { flex: 1 1 18rem; min-width: 0; font: .92rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; }
-.demo { max-width: 52rem; margin: 0; }
+.demo { margin: 0; }
 .demo video, .style video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
 .demo figcaption, .style figcaption { padding-top: .4rem; }
 
 /* a label on the left and its text on the right */
-.pairs { margin: .5rem 0 .8rem; max-width: 52rem; border-top: 1px solid #e3e5e8; }
+.pairs { margin: .5rem 0 .8rem; border-top: 1px solid #e3e5e8; }
 .pairs > div { padding-block: .4rem; border-bottom: 1px solid #e3e5e8; }
 .pairs dt { font-weight: bold; color: var(--heading); }
 .pairs dd { margin: 0; }
@@ -66,7 +65,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 
 /* the steps */
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-.steps > li { counter-increment: step; margin-top: 1.25rem; max-width: none; }
+.steps > li { counter-increment: step; margin-top: 1.25rem; }
 .steps > li:first-child { margin-top: .9rem; }
 .steps h3::before { content: counter(step) ". "; }
 
@@ -80,7 +79,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .wheel::-webkit-scrollbar-thumb { background: #858a90; }
 @supports not selector(::-webkit-scrollbar) { .wheel { scrollbar-color: #858a90 #e6e8eb; } }
 .style { flex: 0 0 var(--card); scroll-snap-align: start; margin: 0; }
-.style p { margin: .1rem 0 0; max-width: none; }
+.style p { margin: .1rem 0 0; }
 .strip > button { position: absolute; z-index: 1; top: calc(var(--card) * 9 / 32); transform: translateY(-50%); width: 2.5rem; height: 3.4rem; padding: 0; font-size: 1.3rem; background: #fff; border-color: var(--heading); box-shadow: 0 1px 6px rgba(0, 0, 0, .28); }
 .strip > button:disabled { display: none; }
 #prev { left: .4rem; }
@@ -95,7 +94,8 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 <main class="frame">
 <article class="written-page">
   <h1>{{NAME}}</h1>
-  <p>Your coding agent reads an arXiv paper and makes a narrated video of about five minutes, pitched at the level you ask for. Paste this into Claude Code or another coding agent.</p>
+  <p>Give a coding agent an arXiv paper, and it makes a narrated video of about five minutes. You can tailor the video to your level to learn a new paper quickly, or make a popular-science video of your own work. The repository is open source, and each correction a physicist shares improves every later video.</p>
+  <p>Paste this into Claude Code or another coding agent.</p>
   <div class="prompt"><code id="prompt">Use {{LINK}} to make a video about...</code><button id="copy" type="button">Copy</button></div>
   {{DEMO}}
 
