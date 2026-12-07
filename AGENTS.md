@@ -56,6 +56,11 @@ Run `./video` with no arguments for the list of commands. NAME is the folder of 
 
 ### 0. Set up (once)
 
+Use the CPU workflow below for ordinary videos, including on machines with a GPU. Russell is the
+default narrator. Use the [advanced GPU voice setup](voices/README.md#gpu-voices) only when the
+person requests a GPU voice and has a suitable GPU available. Keep CUDA, GPU model downloads and
+cluster jobs out of the standard setup.
+
 Do this yourself, without asking. Tell the person in one sentence that it takes about ten minutes the
 first time.
 

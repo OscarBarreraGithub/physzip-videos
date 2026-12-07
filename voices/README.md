@@ -24,12 +24,14 @@ every later video. `./video contribute sounds NAME` prepares the entries a video
 3. `./video overview` puts it on the overview page.
 4. Send a pull request with the entry and the clip.
 
-A voice from a new engine also needs a small class in `engine/tts.py` and its package in `requirements.txt`.
+A voice from a new engine also needs a small class in `engine/tts.py`. Put CPU dependencies in
+`requirements.txt` and optional GPU dependencies in `requirements-gpu.txt`.
 Only voices whose licence allows this use, and never a clone of a real person's voice without their consent.
 
 ## GPU voices
 
-Every voice above runs on a CPU, and that stays the default. `"planned"` in `voices.json` holds two
+This advanced setup is for people who request a GPU voice and have a compatible GPU. The standard
+setup and its default narrator run on a CPU. `"planned"` in `voices.json` holds two
 places for voices from larger models that need a GPU. The overview page shows each as a button with no
 clip and says below the row that a GPU is required. The first is chosen and described below. The second is open. To fill a
 place, on a machine with a GPU:
