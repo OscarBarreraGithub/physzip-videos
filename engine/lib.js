@@ -66,6 +66,10 @@ function cw(id, word, nth = 1) {
   return c.start + (c.end - c.start) * before / total;
 }
 
+// Draw something that belongs to the picture and is not there to be read: a thumbnail, a film frame in the
+// distance. `video audit` leaves the text and equations drawn inside fn out of its measurements.
+function decor(fn) { const was = AUDIT.chrome; AUDIT.chrome = true; try { fn(); } finally { AUDIT.chrome = was; } }
+
 // ---------- text ----------
 function text(str, x, y, font, color, alpha = 1, align = 'left', ls = 0) {
   if (alpha <= 0.002 || !str) return;

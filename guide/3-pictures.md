@@ -70,6 +70,7 @@ The level decides what is explained. A viewer in the field is not shown what a s
 | spacetime | `nullGrid(cx, cy, s)` turns null coordinates (u, v) into screen points for a Penrose diagram; `region` fills an area, `wavy` draws a singularity |
 | the paper's figures | `asset(id, src)`, then `figure(id, x, y, w, alpha, {crop, reveal, credit})`. It returns `at(fx, fy)`, which places a mark at a point of the figure |
 | other pictures | `image(id, x, y, w)` |
+| decoration | `decor(() => { ... })` draws something that is part of the picture and is not there to be read (a thumbnail, a frame in the distance). The audit leaves its text out |
 
 Equations go in `math.json` as TeX. The paper's own macros can go in its `_preamble` entry.
 

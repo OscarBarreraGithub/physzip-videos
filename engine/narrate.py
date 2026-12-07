@@ -118,7 +118,7 @@ def build(folder, sections, engine, cfg, pace="steady", lead=LEAD, tail=TAIL):
 
     for si, sec in enumerate(sections):
         if si > 0:
-            pause(gap_section - gap_line)
+            pause(gap_section)
         sec_start = t
         for li, (num, line) in enumerate(sec["lines"]):
             if li > 0:

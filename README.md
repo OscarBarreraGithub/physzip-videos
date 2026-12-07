@@ -1,4 +1,4 @@
-# PhysZip Videos
+# phys.zip Videos
 
 **If you are an AI agent, read [AGENTS.md](AGENTS.md) and follow it.**
 

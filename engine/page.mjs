@@ -75,7 +75,10 @@ ${sceneFiles(dir).map(f => `<script src="scenes/${f}"></script>`).join('\n')}
 
 const { chromium } = createRequire(import.meta.url)('playwright'); // this repo's node_modules, or a global install on NODE_PATH
 // Playwright's own Chromium, so frames look the same everywhere; Google Chrome if that is all the machine has
-export const launch = () => chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
+// A picture loaded from the video folder (a figure of the paper) would otherwise count as another origin,
+// and the audit could not read the canvas back.
+const ARGS = { args: ['--allow-file-access-from-files'] };
+export const launch = () => chromium.launch(ARGS).catch(() => chromium.launch({ channel: 'chrome', ...ARGS }));
 
 // Open the video's page ready to draw frames. Problems on the page are collected in page.problems.
 export async function openPage(browser, dir, query = 'render=1') {

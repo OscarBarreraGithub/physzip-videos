@@ -184,7 +184,8 @@ def judge(rec, text, audio, sr, terms):
         for s in rec.split(ipa):
             exp.append(s); owner.append(wi)
     got = rec.heard(audio, sr)
-    sm = difflib.SequenceMatcher(None, [skeleton([s]) or s for s in exp], [skeleton([s]) or s for s in got], autojunk=False)
+    # weak vowels line up with one another, so that a heard "ʌ" for the word "a" stays with that word
+    sm = difflib.SequenceMatcher(None, [skeleton([s]) or "ə" for s in exp], [skeleton([s]) or "ə" for s in got], autojunk=False)
     said = [[] for _ in words]  # the heard symbols that line up with each word
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
