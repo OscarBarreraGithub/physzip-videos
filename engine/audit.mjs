@@ -85,6 +85,8 @@ for (const [key, f] of found) {
   else add(f.n * STEP >= 1 ? 'error' : 'warn', f.t, `${msg} (for ${(f.n * STEP).toFixed(1)} s)`);
 }
 for (const s of seen.values()) {
+  if (s.it.kind === 'math' && s.n >= 2 && s.size < 28)
+    add('warn', s.t, `${show(s.it)} is drawn at size ${s.size.toFixed(0)}: too small to read (44 or more for an equation that is read, 28 for a label). Split it or show the part that matters; do not shrink it to fit`);
   if (s.it.kind !== 'text' || s.n < 2) continue; // text that changes every frame (typing, counters) is not judged
   const capsOnly = s.it.str === s.it.str.toUpperCase(), floor = s.words >= 4 ? (capsOnly ? 20 : 24) : 16;
   if (s.size < floor) add('warn', s.t, `${show(s.it)} is ${s.size.toFixed(0)} px tall: too small to read on a phone (sentences 24 px or more, labels in capitals 20, short labels 16)`);
@@ -100,7 +102,7 @@ const runs = (test, min) => { // stretches of consecutive samples that pass `tes
   return res;
 };
 for (const [a, b] of runs(s => s.change < 0.001 && s.t > firstSpeech && s.t < lastSpeech, 5))
-  add('warn', a, `nothing moves for ${(b - a).toFixed(0)} s (to ${clock(b)}, sentences ${cueAt(TL, a)} to ${cueAt(TL, b)}): reveal something when it is named`);
+  add('warn', a, `nothing moves for ${(b - a).toFixed(0)} s (to ${clock(b)}, sentences ${cueAt(TL, a)} to ${cueAt(TL, b)}). That is right while an equation is being read. Otherwise each thing the sentences name can arrive on its word`);
 for (const [a, b] of runs(s => s.ink < 0.004 && s.t > 0.5 && s.t < lastSpeech, 1.5))
   add('warn', a, `the screen is empty for ${(b - a).toFixed(1)} s (to ${clock(b)})`);
 if (samples.length && samples[0].ink < 0.004) add('warn', 0, 'the first frame is empty; it is the thumbnail, so start with the title or the first picture already showing');

@@ -218,33 +218,61 @@ function poly(pts, u = 1, o = {}) {
 }
 
 // ---------- typeset equations (see tex.mjs) ----------
-const MATH_IMG = {}, MATH_TINT = new Map();
+const MATH_IMG = {}, MATH_TINT = new Map(), MATH_BOX = {};
 function mathReady() {
-  return Promise.all(Object.entries(window.MATH || {}).map(([id, m]) => new Promise(res => {
-    const img = new Image(); img.onload = () => { MATH_IMG[id] = img; res(); }; img.onerror = () => res();
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(m.svg.replace(/currentColor/g, '#ffffff'));
-  })));
+  const load = (key, svg) => new Promise(res => {
+    const img = new Image(); img.onload = () => { MATH_IMG[key] = img; res(); }; img.onerror = () => res();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/currentColor/g, '#ffffff'));
+  });
+  // a picture of one named part alone: the same equation with everything outside the part made invisible
+  const only = (svg, n) => svg.replace('<g ', `<style>path,rect,line,ellipse,text{opacity:0}#${n} path,#${n} rect,#${n} line,#${n} ellipse,#${n} text{opacity:1}</style><g `);
+  return Promise.all(Object.entries(window.MATH || {}).flatMap(([id, m]) =>
+    [load(id, m.svg), ...(m.parts || []).map(n => load(id + '#' + n, only(m.svg, n)))]));
 }
 // size of equation `id` at font size `size`: {w, h, up (above the baseline), down (below it)} in px
 function mathSize(id, size) { const m = (window.MATH || {})[id]; if (!m) throw new Error('missing equation ' + id); return { w: m.w * size, h: m.h * size, up: m.a * size, down: (m.h - m.a) * size }; }
+function mathTint(key, img, w, h, color, size) {
+  const k = key + '|' + color + '|' + Math.round(size);
+  let c = MATH_TINT.get(k);
+  if (!c) {
+    c = document.createElement('canvas'); c.width = Math.ceil(w * 2); c.height = Math.ceil(h * 2);
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); MATH_TINT.set(k, c);
+  }
+  return c;
+}
 // draw equation `id` with its baseline at y; size is the font size in px; returns its width
 function math(id, x, y, size, color = COL.ink, alpha = 1, align = 'center') {
   const m = (window.MATH || {})[id], img = MATH_IMG[id];
   if (!m || !img) throw new Error('missing equation ' + id);
   const w = m.w * size, h = m.h * size;
   if (alpha <= 0.002) return w;
-  const key = id + '|' + color + '|' + Math.round(size);
-  let c = MATH_TINT.get(key);
-  if (!c) {
-    c = document.createElement('canvas'); c.width = Math.ceil(w * 2); c.height = Math.ceil(h * 2);
-    const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
-    g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); MATH_TINT.set(key, c);
-  }
   const x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
-  ctx.save(); ctx.globalAlpha *= alpha; ctx.drawImage(c, x0, y - m.a * size, w, h);
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.drawImage(mathTint(id, img, w, h, color, size), x0, y - m.a * size, w, h);
   if (AUDIT.on) auditBox('math', id, x0, y - m.a * size, x0 + w, y - m.a * size + h, size, color);
   ctx.restore();
   return w;
+}
+// One named part of equation `id`, written \part{name}{...} in math.json. With the same x, y, size and align as
+// math(), the part lies exactly over the whole equation, so drawing it in another colour lights that term up.
+// Returns the part's box on screen {x, y, w, h, cx, cy}, for a frame, a brace or an arrow. alpha 0 draws nothing
+// and still returns the box.
+function mathPart(id, part, x, y, size, color = COL.ink, alpha = 1, align = 'center') {
+  const m = (window.MATH || {})[id], key = id + '#' + part, img = MATH_IMG[key];
+  if (!m || !img) throw new Error(`missing part "${part}" of equation ${id}: write \\part{${part}}{...} in math.json`);
+  const w = m.w * size, h = m.h * size, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x, y0 = y - m.a * size;
+  let b = MATH_BOX[key];
+  if (!b) { // where the part lies inside the equation, in fractions of its size, read once from the part's picture
+    const c = document.createElement('canvas'); c.width = 800; c.height = Math.max(1, Math.round(800 * m.h / m.w));
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+    const d = g.getImageData(0, 0, c.width, c.height).data; let x1 = c.width, y1 = c.height, x2 = -1, y2 = -1;
+    for (let q = 0; q < c.height; q++) for (let r = 0; r < c.width; r++) if (d[(q * c.width + r) * 4 + 3] > 20) { if (r < x1) x1 = r; if (r > x2) x2 = r; if (q < y1) y1 = q; if (q > y2) y2 = q; }
+    b = MATH_BOX[key] = x2 < 0 ? [0, 0, 1, 1] : [x1 / c.width, y1 / c.height, (x2 + 1) / c.width, (y2 + 1) / c.height];
+  }
+  const bx = { x: x0 + b[0] * w, y: y0 + b[1] * h, w: (b[2] - b[0]) * w, h: (b[3] - b[1]) * h };
+  bx.cx = bx.x + bx.w / 2; bx.cy = bx.y + bx.h / 2;
+  if (alpha > 0.002) { ctx.save(); ctx.globalAlpha *= alpha; ctx.drawImage(mathTint(key, img, w, h, color, size), x0, y0, w, h); ctx.restore(); }
+  return bx;
 }
 
 // ---------- small helpers used by most scenes ----------
@@ -410,14 +438,16 @@ function layoutGrid() {
 
 // ---------- title and credit ----------
 // The paper's title, authors and source from video.json, centred on the frame. Use it for the opening
-// (it should already be on screen in frame 0, which becomes the thumbnail) and again for the closing credit.
+// (it should already be on screen in frame 0, which becomes the thumbnail) and again for the closing credit,
+// with o.note for the line that says who made the video.
 function paperCard(alpha, o = {}) {
   if (alpha <= 0.002) return;
-  const { title = TL.title, authors = TL.authors, source = TL.source, y = 470, size = 76, maxW = 1400, kick = '' } = o;
+  const { title = TL.title, authors = TL.authors, source = TL.source, y = 470, size = 76, maxW = 1400, kick = '', note: line = '' } = o;
   const font = serif(size, 500), lines = wrapLines(title, font, maxW), lh = size * 1.16, top = y - (lines.length - 1) * lh / 2;
   if (kick) kicker(kick, W / 2, top - size - 26, alpha, COL.cyan, 'center');
   lines.forEach((l, i) => text(l, W / 2, top + i * lh, font, COL.ink, alpha, 'center'));
   const below = top + (lines.length - 1) * lh;
   if (authors) text(authors, W / 2, below + 92, ital(38), COL.dim, alpha, 'center');
   if (source) text(source, W / 2, below + (authors ? 150 : 96), mono(24), COL.cyan, alpha * 0.9, 'center');
+  if (line) text(line, W / 2, below + (authors ? 150 : 96) + (source ? 64 : 0), caps(24, 400), COL.dim, alpha, 'center');   // the closing card: who made the video
 }

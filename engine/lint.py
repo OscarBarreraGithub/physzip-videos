@@ -32,6 +32,15 @@ ANNOUNCE = [
     r"\bin this video,? we\b", r"\bwithout further ado\b", r"\bthe real question\b", r"\bthe answer (is|may|might) surpris", r"\bbut wait\b",
     r"\band that(?:'s| is) (the|exactly the) (point|key|whole)\b", r"\bthat(?:'s| is) (it|right|all)\.", r"\bsimple as that\b", r"\bthink again\b",
 ]
+# A promise of something to come. Say it where it belongs, or wait until then (checks/7-in-order.md).
+FORWARD = [
+    r"\bmore (on|about) (this|that|these|those|it) (later|below|shortly|soon|in a moment)\b", r"\blater in (this|the) video\b",
+    r"\b(explained|defined|discussed|introduced|covered|described) (later|below|shortly|in a moment|further on)\b",
+    r"\b(come|coming|comes) back to (this|that|it|these|them)\b", r"\bwe (return|will return|shall return) to (this|that|it)\b",
+    r"\b(will|shall) (become|turn out to be|prove) (important|useful|crucial|relevant|essential) (later|below|shortly|soon)?\b",
+    r"\bin a (moment|minute|bit)\b", r"\bas (will|we will) (be|become) (clear|shown|seen|explained)\b",
+    r"\bhold (on to )?that thought\b", r"\bkeep (this|that) in mind for later\b",
+]
 # Praise for the subject. Say what it does and let the viewer judge.
 HYPE = ("genius brilliant brilliantly stunning stunningly breathtaking mind-blowing incredible incredibly amazing amazingly astonishing "
         "astonishingly remarkable remarkably revolutionary revolutionize groundbreaking game-changing game-changer magical magic miraculous "
@@ -58,8 +67,21 @@ HETERONYMS = ("wind winds wound lead leads read live lives close closes tear tea
               "record records content contents desert produce refuse row rows sow does bass dove polish wound resume separate "
               "estimate estimates approximate duplicate alternate moderate deliberate graduate associate coordinate coordinates "
               "invalid project projects subject subjects conduct contract contrast convert decrease increase permit rebel reject "
-              "perfect use excuse house abuse learned read number").split()
+              "perfect use excuse house abuse learned read number "
+              "axes bases conjugate degenerate multiply").split()  # the last five are common in physics
 NEG_HEAD = r"\b(don't|doesn't|won't|isn't|aren't|can't|never)\b|^(what|why|how) .*\bnot\b|^(not|no)\b"
+
+
+PAPER_TERMS = set()  # words on the lists above that are terms in this paper ("magic", "landscape"); main() fills it
+
+
+def paper_terms(folder):
+    """A listed word that the paper uses three times or more is one of its terms. Adverbs stay listed."""
+    f = folder / "paper" / "paper.txt"
+    if not f.exists():
+        return set()
+    seen = re.findall(r"[a-z][a-z\-]*", f.read_text(errors="replace").lower())
+    return {w for w in set(HYPE) | set(TICS) if not w.endswith("ly") and seen.count(w) >= 3}
 
 
 def words(s):
@@ -73,12 +95,16 @@ def check_text(text, where, out, spoken=True):
         m = re.search(pat, low)
         if m:
             out.append(("ERROR", where, f'announcing phrase "{m.group(0)}": say the thing itself'))
+    for pat in FORWARD:
+        m = re.search(pat, low)
+        if m:
+            out.append(("ERROR", where, f'forward reference "{m.group(0)}": say it where it belongs, or wait until then'))
     for pat in NOT_X_BUT_Y:
         m = re.search(pat, low)
         if m:
             out.append(("ERROR", where, f'"not X, it is Y" framing ("{m.group(0)[:60]}"): state what it is'))
             break
-    toks = set(re.findall(r"[a-z][a-z\-]*", low))
+    toks = set(re.findall(r"[a-z][a-z\-]*", re.sub(r"\bsimply[- ](connected|laced)\b", " ", low))) - PAPER_TERMS
     for w in HYPE:
         if w in toks:
             out.append(("ERROR", where, f'hype word "{w}": describe what it does instead of praising it'))
@@ -170,6 +196,7 @@ def main():
     cfg = json.loads((folder / "video.json").read_text()) if (folder / "video.json").exists() else {}
     text = (folder / "SCRIPT.md").read_text()
     out = []
+    PAPER_TERMS.update(paper_terms(folder))
     header = text.split("\n---\n")[0]
     if text.count("\n---\n") < 2:
         out.append(("ERROR", "format", "SCRIPT.md needs: header, a line with only ---, the sections, a line with only ---, then notes"))
@@ -185,6 +212,9 @@ def main():
             out.append(("warn", "header", f'no "{field}" line in the header: say who the video is for and what it is based on'))
     if re.search(r"\b(TODO|TBD|XXX|lorem)\b|<[^>]*>|\[\.\.\.\]", text.split("\n---\n")[1] if text.count("\n---\n") else text):
         out.append(("ERROR", "format", "placeholder text is still in the script"))
+    for m in re.finditer(r"(\S*)[ \t]*\(pause\)", text, flags=re.I):
+        if not m.group(1) or m.group(1)[-1] not in ".?!\"”":
+            out.append(("ERROR", "format", f'"(pause)" after "{m.group(1)}": the mark goes after the end of a sentence'))
     sections, _ = narrate.parse_script(folder)
     nums = [n for sec in sections for n, _ in sec["lines"]]
     if nums != list(range(1, len(nums) + 1)):
@@ -224,6 +254,8 @@ def main():
     minutes = total / rate + 0.06
     summary = f"{errors} errors, {warns} warnings; {total} words in {len(nums)} lines and {len(sections)} sections, about {minutes:.1f} minutes at this pace"
     print(summary)
+    if PAPER_TERMS:
+        print(f"note: the paper uses {', '.join(sorted(PAPER_TERMS))} as its own terms, so the style lists leave them alone")
     want = cfg.get("minutes")
     if want and abs(minutes - want) > 0.2 * want:
         print(f"note: video.json asks for {want} minutes, which is about {round(want * rate)} words. Change the words, not the speed.")

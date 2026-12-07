@@ -12,12 +12,35 @@ The authors already worked out an order, a motivation and a way of presenting th
 - The motivation is the paper's motivation. Do not supply a different hook, a history the paper does not
   tell, or an application it does not mention.
 - An analogy that is not in the paper may explain a term the viewer lacks. It may not carry the argument.
-- Keep the paper's strength of claim. Where it models, estimates or conjectures, the script does not say
-  it shows or proves.
+- Keep the paper's strength of claim, in both directions. Where it models, estimates or conjectures, the
+  script does not say it shows or proves. Where it proves, derives or computes, the script does not say it
+  studies, explores or suggests.
+- A condition travels with its claim: the regime, the order of approximation, the gauge, the assumption.
+  It is in the sentence that makes the claim, or on screen with it. A bound stays a bound.
 - Every number comes from the paper, or is marked in the notes as computed or illustrative.
+- One name for one thing, and it is the paper's name. A symbol keeps one meaning.
+- A step the paper skips and the script fills in is marked in the notes as ours, so the second reader checks it.
+- Keep the paper's order without giving a tour of it. The subject of a sentence is the physics. "The
+  authors" appears where it marks how strong a claim is.
+- A joining word ("so", "therefore", "because") stands only where the paper makes that link.
+- Where the script says why the work matters, it gives a consequence: what can now be said, computed or
+  excluded.
 
 `NOTES.md` is where this is worked out: one row for each section of the paper, and what the video keeps
 of it.
+
+## In order
+
+Plan the order before writing a sentence. In `NOTES.md`, each row of the section table says what the
+viewer has after it. Then write so that the script can be followed in one pass:
+
+- A beat uses only what earlier beats gave, and what this viewer already knows.
+- Nothing is promised for later. If a thing matters at minute three, it is introduced at minute three.
+- Nothing is taken up a second time to add what was missed the first time.
+
+The paper's own order usually gives this. When a draft jumps back and forth, look for the place where it
+left the paper's order. `checks/7-in-order.md` is the second reader's check, and `./video lint` rejects
+phrases such as "more on this later".
 
 ## Depth by level
 
@@ -28,6 +51,10 @@ of it.
 | results and conclusions | what came out and why it matters | what came out and why it matters | each result | results and their limits |
 | terms of the subfield | replaced by everyday words | explained before use | used | used |
 | equations | none | few, on the picture | as needed | as needed |
+
+At levels b and c the names, symbols and standard methods of the viewer's field are used without comment.
+What the paper itself introduces or changes is explained once. Explaining what the viewer already knows
+is a fault, and the second reader looks for it.
 
 ## Results and numbers
 
@@ -76,7 +103,8 @@ is the second reader's check. guide/sources.md says where these rules come from.
     Not spoken: what was left out, where each claim is in the paper.
 
 A numbered line is a beat: one idea and one picture. Sentences are numbered inside it, so the third
-sentence of line 12 is `12.3` everywhere in the tools.
+sentence of line 12 is `12.3` everywhere in the tools. `(pause)` after a sentence leaves about a second
+of silence there.
 
 ## Style
 
@@ -96,6 +124,11 @@ gives the line for each.
 
 About 1,000 words make five minutes at the default pace. Reach the length by choosing what to cover.
 Do not compress an argument to fit: cut a topic instead.
+
+## Techniques
+
+Everything above is required. Ways of writing that help some papers and some viewers are in `skills/`,
+and the choice among them is yours.
 
 ## The second reader
 

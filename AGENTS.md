@@ -27,6 +27,18 @@ was checked and what was not.
    enforces this for the script. guide/2-script.md has the rules.
 8. **When the person asks for a change, make that change** and leave the rest as it was.
 
+## What is required and what is yours to choose
+
+The steps below, the rules in the guides and the checks in `checks/` are required. They test the
+result: true to the paper, in the paper's order, right for this viewer, pronounced correctly, readable.
+
+`skills/` holds techniques: how to light up one term of an equation, draw a Feynman or a Penrose diagram,
+put the paper's own figure on screen with marks on it, write a derivation line by line. Read
+`skills/README.md` once. Which techniques to use is your decision for this paper and this viewer. No
+check asks whether one was used.
+
+The level decides what is explained. A viewer in the field is not told what standard notation means.
+
 ## What to say before you start
 
 A video made in one pass will be accurate. It will probably be dull, and it will probably miss what
@@ -85,7 +97,8 @@ the outline is right. Show them the script before making any audio. guide/5-your
 1. Fill in `NOTES.md`: what the paper did, what is new, what to take away; the paper's own sections in
    order with what the video keeps of each; what the paper assumes the reader knows.
 2. Write `SCRIPT.md`. The sections follow the paper's order. Depth depends on the level. About
-   `minutes` of narration (five by default).
+   `minutes` of narration (five by default). Nothing is used before it is introduced and nothing is
+   promised for later: plan the order in the notes first.
 3. `./video lint NAME` until it reports no errors.
 
 guide/2-script.md has the format and the style rules.
@@ -118,6 +131,8 @@ makes the same lines in several voices.
     ./video check NAME      listens to every sentence: first the words, then the sounds of each term
 
 Fix what the check reports with a respelling in `video.json`, never by changing the paper's terms.
+Physics names and terms are held to the shared list in `voices/lexicon.json`. A name that is not in it
+has to be looked up and listed before the check passes.
 `./video hear NAME 12.3` shows one sentence sound by sound, and `./video try NAME 12.3 WORD a b c` tries
 respellings. guide/4-voice.md has the method.
 
@@ -130,7 +145,11 @@ that names it. Then:
     ./video audit NAME      measures every frame: text off the frame, overlapping, too small, shown too briefly
     ./video stills NAME "3.1@0.9"     a full-size frame when you need a closer look
 
-guide/3-pictures.md has the drawing functions and the rules. Those are for Slate. Each other style is
+Then the second look at the frames: a second agent compares the contact sheets with the paper, equation
+by equation. `checks/frames.md` has the list. Fix what it finds before rendering.
+
+guide/3-pictures.md has the drawing functions and the rules, and `skills/` has the techniques for
+equations, diagrams and the paper's figures. Those are for Slate. Each other style is
 written in its own tool and has no `scenes/` folder and no audit: read the README in its folder
 (styles/manim, styles/hyperframes, styles/whiteboard) and copy its example from examples/pendulum.
 
@@ -153,10 +172,11 @@ from it.
 ### 10. Offer to share what was learned
 
 When the video is done and something general was learned, tell the person in two sentences what could
-be shared and why it would help others. There are three kinds:
+be shared and why it would help others. There are four kinds:
 
 - lessons from `lessons/mine.md`;
 - changes you made to a check, a guide, a lint rule, a style or a voice;
+- pronunciations you had to look up, for the shared list (`./video contribute sounds NAME`);
 - the pair: this video's notes, outline, script, review and feedback log, as an example of how a paper
   became a video. It names the paper. It does not contain the paper's text or the video.
 

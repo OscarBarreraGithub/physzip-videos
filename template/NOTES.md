@@ -23,9 +23,21 @@ One row for each section of the paper, in the paper's order. The script follows 
 most of the body is "one or two sentences"; at level b each section gets a part of the script; at level c
 the introduction is short and the body carries the video.
 
-| section of the paper | what it does | in the video | part of the script |
-|---|---|---|---|
-| 1 Introduction | TODO | kept / shortened / one or two sentences / left out | TODO |
+| section of the paper | what it does | in the video | what the viewer has after it | part of the script |
+|---|---|---|---|---|
+| 1 Introduction | TODO | kept / shortened / one or two sentences / left out | TODO | TODO |
+
+The fourth column is the plan for the order. Each row may use what the rows above it gave and nothing
+from the rows below. For a row marked "left out", write what it defined that a kept row still uses.
+
+## Why it matters, in the paper's words
+
+Copy the two or three sentences where the paper says why the work matters, with their place. Then one
+sentence of your own: what can now be said, computed or excluded that could not be before. If the paper
+names what stood in the way, copy that too. If it names nothing, write "none". Mark anything here that is
+your reading and not the paper's.
+
+TODO
 
 ## What the paper assumes the reader knows
 
@@ -37,8 +49,8 @@ level has it. If not, the script explains it before its first use, in as few sen
 
 ## Equations to show
 
-At most a handful. For each: where it is in the paper, what every symbol means in plain words, and the
-picture it goes with. An equation with no picture is usually better said in words.
+At most a handful. For each: where it is in the paper, what it says, the meaning of any notation the
+paper itself introduces, and the picture it goes with. Standard notation of the viewer's field needs no gloss. An equation with no picture is usually better said in words.
 
 | id in math.json | where in the paper | what it says in words | picture |
 |---|---|---|---|

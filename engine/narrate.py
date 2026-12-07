@@ -47,7 +47,10 @@ def parse_script(folder):
             sections.append(section)
         m = re.match(r"^(\d+)\.\s+(.*\S)\s*$", line)
         if m and section is not None:
-            section["lines"].append((int(m.group(1)), m.group(2)))
+            spoken, after = split_pauses(m.group(2))
+            section["lines"].append((int(m.group(1)), spoken))
+            if after:
+                section.setdefault("pauses", {})[int(m.group(1))] = after
     return sections, hashlib.sha256(text.encode()).hexdigest()
 
 
@@ -59,6 +62,20 @@ def fix(s, table):
 
 def sentences(text):
     return [s.strip() for s in re.split(r'(?<=[.?!])\s+(?=[A-Z"“])', text) if s.strip()]
+
+
+PAUSE, PAUSE_SECONDS = re.compile(r"\s*\(pause\)\s*", re.I), 0.9
+
+
+def split_pauses(line):
+    """A line with its (pause) marks taken out, and the numbers of the sentences that a mark follows.
+
+    "(pause)" after a sentence in SCRIPT.md adds a silence there: time to read an equation or take in a result."""
+    chunks, after, k = PAUSE.split(line), set(), 0
+    for c in chunks[:-1]:
+        k += len(sentences(c))
+        after.add(k)
+    return " ".join(c for c in chunks if c).strip(), after
 
 
 def say_table(cfg, engine):
@@ -118,6 +135,8 @@ def build(folder, sections, engine, cfg, pace="steady", lead=LEAD, tail=TAIL):
                 cues[f"{num}.{k}"] = cue
                 parts.append(audio)
                 t += len(audio) / sr
+                if k in sec.get("pauses", {}).get(num, ()):
+                    pause(PAUSE_SECONDS)
             lines_out[num] = {"start": round(line_start, 3), "end": round(t, 3)}
         out_sections.append({"title": sec["title"], "start": round(sec_start, 3), "end": round(t, 3),
                              "lines": [n for n, _ in sec["lines"]]})

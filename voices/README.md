@@ -7,6 +7,14 @@ of the one you want, for example `"phonon:Maeve"`.
 All of them run on a CPU with no account. The models are Phonon 31M by Gradium and Kokoro-82M by hexgrad,
 both under the Apache 2.0 licence. `engine/tts.py` shows how an engine is wrapped.
 
+## How physics words are said
+
+`lexicon.json` is the shared list of names and terms with the sounds they must have: Weyl, 't Hooft,
+Schwarzschild, eigenvalue, lepton, and about a hundred more. `./video check` holds every voice to it.
+A model wrote the first entries, and no physicist has gone through all of them. If an entry is wrong,
+or a name you needed is missing, correct the file and send the change: one correction fixes the word in
+every later video. `./video contribute sounds NAME` prepares the entries a video added.
+
 ## Adding a voice
 
 1. Add an entry to `voices.json`: `id`, `name`, `voice` (engine and voice name), `speed`, `pace`, a short

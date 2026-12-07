@@ -22,6 +22,16 @@ in the author's words. Leave a question out when the author has already answered
    Answer: TODO
 8. Are there names or terms that are often mispronounced?
    Answer: TODO
+9. What was hard here that others had not managed?
+   Answer: TODO
+10. What did you expect to find, and what would the other answer have meant?
+   Answer: TODO
+11. What is the first objection you hear, and what do you say to it?
+   Answer: TODO
+
+Ask the author to state the finding in their own words before you show them your reading of the paper.
+What the author says beyond the paper is voiced as the author's view, with their yes. The paper's claims
+stay at the paper's strength.
 
 ## Decisions made while editing
 

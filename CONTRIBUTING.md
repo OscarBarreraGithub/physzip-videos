@@ -25,6 +25,10 @@ that opens the issue already filled in, and you press Submit.
 explaining it", "the voice read the equation aloud and nobody could follow". Your agent collects these in
 `lessons/mine.md` as you work. `./video contribute lesson` prepares them.
 
+**A pronunciation.** A name or a term the voice got wrong, with the right sounds. `voices/lexicon.json`
+is the shared list, and every video's voice is held to it, so one correction fixes the word for everyone.
+`./video contribute sounds NAME` prepares the entries a video added.
+
 **A check.** When a reader of the script could have caught the problem, the lesson belongs in `checks/` as
 a question the second reader answers for every video. checks/README.md says how to write one.
 

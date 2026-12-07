@@ -19,27 +19,43 @@ script has a file in `videos/NAME/scenes/`. Files load in name order; `00_shared
 
 ## Rules
 
+These hold for every video. The audit and the second look at the frames test them.
+
 - **Each thing appears on the word that names it.** Use `cw`. A picture that arrives early gives the
   point away, and one that arrives late is not looked at.
 - **One idea on screen at a time.** At most about twelve pieces of text, usually far fewer.
 - **Frame 0 is the thumbnail.** Start with the title card, not an empty frame.
-- **Say it plainly before showing the equation.** Then show the equation and point at its parts.
-- **Keep one example and one set of colours through the video.** A colour means the same thing in every scene.
-- **Keep inside `SAFE`** (120 to 1800 across, 150 to 1010 down). Use `mathSize(id, size)` to place labels
-  around an equation.
-- **On-screen words follow the script's style rules.** The linter reads them too.
-- **Something should move at least every five seconds.**
-- **Show where before how.** Before a mechanism, show which part of the whole picture it belongs to.
-- **Label every arrow, mark and icon, or remove it.**
-- **Spell out an abbreviation on screen the first time it is spoken.** That costs no narration time.
+- **Everything can be read.** Keep inside `SAFE` (120 to 1800 across, 150 to 1010 down). An equation
+  that is read has letters about 44 px high and labels about 28 px. If it does not fit, split it or show
+  the part that matters. Do not shrink it to fit.
 - **Words that are shown and not spoken need time to be read:** half a second, and three tenths of a
   second for each word.
-- **Walk through an equation.** Show it whole, hold it for two seconds, then light up one term at a
-  time, starting with the notation the viewer knows and ending with what is new in the paper.
-- **Cover the words and look again.** If the pictures alone no longer tell the story, the scene is
-  only decorated text.
+- **An equation stands still while it is read.** Movement is the action the sentence names. Nothing
+  drifts or pulses to keep the frame busy.
+- **A colour means the same thing in every scene, and so does a symbol.**
+- **Every equation and every number on screen is the paper's.** Compare each one with `paper/paper.tex`
+  sign for sign, index for index. A number that is drawn is in the notes with its source.
+- **On-screen words follow the script's style rules.** The linter reads them too.
+- **A figure from the paper carries its figure number and the paper** (`credit`).
+- **The last frame is the paper's card:** title, authors, arXiv number and version, and one line that
+  says who made the video. `paperCard(alpha, { note: 'A machine-made explainer. The authors of the paper
+  did not make it. The voice is synthetic.' })`. When an author directed the video, say that instead.
 
-guide/sources.md says where the last six rules come from.
+## Techniques
+
+Ways of drawing that help some papers and some viewers. They are in `skills/`, and the choice among them
+is yours: `skills/equations.md` for lighting up a term or walking through a derivation,
+`skills/diagrams.md` for Feynman and Penrose diagrams, `skills/figures.md` for the paper's own figures,
+`skills/manim/` for the Manim style. A few more that are often useful:
+
+- Show where before how. Before a mechanism, show which part of the whole picture it belongs to.
+- At levels g and a, say a thing plainly before showing its equation.
+- Spell out on screen an abbreviation this viewer may not know, the first time it is spoken. That costs
+  no narration time.
+- Cover the words and look again. If the pictures alone no longer tell the story, the scene is only
+  decorated text.
+
+The level decides what is explained. A viewer in the field is not shown what a standard symbol means.
 
 ## Drawing functions (engine/lib.js)
 
@@ -47,7 +63,7 @@ guide/sources.md says where the last six rules come from.
 |---|---|
 | timing | `cs ce cw`, `appear(t, at, dur)`, `seg(t, a, b)`, `eio`, `lerp`, `clamp`, `pulse` |
 | text | `text`, `note` (italic remark), `kicker` (small capitals label), `wrap`, `paperCard` (title card) |
-| mathematics | `math(id, x, y, size, color, alpha)` for an entry of `math.json`, `mathSize` |
+| mathematics | `math(id, x, y, size, color, alpha)` for an entry of `math.json`, `mathSize`; `mathPart(id, part, x, y, size, color, alpha)` for one named part, written `\\part{name}{...}` in `math.json` |
 | shapes | `lineP`, `arrow`, `curveP`, `poly`, `circle`, `dot`, `box`, `card`, `chip`, `tick`, `cross` |
 | graphs | `graph({x, y, w, h, x0, x1, y0, y1})`, `axes`, `plot` |
 | particle lines | `propagator(kind, ax, ay, bx, by, u)` with kind `fermion`, `photon`, `gluon`, `scalar`, `ghost`, `plain` or `double`; `bend` makes the two halves of a loop; `vertex`, `blob` |

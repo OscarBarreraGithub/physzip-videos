@@ -104,6 +104,9 @@ def report(folder, rows):
                 "The script was changed for three rounds and these remained. They are for you to decide.", ""] + [f"- {f}" for f in rev["open"]]
     out += ["", "## What I looked at myself", "",
             "<!-- Which contact sheets and stills you opened, and what you changed because of them. -->", "",
+            "## The second look at the frames", "",
+            "<!-- Who compared the frames with the paper (checks/frames.md): a second agent, or you. What was found:",
+            "     an equation that differed from the paper, an arrow at the wrong thing, a name that differed between voice and picture. -->", "",
             "## What nobody has checked", "",
             "- Nobody has listened to the narration. The checks compare words and sounds; they cannot judge whether the voice is pleasant, natural or well paced.",
             "- Nobody has watched the video in motion. The checks look at still frames.",

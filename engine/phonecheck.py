@@ -10,12 +10,16 @@ A phoneme recogniser (wav2vec2, trained to write speech as IPA) transcribes each
 sounds. Word-level speech recognition (check.py) cannot do this job: it writes "leptons" for a
 voice that said "leptins", and "chiral" for one that said "shy-ral".
 
-Three kinds of word:
-  listed terms    words under "ipa" in video.json with the sounds they must have
-                  ("leptons": "lɛptɑnz", or a list of accepted forms). Any difference is reported.
-  uncommon words  words that are rare in ordinary English (names, jargon). They are held to the
+Four kinds of word:
+  listed terms    words in voices/lexicon.json (the shared list of physics names and terms) and words
+                  under "ipa" in video.json ("leptons": "lɛptɑnz", or a list of accepted forms).
+                  video.json wins. Any difference from the listed sounds is reported.
+  uncommon words  words that are rare in ordinary English (jargon). They are held to the
                   dictionary's sounds (espeak, US English). When the dictionary is wrong about a word,
                   list the word under "ipa" with the right sounds.
+  names           an uncommon word with a capital in the middle of a sentence that is in neither list.
+                  The dictionary only guesses at names, so the check fails until the name has been
+                  looked up and listed under "ipa", with the dictionary's sounds if they are right.
   the rest        compared with the dictionary and reported only when far off.
 Unstressed vowels are left out of every comparison, because fluent speech drops and merges them and the
 recogniser cannot place them. A full vowel that goes missing ("leptons" said as "leptins") is still caught.
@@ -26,6 +30,7 @@ import difflib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves the
 import gates  # noqa: E402
 
 MODEL = "facebook/wav2vec2-lv-60-espeak-cv-ft"
+LEXICON = Path(__file__).resolve().parent.parent / "voices" / "lexicon.json"
 RARE = 3.5  # words below this Zipf frequency (rarer than about three uses per million words) are checked strictly
 STOP = set("the a an and as at of to in is it its or for that there their them you can has was be by on with from this these "
            "those so but not no does do how what where which who why if only one two both each own too".split())
@@ -143,17 +149,35 @@ def uncommon(key):
 
 
 def split_words(text):
-    return re.findall(r"[A-Za-z0-9'’\-]+", text)
+    return re.findall(r"[A-Za-z0-9À-ÖØ-öø-ɏ'’\-]+", text)
+
+
+def plain(word):
+    """The word without accents and with a straight apostrophe: Kähler -> Kahler."""
+    return "".join(c for c in unicodedata.normalize("NFKD", word) if not unicodedata.combining(c)).replace("’", "'").strip("'-")
 
 
 def key_of(word):
-    return word.lower().replace("’", "'").strip("'-")
+    return plain(word).lower()
+
+
+def lookup(terms, word):
+    """The accepted sounds of a word from the lists, or None. A plural or a possessive is matched from the singular."""
+    exact, key = plain(word), key_of(word)
+    for k in (exact, key):  # a key with a capital (Lie) matches that spelling only
+        if k in terms:
+            return terms[k]
+    for end in ("'s", "s"):
+        for k in (exact[:-len(end)], key[:-len(end)]):
+            if key.endswith(end) and k in terms:
+                return [x + ("s" if x[-1] in "ptkfθ" else "z") for x in terms[k]]
+    return None
 
 
 def judge(rec, text, audio, sr, terms):
-    """One entry per word: (word, wanted, heard, kind, ok) with kind 'listed', 'uncommon' or 'plain'."""
+    """One entry per word: (word, wanted, heard, kind, ok) with kind 'listed', 'name', 'uncommon' or 'plain'."""
     words = split_words(text)
-    listed = {i: terms[key_of(w)] for i, w in enumerate(words) if key_of(w) in terms}
+    listed = {i: lookup(terms, w) for i, w in enumerate(words) if lookup(terms, w)}
     want = [listed[i][0] if i in listed else d for i, d in enumerate(dictionary(words))]
     exp, owner = [], []
     for wi, ipa in enumerate(want):
@@ -175,6 +199,8 @@ def judge(rec, text, audio, sr, terms):
         if wi in listed:
             good = set().union(*(accepted(key, skeleton(rec.split(x))) for x in listed[wi]))
             out.append((w, " or ".join(listed[wi]), heard, "listed", b in good))
+        elif uncommon(key) and wi > 0 and w[0].isupper() and not w.isupper():
+            out.append((w, want[wi], heard, "name", False))  # the dictionary guesses at names
         elif uncommon(key):
             out.append((w, want[wi], heard, "uncommon", b in accepted(key, skeleton(rec.split(want[wi])))))
         else:
@@ -183,9 +209,16 @@ def judge(rec, text, audio, sr, terms):
     return out
 
 
+def table(cfg):
+    """Word -> accepted sounds: the shared list in voices/lexicon.json, then this video's own "ipa" entries on top."""
+    terms = {k: v["ipa"] for k, v in json.loads(LEXICON.read_text())["words"].items()} if LEXICON.exists() else {}
+    terms.update({key_of(k): ([v] if isinstance(v, str) else list(v)) for k, v in cfg.get("ipa", {}).items()})
+    return terms
+
+
 def load(folder):
     cfg = json.loads((folder / "video.json").read_text()) if (folder / "video.json").exists() else {}
-    terms = {key_of(k): ([v] if isinstance(v, str) else list(v)) for k, v in cfg.get("ipa", {}).items()}
+    terms = table(cfg)
     tl_path = folder / "timeline.js"
     if not tl_path.exists():
         raise SystemExit(f'no timeline.js in {folder}: run "./video voice {folder.name}" first')
@@ -194,18 +227,21 @@ def load(folder):
 
 def show_terms(folder):
     cfg, terms, tl = load(folder)
+    own = {key_of(k) for k in cfg.get("ipa", {})}
     seen = {}
     for cid, c in tl["cues"].items():
         words = split_words(c["text"])
-        for w, d in zip(words, dictionary(words)):
-            k = key_of(w)
-            if k in terms or uncommon(k):
-                seen.setdefault(k, [" or ".join(terms[k]) if k in terms else d, "listed" if k in terms else "dictionary", cid, 0])[3] += 1
+        for wi, (w, d) in enumerate(zip(words, dictionary(words))):
+            k, have = key_of(w), lookup(terms, w)
+            if have or uncommon(k):
+                src = ("video.json" if k in own else "lexicon") if have else "GUESS" if wi > 0 and w[0].isupper() and not w.isupper() else "dictionary"
+                seen.setdefault(k, [" or ".join(have) if have else d, src, cid, 0])[3] += 1
     print(f"{'word':20s} {'sounds wanted':28s} {'from':11s} first in   uses")
     for k, (ipa, src, cid, n) in sorted(seen.items()):
         print(f"{k:20s} /{ipa + '/':27s} {src:11s} {cid:>8s}   {n}")
-    print(f'{len(seen)} words are held to an exact target. Read the "dictionary" rows: where the dictionary has a name or a term\n'
-          'wrong, list the word under "ipa" in video.json with the right sounds, in the same symbols.')
+    print(f'{len(seen)} words are held to an exact target. "lexicon" rows come from voices/lexicon.json. Read the "dictionary" rows:\n'
+          'where the dictionary has a term wrong, list the word under "ipa" in video.json with the right sounds, in the same\n'
+          'symbols. A "GUESS" row is a name the dictionary does not know. Look up how it is said and list it; the check fails until then.')
 
 
 def try_spellings(folder, cid, word, cands):
@@ -221,7 +257,7 @@ def try_spellings(folder, cid, word, cands):
     table = narrate.say_table(cfg, engine)
     rec = Recogniser()
     forced = dict(terms)
-    forced.setdefault(key_of(word), [dictionary([word])[0]])
+    forced.setdefault(key_of(word), lookup(terms, word) or [dictionary([word])[0]])
     print(f"sentence {cid}: {text}\nwanted /{' or '.join(forced[key_of(word)])}/")
     for cand in [None] + cands:
         spoken = narrate.fix(text, table) if cand is None else narrate.fix(re.sub(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", cand, text), table)
@@ -257,7 +293,7 @@ def main():
     cfg, terms, tl = load(folder)
     rec = Recogniser()
     audio, sr = sf.read(folder / "audio" / "narration.wav", dtype="float32")
-    counts = {"listed": 0, "uncommon": 0, "plain": 0}
+    counts = {"listed": 0, "name": 0, "uncommon": 0, "plain": 0}
     checked = set()
     for cid, c in tl["cues"].items():
         clip = audio[max(0, int((c["start"] - 0.1) * sr)): int((c["end"] + 0.1) * sr)]
@@ -266,13 +302,20 @@ def main():
                 checked.add(key_of(w))
             if not ok:
                 counts[kind] += 1
+                if kind == "name":
+                    print(f"{cid:>5}  NAME     {w:16s} no listed sounds. The dictionary guesses /{want}/  heard /{heard}/")
+                    continue
                 label = {"listed": "TERM    ", "uncommon": "uncommon", "plain": "word    "}[kind]
                 print(f"{cid:>5}  {label} {w:16s} wanted /{want}/  heard /{heard}/")
     bad = sum(counts.values())
-    summary = (f"{counts['listed']} listed terms and {counts['uncommon']} uncommon words off target, {counts['plain']} other words far "
-               f"from the dictionary; {len(checked)} distinct terms held to exact sounds in {len(tl['cues'])} sentences")
+    summary = (f"{counts['listed']} listed terms and {counts['uncommon']} uncommon words off target, {counts['name']} names with no listed sounds, "
+               f"{counts['plain']} other words far from the dictionary; {len(checked)} distinct terms held to exact sounds in {len(tl['cues'])} sentences")
     print(summary)
-    if bad:
+    if counts["name"]:
+        print('A NAME line is a name that is in neither voices/lexicon.json nor "ipa" in video.json. Look up how it is said (the person,\n'
+              'a recorded talk, an encyclopedia), then list it under "ipa" in video.json. If the guess is right, list the guess.\n'
+              f'"./video contribute sounds {folder.name}" prepares your entries for the shared list.')
+    if bad - counts["name"]:
         print(f'For each line: try respellings with "./video try {folder.name} SENTENCE WORD spelling1 spelling2", or reword.\n'
               'If the voice is right and the target is wrong (a name the dictionary does not know), put the right sounds under "ipa".')
     gates.record(folder, "sounds", bad == 0, summary, "audio")

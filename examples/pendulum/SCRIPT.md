@@ -14,11 +14,11 @@ Style: plain declarative sentences. See guide/2-script.md.
 
 ## The pull toward the middle
 
-2. Gravity pulls the weight back toward the middle. While the swing is small, this force is in proportion to the distance from the middle.
+2. Gravity pulls the weight down, and the string holds it on a curved path, so the weight is drawn along the path toward the middle. The path is level at the bottom and steeper farther out, so while the swing is small this force is in proportion to the distance from the middle.
 
 ## A narrow swing and a wide one
 
-3. Compare a narrow swing with one twice as wide. At twice the distance the force is twice as strong, so the weight moves twice as fast all the way along. It has twice as far to go at twice the speed, and the time comes out the same.
+3. Compare a narrow swing with one twice as wide. At twice the distance the force is twice as strong, so the weight gains speed twice as quickly and is twice as fast at each matching point. It has twice as far to go at twice the speed, and the time comes out the same.
 
 ## What sets the period
 
@@ -34,7 +34,7 @@ Style: plain declarative sentences. See guide/2-script.md.
 
 ## Notes
 
-- This script went through three rounds with the second reader. Round one found nine things: the word "bob" was never explained, "small" had no size, the period was never defined, the formula was read aloud to a viewer who could not take it in by ear, and the argument for why the width drops out had lost its middle step. Round two found that the fixes had crowded one beat, which was then split, and that the sentences about the length were separated by the one about gravity. REVIEW.md has the review of the script as it now stands.
+- This script went through three rounds with the second reader, and a fourth when the checks were extended. Round one found nine things: the word "bob" was never explained, "small" had no size, the period was never defined, the formula was read aloud to a viewer who could not take it in by ear, and the argument for why the width drops out had lost its middle step. Round two found that the fixes had crowded one beat, which was then split, and that the sentences about the length were separated by the one about gravity. The later round put back two cut steps: why the pull grows with the distance, and that a force sets how quickly the speed changes. REVIEW.md has the review of the script as it now stands.
 - "Small" means a few degrees. At twenty degrees the period is about one percent longer, which the video does not cover.
 - The force along the arc is proportional to the sine of the angle. "In proportion to the distance" is the small-angle statement.
 - The formula for the period is on the picture and is not read aloud.

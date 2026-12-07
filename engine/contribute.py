@@ -5,6 +5,7 @@ Usage: PY -I engine/contribute.py                      what there is to contribu
        PY -I engine/contribute.py lesson               prepare your own lessons (lessons/mine.md)
        PY -I engine/contribute.py changes              prepare the instruction files you changed, as a diff
        PY -I engine/contribute.py pair NAME            prepare one video's notes, outline, script, review and feedback log
+       PY -I engine/contribute.py sounds NAME          prepare the pronunciations a video added, for voices/lexicon.json
        PY -I engine/contribute.py send FILE --user-said-yes
 
 Preparing writes one file into contributions/. That file is exactly what would be sent, and nothing is
@@ -82,6 +83,11 @@ def overview():
     print(f"  pairs      {len(vids)} videos, {len(logged)} with a feedback log" + ("      ./video contribute pair NAME" if vids else ""))
     for v in vids[:12]:
         print(f"               {v}" + ("  (has feedback)" if v in logged else ""))
+    said = {v: new_sounds(ROOT / "videos" / v) for v in vids if (ROOT / "videos" / v / "video.json").exists()}
+    said = {v: n for v, n in said.items() if n}
+    print(f"  sounds     {sum(len(n) for n in said.values())} pronunciations the shared list lacks" + ("      ./video contribute sounds NAME" if said else ""))
+    for v, n in list(said.items())[:12]:
+        print(f"               {v}: {', '.join(sorted(n))}")
     print("\nNothing is sent until the person has read the prepared file and said yes.")
 
 
@@ -122,6 +128,36 @@ def pair(name):
           ". It leaves out the paper's text, the audio, the video and the description of the viewer. Make sure the person knows that.")
 
 
+def find(name):
+    folder = next((d for d in (ROOT / "videos" / name, ROOT / "examples" / name, Path(name)) if (d / "video.json").exists()), None)
+    if not folder:
+        raise SystemExit(f"no video called {name}")
+    return folder
+
+
+def new_sounds(folder):
+    """The "ipa" entries of a video that the shared list does not have, or has differently."""
+    have = json.loads((ROOT / "voices" / "lexicon.json").read_text())["words"]
+    own = json.loads((folder / "video.json").read_text()).get("ipa", {})
+    out = {}
+    for word, ipa in own.items():
+        ipa = [ipa] if isinstance(ipa, str) else list(ipa)
+        key = word if word in have else word.lower()
+        if set(ipa) - set(have.get(key, {}).get("ipa", [])):
+            out[key] = ipa
+    return out
+
+
+def sounds(name):
+    new = new_sounds(find(name))
+    if not new:
+        raise SystemExit('This video lists no pronunciation that voices/lexicon.json lacks. Entries go under "ipa" in video.json.')
+    rows = "\n".join(f'  "{w}": {{"ipa": {json.dumps(ipa, ensure_ascii=False)}, "like": "TODO a plain hint, for example vile"}},' for w, ipa in sorted(new.items()))
+    write("sounds", f"How to say {', '.join(sorted(new)[:6])}" + (" and others" if len(new) > 6 else ""),
+          "For voices/lexicon.json. Each was looked up, and a voice was checked against it.\n\nSource for each: TODO where you found how it is said.\n\n```\n" + rows + "\n```\n",
+          "This holds only the words and their sounds. Fill in the hints and the source before showing it.")
+
+
 def send(path, yes):
     path = Path(path) if Path(path).exists() else ROOT / path
     if not path.exists():
@@ -134,7 +170,7 @@ def send(path, yes):
     title = text.splitlines()[0].lstrip("# ").strip()
     kind = (re.search(r"^Kind: (\w+)", text, re.M) or [None, "lesson"])[1]
     body = text.split("\n---\n", 1)[-1].strip()
-    label = {"lesson": "lesson", "pair": "paper-script-pair", "changes": "lesson"}.get(kind, "lesson")
+    label = {"lesson": "lesson", "pair": "paper-script-pair", "changes": "lesson", "sounds": "pronunciation"}.get(kind, "lesson")
     if shutil.which("gh"):
         r = subprocess.run(["gh", "issue", "create", "-R", CFG["github"], "--title", title, "--body-file", "-"], input=body, text=True, capture_output=True)
         if r.returncode == 0:
@@ -160,6 +196,8 @@ def main():
         changes()
     elif a[0] == "pair" and len(a) > 1:
         pair(a[1])
+    elif a[0] == "sounds" and len(a) > 1:
+        sounds(a[1])
     elif a[0] == "send" and len(a) > 1:
         send(a[1], "--user-said-yes" in sys.argv)
     else:

@@ -86,7 +86,8 @@ def brief(folder, cfg, rnd):
     if rnd > 1 and prev.exists():
         out += [f"## This is round {rnd}", "",
                 "The writer changed the script after the review below. Check that each finding was dealt with, then answer every",
-                "check again for the script as it now stands. A fix can break something else.", "",
+                "check again for the script as it now stands. A fix can break something else. List a finding only if it is new or",
+                "still not fixed.", "",
                 "```", prev.read_text().strip(), "```", ""]
     out += ["## What to write", "", f"Write `{rel}/REVIEW.md` in exactly this form:", "", "```",
             "# Review", "", f"Script: {stamp(folder)}", "Reviewer: second agent", ""]
@@ -100,6 +101,8 @@ def brief(folder, cfg, rnd):
             "- Under `fix`, one bullet for each finding. Start it with the sentence id (like `4.2`), or with `script` when it concerns the whole.",
             "  Say what this viewer would not follow or what departs from the paper, then what to change. Leave the rewriting to the writer.",
             "- Under `pass`, say what you checked. A pass with no reason is not accepted.",
+            "- A finding about what the paper says quotes the paper and gives the place (section, equation or line).",
+            "- If there is something you could not judge, say so under that check in a line that starts with `Could not judge:`.",
             "- Report findings a viewer would notice. The wording style is checked by a separate tool, so leave it alone.",
             "- If the writer, not a second agent, is doing this review, write `Reviewer: same agent`. That is recorded as a weaker review.", "",
             "## The checks", ""]

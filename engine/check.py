@@ -93,7 +93,7 @@ def compare(expected, heard, table=(), cid=""):
 def glossary(text, terms):
     """The sentence's rare words, given to the recogniser so that it spells them the way the script does."""
     import phonecheck
-    rare = [w for w in phonecheck.split_words(text) if phonecheck.key_of(w) in terms or phonecheck.uncommon(phonecheck.key_of(w))]
+    rare = [w for w in phonecheck.split_words(text) if phonecheck.lookup(terms, w) or phonecheck.uncommon(phonecheck.key_of(w))]
     return ", ".join(dict.fromkeys(rare))
 
 
@@ -134,7 +134,8 @@ def main():
     folder = Path(sys.argv[1]).resolve()
     cfg = json.loads((folder / "video.json").read_text()) if (folder / "video.json").exists() else {}
     table = cfg.get("heard", [])
-    terms = {k.lower() for k in cfg.get("ipa", {})}
+    import phonecheck
+    terms = phonecheck.table(cfg)
     model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=4)
 
     def hear(audio=None, path=None, hint=None):

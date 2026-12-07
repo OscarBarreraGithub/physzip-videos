@@ -95,6 +95,7 @@ case "$cmd" in
   voices [ID]                make and check the sample clip of each voice (voices/)
   lessons                    what earlier videos taught: read before writing a script
   contribute                 what you could share with everyone; prepares it, sends nothing
+  contribute sounds NAME     prepare the pronunciations a video added, for the shared list (voices/lexicon.json)
   contribute send FILE --user-said-yes     opens a GitHub issue, only after the person has read it and said yes
   overview                   build overview.html from the guides, checks, styles and voices
 

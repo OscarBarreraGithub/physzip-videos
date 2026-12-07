@@ -12,6 +12,10 @@ animation, and gives you an mp4 of about five minutes with a transcript.
 
 [overview.html](overview.html) is the one-page tour, with a clip of each animation style and each voice.
 
+It is made for theoretical high-energy physics and maintained by the people who use it. It draws
+equations with single terms lit up, Feynman diagrams, Penrose diagrams, and the paper's own figures with
+marks on them. Everything runs on a laptop, without a GPU.
+
 ## What to expect
 
 A video made in one pass will be informative. It may not be entertaining, and it is likely to miss what
@@ -48,6 +52,7 @@ and works on the script with you. [guide/5-your-own-paper.md](guide/5-your-own-p
 |---|---|---|
 | A lesson: what made a video bad or good | [lessons/](lessons/) | an issue |
 | A check for the second reader | [checks/](checks/) | one file |
+| A technique for pictures, equations or voice | [skills/](skills/) | a few sentences on a page |
 | A paper and the script made from it | | `./video contribute pair NAME` |
 | An animation style | [styles/](styles/) | a folder |
 | A voice | [voices/](voices/) | an entry and a clip |
@@ -69,9 +74,10 @@ The animation styles and the voices come from other people's work. Each style na
 `style.json`, and each voice in `voices/voices.json`. In short: Manim (3Blue1Brown and the Manim
 Community), HyperFrames (HeyGen), GSAP, handanim (Subhrajyoty Roy), MathJax, Typst, Phonon (Gradium),
 Kokoro (hexgrad), faster-whisper, wav2vec2 phoneme models (Facebook AI), eSpeak NG, wordfreq, and the
-Newsreader, Figtree, JetBrains Mono and Feasibly typefaces. The guides borrow rules from other
-people's writing on explainer videos and on science for a general audience;
-[guide/sources.md](guide/sources.md) lists them.
+Newsreader, Figtree, JetBrains Mono and Feasibly typefaces. Agents read about a
+hundred public repositories for ideas worth having, and a person chose what to take.
+[guide/sources.md](guide/sources.md) names every source, its licence and what was taken. The few files
+copied from other projects are in `skills/manim/copied/`, each beside its licence.
 
 MIT licence for the code and the text of this repository. A fetched paper stays in your `videos/` folder
 and belongs to its authors.
