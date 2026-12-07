@@ -80,6 +80,10 @@ hundred public repositories for ideas worth having, and a person chose what to t
 [guide/sources.md](guide/sources.md) names every source, its licence and what was taken. The few files
 copied from other projects are in `skills/manim/copied/`, each beside its licence.
 
+The Sunlight demo voice and its preview use [Higgs Audio v2 by Boson AI](https://huggingface.co/bosonai/higgs-tts-2-3b-base).
+
+> Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Right Reserved". based on Meta Llama 3
+
 Each animation style is built on:
 
 - **Slate:** [Production Type; Erik Kennedy; JetBrains](https://fonts.google.com), [MathJax](https://github.com/mathjax/MathJax-src)

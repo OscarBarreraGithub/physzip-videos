@@ -31,10 +31,9 @@ Only voices whose licence allows this use, and never a clone of a real person's 
 ## GPU voices
 
 This advanced setup is for people who request a GPU voice and have a compatible GPU. The standard
-setup and its default narrator run on a CPU. `"planned"` in `voices.json` holds two
-places for voices from larger models that need a GPU. The overview page shows each as a button with no
-clip and says below the row that a GPU is required. The first is chosen and described below. The second is open. To fill a
-place, on a machine with a GPU:
+setup and its default narrator run on a CPU. Sunlight is the Higgs Audio v2 voice used in the demo.
+Its checked sample plays in the overview on any device. The `planned` list in `voices.json` can
+carry a recorded preview before the local engine is available. To add a GPU engine:
 
 1. Run `./setup.sh` and `./video selftest` first, so the CPU voices and the checks work there. On Linux
    `./setup.sh` installs the CPU build of PyTorch. Install the CUDA build of `torch` and `torchaudio` into
@@ -51,7 +50,7 @@ place, on a machine with a GPU:
 5. Run `./video overview` and commit the rebuilt `physzip/index.html` with the voice changes.
    [physics.mp4](https://phys.zip/video) serves the page from this repository’s `main` branch.
 
-### The first place: Higgs Audio v2, smart voice
+### Higgs Audio v2, smart voice
 
 - The weights are `bosonai/higgs-audio-v2-generation-3B-base` with the tokenizer
   `bosonai/higgs-audio-v2-tokenizer`. The code and its usage notes (`README_V2.md`) are at

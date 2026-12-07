@@ -23,13 +23,15 @@
   "default": "russell",
   "planned": [
     {
-      "name": "TBD",
+      "id": "sunlight",
+      "name": "Sunlight",
       "needs": "GPU",
-      "model": "Higgs Audio v2, smart voice (voices/README.md)"
-    },
-    {
-      "name": "TBD",
-      "needs": "GPU"
+      "about": "The voice used in the demo. Generating narration requires a GPU.",
+      "model": "Higgs Audio v2",
+      "by": "Boson AI",
+      "url": "https://huggingface.co/bosonai/higgs-tts-2-3b-base",
+      "licence": "Boson Higgs Audio 2 Community License",
+      "checked": true
     }
   ],
   "voices": [

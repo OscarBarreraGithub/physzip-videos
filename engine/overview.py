@@ -59,7 +59,7 @@ def demo():
     return ('<figure class="demo"><div class="player"><video controls playsinline preload="none" src="demo.mp4" '
             f'poster="{poster}" aria-label="A short video about this repository">{track}</video>'
             f'<button type="button" id="play" hidden><span>Play the video ({secs} seconds)</span></button></div>'
-            '<figcaption class="metadata">Made with this repository. Narrated with Higgs Audio v2.</figcaption></figure>')
+            '<figcaption class="metadata">Made in a few prompts with this repository</figcaption></figure>')
 
 
 def cloud():
@@ -89,7 +89,9 @@ def main():
                 + f'. {e(look)}</figcaption></figure>')
     book = json.loads((ROOT / "voices" / "voices.json").read_text())
     vs, made = "", []
-    for v in book["voices"]:
+    planned = book.get("planned", [])
+    previews = book["voices"] + [v for v in planned if v.get("checked")]
+    for v in previews:
         clip = ROOT / "voices" / "clips" / f"{v['id']}.mp3"
         if not clip.exists() or not v.get("checked"):
             print(f"skipping voice {v['id']}: no checked clip (./video voices {v['id']})")
@@ -98,9 +100,10 @@ def main():
         credit = f'<a href="{e(v["url"])}">{e(v["model"])}</a> by {e(v["by"])}'
         if credit not in made:
             made.append(credit)
-    held = [v["name"] for v in book.get("planned", [])]       # places held for voices that are not built yet
+    held = [v["name"] for v in planned if not v.get("checked")]
     vs += "".join(f'<button type="button" class="tbd" aria-pressed="false">{e(x)}</button>' for x in held)
-    needs = f" GPU required for {' and '.join(e(x) for x in held)}." if held else ""
+    gpu = [e(v["name"]) for v in book["voices"] + planned if v.get("needs") == "GPU"]
+    needs = f" GPU required for {' and '.join(gpu)}." if gpu else ""
     page = (ROOT / "engine" / "overview.template.html").read_text()
     for k, v in {"DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer." + needs, "GITHUB": cfg["github"],
                  "NAME": e(cfg["name"]), "LINK": e(link), "SHORT": e(re.sub(r"^https?://", "", link))}.items():
