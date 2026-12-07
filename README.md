@@ -80,5 +80,12 @@ hundred public repositories for ideas worth having, and a person chose what to t
 [guide/sources.md](guide/sources.md) names every source, its licence and what was taken. The few files
 copied from other projects are in `skills/manim/copied/`, each beside its licence.
 
+Each animation style is built on:
+
+- **Slate:** [Production Type; Erik Kennedy; JetBrains](https://fonts.google.com), [MathJax](https://github.com/mathjax/MathJax-src)
+- **Manim:** [Manim Community Edition](https://github.com/ManimCommunity/manim), [Grant Sanderson (3Blue1Brown)](https://github.com/3b1b/manim), [Typst](https://github.com/typst/typst)
+- **Motion graphics:** [HyperFrames by HeyGen](https://github.com/heygen-com/hyperframes), [GSAP by GreenSock](https://github.com/greensock/GSAP), [Erik Kennedy](https://fonts.google.com/specimen/Figtree), [MathJax](https://github.com/mathjax/MathJax-src)
+- **Whiteboard:** [handanim by Subhrajyoty Roy](https://github.com/subroy13/handanim), [Single Line Studio (Ali Hamidi)](https://www.fontspace.com/feasibly-single-line-font-f89298), [MathJax](https://github.com/mathjax/MathJax-src)
+
 MIT licence for the code and the text of this repository. A fetched paper stays in your `videos/` folder
 and belongs to its authors.

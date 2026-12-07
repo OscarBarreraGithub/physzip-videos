@@ -53,12 +53,11 @@ def main():
             print(f"skipping style {s['id']}: no preview.mp4 (./video styles preview {s['id']})")
             continue
         n += 1
-        # one line about the look, and the people whose work it is built on
+        # one line about the look; the credits are in the README
         look = re.split(r"[:.]", s["summary"])[0].strip() + "."
-        others = ", ".join(f'<a href="{e(c["url"])}">{e(c["who"])}</a>' if c.get("url") else e(c["who"]) for c in s.get("credit", []) if c["who"] != "this repository")
         sts += (f'<figure class="style"><video muted loop playsinline preload="auto" src="{uri(clip, "video/mp4")}" aria-label="{e(s["name"])} style, three second clip"></video>'
                 f'<figcaption>{e(s["name"])}' + (" (default)" if i == 0 else "") + (" (experimental)" if s.get("status", "").startswith("Experimental") else "")
-                + f'. {e(look)}' + (f'<p class="metadata">Built on {others}</p>' if others else "") + '</figcaption></figure>')
+                + f'. {e(look)}</figcaption></figure>')
     book = json.loads((ROOT / "voices" / "voices.json").read_text())
     vs, made = "", []
     for v in book["voices"]:
