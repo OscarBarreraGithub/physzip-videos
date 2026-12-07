@@ -13,6 +13,8 @@ audio/
 out/
 # a fetched paper stays on your machine: its text and figures belong to its authors
 paper/
+# the demo on the overview page shows the first page and one figure of arXiv:1905.08255; kept so that it can be made again
+!/examples/demo/paper/
 # your own videos live here; remove this line to keep them in your fork
 /videos/*
 !/videos/README.md

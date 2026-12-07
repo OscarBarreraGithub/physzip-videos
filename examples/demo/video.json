@@ -1,0 +1,45 @@
+{
+  "title": "physics.mp4",
+  "authors": "",
+  "source": "this repository: README.md and AGENTS.md",
+  "mode": "reader",
+  "level": "a",
+  "viewer": "A physicist who uses a coding agent and has not seen this repository. This is a forty-second introduction to the repository itself and has no paper behind it, so judge its claims against README.md and AGENTS.md in the repository root.",
+  "minutes": 0.6,
+  "style": "slate",
+  "voice": "phonon:Russell",
+  "speed": 0.9,
+  "pace": "relaxed",
+  "say": {
+    "*": [
+      [
+        "arXiv",
+        "archive"
+      ]
+    ],
+    "phonon": [
+      [
+        "Feynman",
+        "Fineman"
+      ],
+      [
+        "Weyl",
+        "Vile"
+      ]
+    ],
+    "kokoro": [],
+    "pocket": []
+  },
+  "ipa": {
+    "narrates": [
+      "nɚɹˈeɪts",
+      "nˈæɹeɪts"
+    ],
+    "physicist": [
+      "fˈɪzɪsˌɪst",
+      "fˈɪzɪsˌɪs"
+    ]
+  },
+  "heard": [],
+  "audit_allow": []
+}

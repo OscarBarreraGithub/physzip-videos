@@ -90,7 +90,7 @@ def brief(folder, cfg, rnd):
                 "still not fixed.", "",
                 "```", prev.read_text().strip(), "```", ""]
     out += ["## What to write", "", f"Write `{rel}/REVIEW.md` in exactly this form:", "", "```",
-            "# Review", "", f"Script: {stamp(folder)}", "Reviewer: second agent", ""]
+            "# Review", "", f"Script: {stamp(folder)}", "Reviewer: second agent", f"Round: {rnd}", ""]
     for cid, title, _ in cks[:2]:
         out += [f"## {cid}", "", "Verdict: fix" if cid == cks[0][0] else "Verdict: pass", ""]
         out += ["- 4.2: what is wrong for this viewer, and what the writer should change.", "- 7.1: the next finding.", ""] if cid == cks[0][0] else \
@@ -118,7 +118,7 @@ def brief(folder, cfg, rnd):
 def read_review(folder, level):
     """(header fields, {check id: (verdict, [findings], reason text)}, [problems with the form])."""
     text = (folder / "REVIEW.md").read_text()
-    head = dict(re.findall(r"^(Script|Reviewer):\s*(.+?)\s*$", text.split("\n## ")[0], re.M))
+    head = dict(re.findall(r"^(Script|Reviewer|Round):\s*(.+?)\s*$", text.split("\n## ")[0], re.M))
     _, ids = sentence_table(folder)
     found, problems = {}, []
     for part in text.split("\n## ")[1:]:
@@ -192,7 +192,8 @@ def main():
         for f in finds if v == "fix" else []:
             print(f"        - {f}")
     by = "the writer (no second agent)" if same else "a second agent"
-    rnd = max(1, state["round"])
+    said = head.get("Round", "")   # the round is in REVIEW.md too, because out/ is not kept in Git
+    rnd = max(1, state["round"], int(said) if said.isdigit() else 0)
     if not todo:
         summary = "every check passed" + (f" in round {rnd}" if state["round"] else "") + f"; read by {by}"
         ok = True
