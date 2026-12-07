@@ -105,7 +105,9 @@ def main():
     gpu = [e(v["name"]) for v in book["voices"] + planned if v.get("needs") == "GPU"]
     needs = f" GPU required for {' and '.join(gpu)}." if gpu else ""
     page = (ROOT / "engine" / "overview.template.html").read_text()
-    for k, v in {"DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer." + needs, "GITHUB": cfg["github"],
+    for k, v in {"DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs,
+                 "VOICENOTE": "They run on your own computer." + needs,
+                 "VOICECREDIT": "The voices are " + " and ".join(made) + ".", "GITHUB": cfg["github"],
                  "NAME": e(cfg["name"]), "LINK": e(link), "SHORT": e(re.sub(r"^https?://", "", link))}.items():
         page = page.replace("{{" + k + "}}", v)
     out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "physzip" / "index.html"

@@ -32,7 +32,8 @@ Only voices whose licence allows this use, and never a clone of a real person's 
 
 This advanced setup is for people who request a GPU voice and have a compatible GPU. The standard
 setup and its default narrator run on a CPU. Sunlight is the Higgs Audio v2 voice used in the demo.
-Its checked sample plays in the overview on any device. The `planned` list in `voices.json` can
+Its overview sample uses the original audition reading of “If sunlight is white, why does the sky look blue?”
+The `planned` list in `voices.json` can
 carry a recorded preview before the local engine is available. To add a GPU engine:
 
 1. Run `./setup.sh` and `./video selftest` first, so the CPU voices and the checks work there. On Linux
