@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhysZip Videos</title>
 <meta name="description" content="Turn a research paper into a five-minute narrated explainer with your own coding agent, and help improve the instructions for everyone.">
-<script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
 <style>
   /* The look of phys.zip: Georgia on white, hairline rules, underlined links, plain controls. */
   :root {
@@ -14,8 +13,6 @@
     font-family: Georgia, "Times New Roman", serif; font-size: 112.5%; line-height: 1.45; color: var(--ink); background: #fff;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: 5rem; }
-  html.embedded { scroll-padding-top: 1rem; }
   body { margin: 0; overflow-wrap: break-word; }
   .frame { margin-inline: clamp(.8rem, 2.6vw, 2.5rem); }
   a { color: var(--link); text-underline-offset: .12em; }
@@ -37,16 +34,6 @@
   main > section { border-top: 1px solid var(--rule); margin-top: 1.35rem; padding-top: .85rem; }
   .metadata { font-size: .91rem; color: var(--muted); }
   .notice { color: #6d470b; }
-
-  .masthead { color: var(--heading); background: #f6f7f8; border-top: 3px solid var(--brand); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }
-  .embedded .masthead { display: none; }
-  .masthead a, .masthead a:visited { color: inherit; }
-  .navrow, .navrow nav { display: flex; flex-wrap: wrap; align-items: center; }
-  .navrow { padding-block: .65rem; gap: .25rem 1.75rem; }
-  .navrow nav { gap: .25rem .9rem; }
-  .navrow nav a[aria-current="page"] { font-weight: bold; }
-  .wordmark, .wordmark:visited { color: var(--brand); font-size: 1.7rem; font-weight: bold; letter-spacing: -.045em; line-height: 1; text-decoration: none; }
-  .account { margin-left: auto; }
 
   .prompt-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; }
   blockquote { max-width: 90ch; margin: .5rem 0; padding: .55rem .75rem; border-inline-start: 2px solid var(--rule); background: #f5f6f8; }
@@ -79,17 +66,9 @@
   footer p { max-width: 55rem; }
 
   @media (min-width: 42em) { .pairs > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem; } }
-  @media (max-width: 42rem) { .navrow { gap: .3rem 1rem; } .account { font-size: .92rem; } }
 </style>
 </head>
 <body>
-<header class="masthead">
-  <div class="frame navrow">
-    <a class="wordmark" href="https://phys.zip/" aria-label="PhysZip home">phys.zip</a>
-    <nav aria-label="Main navigation"><a href="https://phys.zip/catalog">Catalog</a><a href="#main" aria-current="page">Videos</a></nav>
-    <a class="account" href="https://github.com/{{GITHUB}}">GitHub</a>
-  </div>
-</header>
 <main id="main" class="frame">
 
 <h1>PhysZip Videos</h1>
