@@ -7,9 +7,11 @@ voices/, so a new style or voice appears on the page when this is run again. con
 name and the link that goes into the prompt.
 
 physzip/ is the folder phys.zip shows when this repository is connected as a zip. When physzip/demo.mp4
-is there, the page plays it under the prompt. phys.zip puts a video that plays inside a page into every
-load of the page, so keep that file small. A video that is only linked (rel="enclosure") is fetched when
-someone opens it, and it opens on a page of its own. Read https://physzip.com/guide/artifact-style.md
+is there, the page plays it under the prompt. phys.zip shows a page inside a frame that has no network.
+Its viewer either carries the video inside the page, or takes it out and puts its own play button after
+the <video>, which fetches the whole file when it is pressed. The page's script handles both, so do not
+put another element between the <video> and the page's own button. A video that is only linked
+(rel="enclosure") opens on a page of its own. Read https://physzip.com/guide/artifact-style.md
 ("Video and first load") before changing how the page carries video.
 """
 import base64
@@ -45,6 +47,7 @@ def demo():
     secs = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
                                       capture_output=True, text=True, check=True).stdout))
     # The button is shown by the page's script, which also hides the browser's own controls until the video plays.
+    # On phys.zip the viewer adds its own play button after the video, and the script gives that one the label.
     return ('<figure class="demo"><div class="player"><video controls playsinline preload="none" src="demo.mp4" '
             f'poster="{poster}" aria-label="A short video about this repository"></video>'
             f'<button type="button" id="play" hidden><span>Play the video ({secs} seconds)</span></button></div>'
