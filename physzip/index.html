@@ -175,6 +175,9 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
     const say = t => { play.firstChild.textContent = t; play.classList.add("told"); };
     let wait;
     film.controls = false; play.hidden = false;
+    // once the page has loaded, fetch the video in the background, so that it starts at once when the button is pressed
+    const fetchIt = () => { film.preload = "auto"; film.load(); };
+    if (document.readyState === "complete") fetchIt(); else addEventListener("load", fetchIt, { once: true });
     play.onclick = () => {
       clearTimeout(wait); wait = setTimeout(() => say("Loading the video…"), 300);
       if (film.error) film.load();
