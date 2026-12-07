@@ -33,5 +33,5 @@ was kept, what was cut, what the author changed and why. That record is useful t
 videos, and many of them side by side show what good videos have in common.
 
 If the author agrees, `./video contribute pair NAME` prepares it for sharing. It contains the notes, the
-answers, the outline, the script, the review and the feedback log. It names the paper and so its authors.
+answers, the outline, the script and the review. It names the paper and so its authors.
 It does not contain the paper's text or the video. It is sent only after the author has read it and said yes.

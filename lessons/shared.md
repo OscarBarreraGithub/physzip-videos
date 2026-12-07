@@ -1,8 +1,8 @@
 # Lessons
 
-What people said about videos made with this repository, and the rule each remark became. An agent reads
-this file and lessons/mine.md before it writes a script. Add to lessons/mine.md as you work; offer an
-entry for this file with `./video contribute`.
+Reviewed lessons to read before writing a script. For private notes and proposals, follow the
+[PhysZip lessons guide](https://physzip.com/guide/lessons.md). Maintainers review approved proposals
+in [.github/physzip-lessons/inbox/](../.github/physzip-lessons/inbox/) before adding guidance here.
 
 Each entry: what was wrong, what to do, and where the rule now lives (if a tool enforces it).
 

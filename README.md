@@ -24,10 +24,9 @@ A video made in one pass will be informative. It may not be entertaining, and it
 makes the result interesting, as distinct from what the result is. You will have to go back and forth
 with the agent to get something good.
 
-That back and forth is the point of this repository. When you say what is good and what is bad, the
-agent writes it down and uses it on your next video. If you agree, it offers what it wrote down to
-everyone else. The instructions here are the sum of those remarks, and they get better each time
-someone makes a video and says what was wrong with it.
+If a correction would help on the next video, your agent can ask to keep a short private note.
+You decide separately whether to share a de-personalized lesson. You see the entire proposed Markdown
+before it goes to GitHub.
 
 ## How a video is made
 
@@ -52,7 +51,7 @@ and works on the script with you. [guide/5-your-own-paper.md](guide/5-your-own-p
 
 | what | where | how |
 |---|---|---|
-| A lesson: what made a video bad or good | [lessons/](lessons/) | an issue |
+| A lesson: what made a video bad or good | [lesson inbox](.github/physzip-lessons/inbox/) | one approved Markdown file |
 | A check for the second reader | [checks/](checks/) | one file |
 | A technique for pictures, equations or voice | [skills/](skills/) | a few sentences on a page |
 | A paper and the script made from it | | `./video contribute pair NAME` |

@@ -14,7 +14,7 @@ body:
     id: pair
     attributes:
       label: The files
-      description: Paste the file that `./video contribute pair NAME` wrote. It holds the notes, the outline, the script, the review and the feedback log. It does not hold the paper's text.
+      description: Paste the file that `./video contribute pair NAME` wrote. It holds the notes, the outline, the script and the review. It does not hold the paper's text.
       render: markdown
     validations:
       required: true

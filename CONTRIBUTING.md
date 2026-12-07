@@ -5,8 +5,7 @@ You do not need to write code.
 
 ## The one rule
 
-Nothing is sent from your machine unless you have read it and said yes. An agent prepares a
-contribution as a file in `contributions/`, shows it to you, and asks. It sends only after your yes.
+Nothing is sent from your machine unless you have read it and said yes. An agent shows you the full proposed contribution and asks where it may be sent. It sends only after your yes.
 If you say no, nothing happens.
 
 A contribution never contains your video, the text of the paper, or what the agent learned about you.
@@ -14,19 +13,20 @@ A paper-and-script pair names the paper, and for your own paper that tells reade
 
 ## How to send
 
-A contribution is a GitHub issue. Anyone can read it and reply. Your agent opens it, or gives you a link
+Pronunciations, tool changes and paper-and-script examples can be sent as GitHub issues. Your agent opens it, or gives you a link
 that opens the issue already filled in, and you press Submit.
 
     ./video contribute send contributions/FILE.md --user-said-yes
 
-A contribution is reviewed before it goes into the repository. A maintainer reads each issue, and a
+A contribution is reviewed before it goes into the repository. A maintainer reviews the proposal, and a
 pronunciation is checked against its source before it joins the shared list.
 
 ## What to contribute
 
-**A lesson.** One remark about a video and the rule it suggests: "the script used a term two lines before
-explaining it", "the voice read the equation aloud and nobody could follow". Your agent collects these in
-`lessons/mine.md` as you work. `./video contribute lesson` prepares them.
+**A lesson.** The agent asks before keeping a private note. For a lesson that would help others, it
+shows the complete de-personalized Markdown, names the repository and audience, and asks separately
+before adding that one file to [the lesson inbox](.github/physzip-lessons/inbox/). The
+[PhysZip lessons guide](https://physzip.com/guide/lessons.md) sets out the choices and when to ask again.
 
 **A pronunciation.** A name or a term the voice got wrong, with the right sounds. `voices/lexicon.json`
 is the shared list, and every video's voice is held to it, so one correction fixes the word for everyone.
@@ -36,7 +36,7 @@ is the shared list, and every video's voice is held to it, so one correction fix
 a question the second reader answers for every video. checks/README.md says how to write one.
 
 **A paper and its script.** `./video contribute pair NAME` gathers the notes that map the paper to the
-video, the outline, the script, the second reader's review and the feedback log. With enough of these
+video, the outline, the script and the second reader's review. With enough of these
 side by side, the common decisions show: what gets cut, what an introduction turns into, where authors
 and agents disagree. They are most valuable when you wrote the paper, because then the changes you asked
 for come from knowing the real motivation.

@@ -1,10 +1,10 @@
 """Offer what you learned to everyone who uses this repository.
 
 Usage: PY -I engine/contribute.py                      what there is to contribute
-       PY -I engine/contribute.py lessons              print lessons/shared.md and lessons/mine.md (read before every script)
-       PY -I engine/contribute.py lesson               prepare your own lessons (lessons/mine.md)
+       PY -I engine/contribute.py lessons              read the reviewed video lessons before every script
+       PY -I engine/contribute.py lesson               show how to propose one approved lesson
        PY -I engine/contribute.py changes              prepare the instruction files you changed, as a diff
-       PY -I engine/contribute.py pair NAME            prepare one video's notes, outline, script, review and feedback log
+       PY -I engine/contribute.py pair NAME            prepare one video's notes, outline, script and review
        PY -I engine/contribute.py sounds NAME          prepare the pronunciations a video added, for voices/lexicon.json
        PY -I engine/contribute.py send FILE --user-said-yes
 
@@ -24,18 +24,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "contribute.json").read_text())
 OUT = ROOT / "contributions"
-MINE = ROOT / "lessons" / "mine.md"
+INBOX = ".github/physzip-lessons/inbox"
 PRIVATE = [(r"[\w.+-]+@[\w-]+\.[\w.]+", "an email address"), (r"/(?:home|Users)/[\w.-]+", "a path on your machine"),
            (r"\b(?:sk|ghp|gho|xox[abp])[-_][A-Za-z0-9_-]{16,}", "something that looks like a key or token")]
 PAIR = [("NOTES.md", "Notes: how the paper maps to the video"), ("AUTHOR.md", "What the author wanted"), ("OUTLINE.md", "Outline"),
-        ("SCRIPT.md", "Script"), ("REVIEW.md", "Review by the second reader"), ("FEEDBACK.md", "What was said about the video, and what changed")]
-
-
-def mine():
-    if not MINE.exists():
-        MINE.write_text("# My lessons\n\nWhat I learned on my own videos. An agent reads this before every script, after lessons/shared.md.\n"
-                        "One entry for each lesson: what was wrong, and what to do next time.\n\n")
-    return MINE.read_text()
+        ("SCRIPT.md", "Script"), ("REVIEW.md", "Review by the second reader")]
 
 
 def git(*a):
@@ -46,11 +39,7 @@ def changed():
     if not (ROOT / ".git").exists():
         return []
     files = [l[3:].strip().strip('"').split(" -> ")[-1] for l in git("status", "--porcelain", "--untracked-files=all").splitlines()]
-    return [f for f in files if not f.startswith(("videos/", "contributions/", "lessons/mine.md"))]
-
-
-def entries(text):
-    return [e.strip() for e in re.split(r"\n(?=- |\#\#\# )", text.split("\n\n", 2)[-1]) if e.strip().startswith(("- ", "### "))]
+    return [f for f in files if not f.startswith(("videos/", "contributions/", "lessons/mine.md", INBOX + "/"))]
 
 
 def write(kind, title, body, note=""):
@@ -72,17 +61,16 @@ Next:
 
 
 def overview():
-    own, files = entries(mine()), changed()
+    files = changed()
     vids = [d.name for d in sorted((ROOT / "videos").glob("*")) if (d / "SCRIPT.md").exists()] if (ROOT / "videos").exists() else []
-    logged = [v for v in vids if (ROOT / "videos" / v / "FEEDBACK.md").exists() and "### " in re.sub(r"<!--.*?-->", "", (ROOT / "videos" / v / "FEEDBACK.md").read_text(), flags=re.S)]
     print("What there is to contribute:\n")
-    print(f"  lessons    {len(own)} of your own in lessons/mine.md" + ("      ./video contribute lesson" if own else ""))
+    print("  lessons    ./video contribute lesson explains the private diary and the approved lesson inbox")
     print(f"  changes    {len(files)} instruction files changed" + ("              ./video contribute changes" if files else ""))
     for f in files[:12]:
         print(f"               {f}")
-    print(f"  pairs      {len(vids)} videos, {len(logged)} with a feedback log" + ("      ./video contribute pair NAME" if vids else ""))
+    print(f"  pairs      {len(vids)} videos" + ("      ./video contribute pair NAME" if vids else ""))
     for v in vids[:12]:
-        print(f"               {v}" + ("  (has feedback)" if v in logged else ""))
+        print(f"               {v}")
     said = {v: new_sounds(ROOT / "videos" / v) for v in vids if (ROOT / "videos" / v / "video.json").exists()}
     said = {v: n for v, n in said.items() if n}
     print(f"  sounds     {sum(len(n) for n in said.values())} pronunciations the shared list lacks" + ("      ./video contribute sounds NAME" if said else ""))
@@ -92,10 +80,9 @@ def overview():
 
 
 def lesson():
-    own = entries(mine())
-    if not own:
-        raise SystemExit("lessons/mine.md has no entries yet. Write one for each thing the person said about a video that would help the next video.")
-    write("lesson", f"{len(own)} lesson{'s' if len(own) > 1 else ''} from making videos", "\n\n".join(own))
+    print("Follow https://physzip.com/guide/lessons.md. Ask before recording a private lesson. "
+          "Show the exact de-personalized Markdown and ask separately before sharing one file in "
+          f"{INBOX}/. Nothing was recorded or sent.")
 
 
 def changes():
@@ -164,11 +151,17 @@ def send(path, yes):
         raise SystemExit(f"no file {path}")
     if not yes:
         raise SystemExit(f"Not sent. Sending needs the person's yes.\nShow them {path} and ask whether it may be opened as a public GitHub issue. Then add --user-said-yes.")
+    if path.resolve().parent != OUT.resolve():
+        raise SystemExit("Choose a prepared Markdown file in contributions/. For a lesson, use ./video contribute lesson.")
     text = path.read_text()
     if "TODO" in text:
         raise SystemExit("The file still has a TODO in it. Finish it, show it again, then send.")
     title = text.splitlines()[0].lstrip("# ").strip()
     kind = (re.search(r"^Kind: (\w+)", text, re.M) or [None, "lesson"])[1]
+    if kind not in {"pair", "changes", "sounds"}:
+        raise SystemExit("For lessons use ./video contribute lesson. Nothing was sent.")
+    if kind == "pair" and "(FEEDBACK.md)" in text:
+        raise SystemExit("Prepare this pair again to leave the old feedback log out.")
     body = text.split("\n---\n", 1)[-1].strip()
     label = {"lesson": "lesson", "pair": "paper-script-pair", "changes": "lesson", "sounds": "pronunciation"}.get(kind, "lesson")
     if shutil.which("gh"):
@@ -189,7 +182,7 @@ def main():
     if not a:
         return overview()
     if a[0] == "lessons":
-        print((ROOT / "lessons" / "shared.md").read_text().strip() + "\n\n" + mine().strip())
+        print((ROOT / "lessons" / "shared.md").read_text().strip())
     elif a[0] == "lesson":
         lesson()
     elif a[0] == "changes":

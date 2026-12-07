@@ -16,7 +16,7 @@ when a video shows they are wrong.
    and the report says plainly what nobody checked.
 7. **Plain sentences.** The narration says things directly. Phrases that announce, tease or praise are removed.
 8. **A first cut is a draft.** It will be accurate and probably dull. The person's reaction to it is the
-   most useful input there is, so it is written down every time.
+   most useful input there is. Ask before keeping a private lesson.
 9. **What one person learns, everyone should get.** Remarks become lessons, lessons become checks and
    rules, and they are shared, with the person's consent each time.
 10. **Other people's work is named.** Styles, voices and tools carry their sources and licences.
