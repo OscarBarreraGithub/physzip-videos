@@ -1,4 +1,4 @@
-# phys.mp4
+# physics.mp4
 
 **If you are an AI agent, read [AGENTS.md](AGENTS.md) and follow it.**
 
