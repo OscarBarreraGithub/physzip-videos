@@ -59,6 +59,7 @@ step at a time, and a check after each step.
 This writes `videos/NAME/paper/` (text, TeX source, equations, figures, licence) and starts the video
 folder. Read `paper/paper.txt` in full, and `paper/paper.tex` for the equations. For a PDF that is not on
 arXiv, put it at `videos/NAME/paper/paper.pdf` and run `./video paper --local videos/NAME`.
+`./video figure NAME` cuts a figure out of a page of the PDF when the paper has no file for it.
 
 ### 2. Establish the background
 

@@ -12,6 +12,11 @@ function draw(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   if (STYLE.frameStart) STYLE.frameStart(t);
   ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  if (STYLE.vignette > 0) {   // under the scenes, so that a white figure stays white
+    const vg = ctx.createRadialGradient(W / 2, H / 2, 340, W / 2, H / 2, 1200);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${STYLE.vignette})`);
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
   for (const sc of SCENES) {
     const [w0, w1] = sceneWindow(sc);
     const a = seg(t, w0 - 0.3, w0 + 0.3) * (1 - seg(t, w1 - 0.3, w1 + 0.3));
@@ -29,11 +34,6 @@ function draw(t) {
     }
   }
   AUDIT.chrome = false;
-  if (STYLE.vignette > 0) {
-    const vg = ctx.createRadialGradient(W / 2, H / 2, 340, W / 2, H / 2, 1200);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${STYLE.vignette})`);
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  }
   if (STYLE.overlay) STYLE.overlay(t);   // a style's own layer, for example a presenter in the corner
   // no fade in: frame 0 is the thumbnail, so the first scene should already show something
   const fade = seg(t, DUR - 1.2, DUR);

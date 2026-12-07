@@ -278,6 +278,101 @@ function image(id, x, y, w, alpha = 1, o = {}) {
   return h;
 }
 
+// A figure from the paper, shown as the paper's figure. Like image(), with three additions:
+//   o.crop   [fx0, fy0, fx1, fy1]  show one part of the picture (one panel), in fractions of its width and height
+//   o.reveal [fx0, fy0, fx1, fy1]  draw only that part of what is shown, to wipe a plot in along its axis
+//   o.plate  a white ground behind it (on by default: figures are drawn for white paper; null for none); o.credit a line under it
+// Returns { x, y, w, h, at(fx, fy) } so that an arrow or a label can be placed in the figure's own fractions.
+function figure(id, x, y, w, alpha = 1, o = {}) {
+  const a = ASSETS[id]; if (!a || !a.img) throw new Error('missing picture ' + id);
+  const { crop = [0, 0, 1, 1], reveal = [0, 0, 1, 1], plate = '#ffffff', pad = 18, invert = false, align = 'left', credit = '' } = o;
+  const iw = a.img.naturalWidth, ih = a.img.naturalHeight, cw0 = crop[2] - crop[0], ch0 = crop[3] - crop[1];
+  const h = w * (ch0 * ih) / (cw0 * iw), x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+  const f = { x: x0, y, w, h, at: (fx, fy) => [x0 + (fx - crop[0]) / cw0 * w, y + (fy - crop[1]) / ch0 * h] };
+  if (alpha <= 0.002) return f;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  if (plate && !invert) { rrect(x0 - pad, y - pad, w + 2 * pad, h + 2 * pad, 10); ctx.fillStyle = plate; ctx.fill(); }
+  ctx.beginPath(); ctx.rect(x0 + reveal[0] * w, y + reveal[1] * h, (reveal[2] - reveal[0]) * w, (reveal[3] - reveal[1]) * h); ctx.clip();
+  if (invert) ctx.filter = 'invert(1) hue-rotate(180deg)';
+  ctx.drawImage(a.img, crop[0] * iw, crop[1] * ih, cw0 * iw, ch0 * ih, x0, y, w, h); ctx.restore();
+  if (credit) text(credit, x0 - (plate && !invert ? pad : 0), y + h + (plate && !invert ? pad : 0) + 36, caps(22, 400), COL.dim, alpha);
+  return f;
+}
+
+// ---------- particle lines and spacetime diagrams ----------
+// A path from a to b that bows sideways by `bend` px (0 is straight; half the distance gives a half circle).
+// Returns { at(v), normal(v), length } with v in [0, 1].
+function pathAB(ax, ay, bx, by, bend = 0) {
+  const dx = bx - ax, dy = by - ay, c = Math.hypot(dx, dy) || 1, nx = dy / c, ny = -dx / c;
+  if (Math.abs(bend) < 0.5) return { length: c, at: v => [ax + dx * v, ay + dy * v], normal: () => [nx, ny] };
+  const R = (c * c / 4 + bend * bend) / (2 * Math.abs(bend)), sg = Math.sign(bend);
+  const mx = (ax + bx) / 2 + nx * bend, my = (ay + by) / 2 + ny * bend, ox = mx - nx * sg * R, oy = my - ny * sg * R;
+  const ta = Math.atan2(ay - oy, ax - ox); let d = Math.atan2(my - oy, mx - ox) - ta;
+  while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+  const th = v => ta + 2 * d * v, s = Math.sign(d) || 1;
+  return { length: R * 2 * Math.abs(d), at: v => [ox + R * Math.cos(th(v)), oy + R * Math.sin(th(v))],
+           normal: v => [s * Math.cos(th(v)), s * Math.sin(th(v))] };
+}
+// One line of a Feynman diagram from (ax, ay) to (bx, by), drawn up to fraction u.
+//   kind: 'fermion' (solid, with an arrow), 'photon' (wavy), 'gluon' (curly), 'scalar' (dashed), 'ghost' (dotted),
+//         'plain' (solid), 'double' (two lines)
+//   o: color, lw, alpha, bend (px, for the two halves of a loop), amp and wl (size of the waves or curls),
+//      arrow (1, -1 or 0), label (text set in italics beside the middle of the line), side (1 or -1), labelSize
+// Returns the path, so that a mark can be put on it: p.at(0.5).
+function propagator(kind, ax, ay, bx, by, u = 1, o = {}) {
+  const { color = COL.ink, lw = 2.5, alpha = 1, bend = 0, amp = kind === 'gluon' ? 10 : 8, wl = kind === 'gluon' ? 20 : 26,
+          arrow: arr = kind === 'fermion' ? 1 : 0, arrowAt = 0.55, head = 13, glow = 0, label = '', side = 1, labelSize = 32, labelColor = color } = o;
+  const p = pathAB(ax, ay, bx, by, bend), L = p.length;
+  if (u <= 0 || alpha <= 0.002) return p;
+  const off = (v, q) => { const [x, y] = p.at(clamp(v)), [nx, ny] = p.normal(clamp(v)); return [x + nx * q, y + ny * q]; };
+  let lines = [];
+  if (kind === 'photon') {
+    const n = Math.max(2, Math.round(L / wl)), N = n * 16, pts = [];
+    for (let k = 0; k <= N; k++) pts.push(off(k / N, amp * Math.sin(2 * Math.PI * n * k / N)));
+    lines = [pts];
+  } else if (kind === 'gluon') {
+    const n = Math.max(3, Math.round(L / wl)), N = n * 28, a = 1 / (2 * Math.PI * n), b = amp / L, raw = [];
+    for (let k = 0; k <= N; k++) { const th = Math.PI / 2 + 2 * Math.PI * n * k / N; raw.push([a * (th - Math.PI / 2) - b * 1.25 * (Math.sin(th) - 1), amp * Math.cos(th)]); }
+    const lo = Math.min(...raw.map(r => r[0])), hi = Math.max(...raw.map(r => r[0])), m = 0.5 * lw / L;
+    lines = [[off(0, 0), ...raw.map(([sv, q]) => off(m + (sv - lo) / (hi - lo) * (1 - 2 * m), q)), off(1, 0)]];
+  } else if (kind === 'double') {
+    const N = Math.max(2, Math.ceil(L / 6));
+    lines = [-1, 1].map(sgn => Array.from({ length: N + 1 }, (_, k) => off(k / N, sgn * lw * 1.3)));
+  } else {
+    const N = Math.max(2, Math.ceil(L / 6)); lines = [Array.from({ length: N + 1 }, (_, k) => off(k / N, 0))];
+  }
+  const dash = kind === 'scalar' ? [12, 9] : kind === 'ghost' ? [2, 8] : null;
+  for (const pts of lines) poly(pts, u, { color, lw, alpha, dash, glow });
+  if (arr && u >= arrowAt) {
+    const [x, y] = p.at(arrowAt), [x2, y2] = p.at(Math.min(1, arrowAt + 0.01)), ang = Math.atan2(y2 - y, x2 - x) + (arr < 0 ? Math.PI : 0);
+    const tx = x + head * 0.5 * Math.cos(ang), ty = y + head * 0.5 * Math.sin(ang);
+    ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(tx, ty);
+    ctx.lineTo(tx - head * 1.5 * Math.cos(ang - 0.45), ty - head * 1.5 * Math.sin(ang - 0.45)); ctx.lineTo(tx - head * 1.5 * Math.cos(ang + 0.45), ty - head * 1.5 * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  if (label && u >= 0.5) {
+    const [x, y] = off(0.5, side * ((kind === 'photon' || kind === 'gluon' ? amp : 0) + labelSize * 0.75));
+    text(label, x, y + labelSize * 0.3, ital(labelSize), labelColor, alpha * seg(u, 0.5, 0.7), 'center');
+  }
+  return p;
+}
+// A point where lines meet, and a shaded blob for a vertex or an amplitude that is not resolved.
+function vertex(x, y, o = {}) { const { r = 6, color = COL.ink, alpha = 1 } = o; dot(x, y, r, color, alpha); }
+function blob(x, y, r, o = {}) {
+  const { color = COL.ink, fill = COL.card2, alpha = 1, lw = 2.5, hatch = 9 } = o;
+  if (alpha <= 0.002) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.strokeStyle = color; ctx.lineWidth = 1.2; ctx.globalAlpha *= 0.55; ctx.beginPath();
+  for (let q = -2 * r; q <= 2 * r; q += hatch) { ctx.moveTo(x + q - r, y + r); ctx.lineTo(x + q + r, y - r); } ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(); ctx.restore();
+}
+// Null coordinates for a spacetime diagram: nullGrid(cx, cy, s)(u, v) is the pixel at retarded time u and advanced
+// time v, with (0, 0) at (cx, cy) and s px for one unit. Lines of constant u or constant v come out at 45 degrees, time upward.
+function nullGrid(cx, cy, s) { return (u, v) => [cx + s * (v - u), cy - s * (v + u)]; }
+// A filled region with no outline (a wedge of a Penrose diagram), and a wavy line for a singularity.
+function region(pts, fill, alpha = 1) { poly(pts, 1, { color: 'rgba(0,0,0,0)', lw: 0.01, alpha, fill, close: true }); }
+function wavy(x0, y0, x1, y1, u = 1, o = {}) { return propagator('photon', x0, y0, x1, y1, u, { amp: 6, wl: 22, ...o }); }
+
 // ---------- graphs ----------
 // A plot area: maps data (x, y) to canvas points. g = graph({x, y, w, h, x0, x1, y0, y1}); g.pt(x, y) -> [px, py]
 function graph(o) {

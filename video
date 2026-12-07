@@ -26,6 +26,8 @@ case "$cmd" in
   doctor)   "$ROOT/setup.sh" --check ;;
   paper)    py paper.py "$@" ;;
   new)      py new.py "$@" ;;
+  figure)   [ -n "${1:-}" ] || { echo "which video? for example: ./video figure NAME" >&2; exit 2; }
+            d="$1"; [ -d "$d/paper" ] || d="$ROOT/videos/$1"; py figure.py "$d" "${@:2}" ;;
   lint)     d=$(folder "${1:-}") || exit 2; py lint.py "$d" ;;
   review)   d=$(folder "${1:-}") || exit 2; py review.py "$d" "${@:2}" ;;
   voices)   py voiceclip.py "$@" ;;
@@ -68,6 +70,7 @@ case "$cmd" in
 
   paper ARXIV_ID [NAME]      fetch a paper into videos/NAME/paper and start the video folder
   paper ARXIV_ID --mine      the same, for a paper the person wrote: adds the author's questions and an outline
+  figure NAME [PAGE [x0 y0 x1 y1 [ID]]]   cut a figure out of a page of the paper's PDF into paper/figures
   new NAME ["Title"]         start an empty video folder
 
   lint NAME                  the script: style, speakability, format                         gate

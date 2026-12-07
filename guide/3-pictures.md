@@ -50,9 +50,26 @@ guide/sources.md says where the last six rules come from.
 | mathematics | `math(id, x, y, size, color, alpha)` for an entry of `math.json`, `mathSize` |
 | shapes | `lineP`, `arrow`, `curveP`, `poly`, `circle`, `dot`, `box`, `card`, `chip`, `tick`, `cross` |
 | graphs | `graph({x, y, w, h, x0, x1, y0, y1})`, `axes`, `plot` |
-| images | `asset(id, src)`, `image(id, x, y, w)` for a figure from the paper, when its licence allows |
+| particle lines | `propagator(kind, ax, ay, bx, by, u)` with kind `fermion`, `photon`, `gluon`, `scalar`, `ghost`, `plain` or `double`; `bend` makes the two halves of a loop; `vertex`, `blob` |
+| spacetime | `nullGrid(cx, cy, s)` turns null coordinates (u, v) into screen points for a Penrose diagram; `region` fills an area, `wavy` draws a singularity |
+| the paper's figures | `asset(id, src)`, then `figure(id, x, y, w, alpha, {crop, reveal, credit})`. It returns `at(fx, fy)`, which places a mark at a point of the figure |
+| other pictures | `image(id, x, y, w)` |
 
 Equations go in `math.json` as TeX. The paper's own macros can go in its `_preamble` entry.
+
+Every line function takes a fraction `u` from 0 to 1 and draws that much of the line, so a diagram can be
+drawn one line at a time as the narration names each part.
+
+A figure from the paper is in `paper/figures/` when the authors uploaded it as a file. A figure that has
+no file (one drawn inside the TeX, or any figure of a paper that came as a PDF only) is cut from the page:
+
+    ./video figure NAME                     the pages that carry a figure caption
+    ./video figure NAME 12                  page 12 with a grid, to read the box off
+    ./video figure NAME 12 0.2 0.1 0.8 0.4 fig3     cut that box into paper/figures/fig3.png
+
+`reveal: [0, 0, f, 1]` shows the left fraction `f` of a figure, which wipes a plot in along its axis.
+`crop` shows one panel. Marks go on top with `at`: a circle on the point being discussed, an arrow, a
+label. Every figure from the paper carries its figure number and the paper in `credit`.
 
 ## Looking at the result
 
