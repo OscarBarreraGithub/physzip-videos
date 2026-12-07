@@ -15,6 +15,8 @@ if ! uv pip install --python "$HERE/.venv/bin/python" "manim>=0.22,<0.23" "typst
   echo "Then run this again."
   exit 1
 fi
+# Manim writes a media folder where it runs, so the test runs in a folder that is thrown away.
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT; cd "$TMP"
 "$HERE/.venv/bin/python" -c "
 import manim
 assert hasattr(manim, 'MathTypst'), 'this Manim has no MathTypst'
