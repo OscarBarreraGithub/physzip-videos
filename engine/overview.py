@@ -4,7 +4,7 @@ Usage: PY -I engine/overview.py [OUT.html]        (./video overview)
 
 The page is one file with the style clips and the voice clips inside it. It is built from styles/ and
 voices/, so a new style or voice appears on the page when this is run again. contribute.json holds its
-name and the link that goes into the prompt.
+name, the link that goes into the prompt, and the address behind "Have an idea for the site?" at the top.
 
 physzip/ is the folder phys.zip shows when this repository is connected as a zip. When physzip/demo.mp4
 is there, the page plays it under the prompt. phys.zip shows a page inside a frame that has no network.
@@ -64,6 +64,20 @@ def cloud():
             '<figcaption class="metadata">A cloud environment with the repository attached.</figcaption></figure>')
 
 
+def idea(address):
+    """The line at the top that gives the address to write to. Empty when contribute.json has no contact.
+
+    phys.zip's viewer removes the href of every link that leaves the page, so a mailto link would do
+    nothing there. The button shows the address instead, and the two halves are joined only when it is pressed.
+    """
+    if "@" not in address:
+        return ""
+    user, host = address.split("@", 1)
+    return (f'<p class="idea metadata"><button type="button" id="idea" aria-expanded="false" data-u="{e(user)}" data-d="{e(host)}">Have an idea for the site?'
+            '<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="M1.5 2.5 10 9l8.5-6.5"/></svg>'
+            '</button><span id="mail" role="status"></span></p>')
+
+
 def main():
     cfg = json.loads((ROOT / "contribute.json").read_text())
     link = cfg.get("page") or "https://github.com/" + cfg["github"]
@@ -91,7 +105,7 @@ def main():
         if credit not in made:
             made.append(credit)
     page = (ROOT / "engine" / "overview.template.html").read_text()
-    for k, v in {"DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer.", "GITHUB": cfg["github"],
+    for k, v in {"IDEA": idea(cfg.get("contact", "")), "DEMO": demo(), "CLOUD": cloud(), "STYLES": sts, "VOICES": vs, "VOICECREDIT": "The voices are " + " and ".join(made) + ". They run on your own computer.", "GITHUB": cfg["github"],
                  "NAME": e(cfg["name"]), "LINK": e(link), "SHORT": e(re.sub(r"^https?://", "", link))}.items():
         page = page.replace("{{" + k + "}}", v)
     out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "physzip" / "index.html"

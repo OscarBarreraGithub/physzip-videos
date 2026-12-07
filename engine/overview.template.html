@@ -65,6 +65,11 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 .demo figcaption, .style figcaption, .shot figcaption { padding-top: .4rem; }
 
 /* the strip of styles, and the voices */
+.idea { margin: 0 0 .6rem; text-align: end; }
+.idea button, .idea button:hover:not(:disabled) { display: inline-flex; align-items: center; gap: .45rem; padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: .12em; }
+.idea svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.idea span:not(:empty) { margin-inline-start: .6rem; }
+.idea span a { user-select: all; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: 1rem 0 .5rem; }
 .strip { position: relative; }
 .wheel { display: flex; gap: 1.1rem; overflow-x: scroll; scroll-snap-type: x proximity; padding-bottom: .7rem; }
@@ -99,6 +104,7 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 <body>
 <main class="frame">
 <article>
+  {{IDEA}}
   <div class="top">
   <div>
   <h1>Turn a paper into a video</h1>
@@ -152,16 +158,26 @@ button[aria-pressed="true"] { background: var(--heading); border-color: var(--he
 (() => {
   const $ = id => document.getElementById(id);
 
-  // copy the prompt; where the browser refuses, leave it selected
-  $("copy").onclick = async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText($("prompt").textContent); ok = true; } catch (e) {
-      const r = document.createRange(); r.selectNodeContents($("prompt"));
+  // copy the text of an element; where the browser refuses, leave it selected
+  const copyText = async node => {
+    try { await navigator.clipboard.writeText(node.textContent); return true; } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(node);
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      try { ok = document.execCommand("copy"); } catch (e2) {}
+      try { return document.execCommand("copy"); } catch (e2) { return false; }
     }
-    $("copy").textContent = ok ? "Copied" : "Selected. Now copy.";
+  };
+  $("copy").onclick = async () => {
+    $("copy").textContent = await copyText($("prompt")) ? "Copied" : "Selected. Now copy.";
     setTimeout(() => $("copy").textContent = "Copy", 2200);
+  };
+
+  // the line at the top: pressing it shows the address to write to, and copies it where the browser allows
+  if ($("idea")) $("idea").onclick = async () => {
+    const at = $("idea").dataset.u + "@" + $("idea").dataset.d, a = document.createElement("a");
+    a.href = "mailto:" + at; a.textContent = at;
+    $("mail").replaceChildren(a);
+    $("idea").setAttribute("aria-expanded", "true");
+    if (await copyText(a)) $("mail").append(" Copied.");
   };
 
   // the demo: one clear button, and a word on what is happening until the video plays.
