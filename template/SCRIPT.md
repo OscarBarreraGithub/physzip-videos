@@ -1,7 +1,7 @@
 # {{TITLE}}: video script (draft 1)
 
 Narration only. Source: {{SOURCE}} ({{AUTHORS}}).
-Level: TODO a, b or c.
+Level: TODO g, a, b or c.
 Audience: TODO who is watching and what they already know.
 Each numbered line is one beat; the picture changes with its sentences.
 The sections follow the order of the paper. Style: plain declarative sentences. See guide/2-script.md.

@@ -6,7 +6,7 @@ see this file; it is for you and for the person who receives the video.
 
 ## Level
 
-TODO a, b or c, as the user chose (guide/1-background.md). If the video is tailored to one person, say in two
+TODO g, a, b or c, as the user chose (guide/1-background.md). If the video is tailored to one person, say in two
 or three sentences what they already know and what they have not worked on, from their public work only.
 
 ## What the paper did

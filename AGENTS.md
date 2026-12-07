@@ -57,6 +57,7 @@ arXiv, put it at `videos/NAME/paper/paper.pdf` and run `./video paper --local vi
 Ask once, in these words or close to them, unless the person has already said:
 
 > Who is the video for?
+> **g** A general audience, as popular science with no background assumed.
 > **a** You are outside the subfield (or a first-year graduate student) and want the intuitive picture.
 > **b** You know the subfield and want a self-contained account of the whole paper.
 > **c** You already have the idea and want the mechanics of what the paper did.

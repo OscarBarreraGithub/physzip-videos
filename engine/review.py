@@ -152,7 +152,7 @@ def main():
     cfg = json.loads((folder / "video.json").read_text()) if (folder / "video.json").exists() else {}
     name = folder.name
     if cfg.get("level") not in levels():
-        raise SystemExit(f'video.json has no "level". Ask the user which of a, b or c the video is for (guide/1-background.md), then set it.')
+        raise SystemExit(f'video.json has no "level". Ask the user which of g, a, b or c the video is for (guide/1-background.md), then set it.')
     state_file = folder / "out" / "review.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else {"round": 0, "briefed": ""}
     review, now = folder / "REVIEW.md", stamp(folder)

@@ -4,142 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhysZip Videos</title>
-<meta name="description" content="Turn a research paper into a five-minute narrated explainer with your own coding agent, and help improve the instructions for everyone.">
+<meta name="description" content="Turn a research paper into a five-minute narrated video with your own coding agent.">
 <style>
-  /* The look of phys.zip: Georgia on white, hairline rules, underlined links, plain controls. */
-  :root {
-    color-scheme: light;
-    --ink: #181a1d; --muted: #545961; --rule: #c5c9cf; --heading: #1c2430; --link: #163e88; --brand: #632938;
-    font-family: Georgia, "Times New Roman", serif; font-size: 112.5%; line-height: 1.45; color: var(--ink); background: #fff;
-  }
+  /* The look of phys.zip: Georgia on white, underlined links, plain controls. */
+  :root { color-scheme: light; --ink: #181a1d; --muted: #545961; --rule: #c5c9cf; --heading: #1c2430; --link: #163e88;
+    font-family: Georgia, "Times New Roman", serif; font-size: 112.5%; line-height: 1.45; color: var(--ink); background: #fff; }
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; overflow-wrap: break-word; }
-  .frame { margin-inline: clamp(.8rem, 2.6vw, 2.5rem); }
+  main { margin-inline: clamp(.8rem, 2.6vw, 2.5rem); padding-block: 1.5rem 2rem; }
   a { color: var(--link); text-underline-offset: .12em; }
   a:visited { color: #573c70; }
-  button { cursor: pointer; }
-  button { font: inherit; }
-  button { border: 1px solid #858a90; border-radius: 2px; background-color: #f3f4f5; color: var(--ink); padding: .18rem .4rem; max-width: 100%; }
-  button:active { background-color: #e3e6e9; }
+  button { font: inherit; cursor: pointer; border: 1px solid #858a90; border-radius: 2px; background: #f3f4f5; color: var(--ink); padding: .18rem .4rem; }
+  button[aria-pressed="true"] { font-weight: bold; }
   :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   h1, h2, h3, p { margin: 0 0 .65rem; }
   h1, h2, h3 { line-height: 1.18; }
   h1, h2 { color: var(--heading); }
   h1 { font-size: clamp(1.8rem, 4.5vw, 2.35rem); }
-  h2 { font-size: 1.45rem; }
-  h3 { font-size: 1.12rem; margin-top: 1.3rem; }
-  p, li, dd { max-width: 72ch; }
-  code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
-  main { padding-block: 1.5rem 2rem; }
-  main > section { border-top: 1px solid var(--rule); margin-top: 1.35rem; padding-top: .85rem; }
-  .metadata { font-size: .91rem; color: var(--muted); }
-  .notice { color: #6d470b; }
-
-  .prompt-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; }
-  blockquote { max-width: 90ch; margin: .5rem 0; padding: .55rem .75rem; border-inline-start: 2px solid var(--rule); background: #f5f6f8; }
+  h2 { font-size: 1.45rem; margin-top: 1.35rem; padding-top: .85rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+  p, li { max-width: 72ch; }
+  ul { margin: 0 0 .65rem; padding-inline-start: 1.5rem; }
+  li { margin-block: .2rem; }
+  blockquote { max-width: 90ch; margin: .5rem 0 .9rem; padding: .55rem .75rem; border-inline-start: 2px solid var(--rule); background: #f5f6f8; }
   blockquote p { margin: 0; }
-  .expect { margin-top: 1.1rem; border-inline-start: 2px solid var(--brand); padding-inline-start: .85rem; }
-  .expect p:last-child { margin-bottom: 0; }
-
-  .pairs { margin: .6rem 0 1rem; }
-  .pairs > div { margin-block: .45rem; }
-  .pairs dt { font-weight: bold; }
-  .pairs dd { margin: 0; }
-  ol.checks { padding-inline-start: 2.5rem; margin-block: .5rem 1rem; }
-  ol.checks li { margin-block: .3rem; }
-
-  .wheelbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .65rem; margin-top: .9rem; }
-  .wheel { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; border-block: 1px solid var(--rule); padding-block: .85rem; margin-block: .5rem 1rem; }
-  .style { flex: 0 0 min(24rem, 84vw); scroll-snap-align: start; margin: 0; }
+  .small { font-size: .91rem; color: var(--muted); }
+  .wheel { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-block: .6rem .9rem; padding-bottom: .5rem; }
+  .style { flex: 0 0 min(19rem, 80vw); scroll-snap-align: start; margin: 0; }
   .style video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
-  .style figcaption { padding-top: .5rem; }
-  .style p { margin: .15rem 0 0; }
-  .voices { list-style: none; padding: 0; margin: .5rem 0 1rem; max-width: 50rem; border-top: 1px solid var(--rule); }
-  .voices li { display: flex; gap: .85rem; align-items: baseline; padding-block: .5rem .55rem; border-bottom: 1px solid var(--rule); max-width: none; }
-  .voices button { flex: none; min-width: 3.5rem; }
-  .voices button[aria-pressed="true"] { font-weight: bold; border: 2px solid var(--ink); padding: calc(.18rem - 1px) calc(.4rem - 1px); }
-  .example { margin: 1rem 0 0; }
-  .example video { display: block; width: min(100%, 36rem); aspect-ratio: 16 / 9; background: #111; border: 0; }
-  .example figcaption { margin-top: .4rem; max-width: 72ch; }
-
-  footer { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: .85rem; }
-  footer p { max-width: 55rem; }
-
-  @media (min-width: 42em) { .pairs > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem; } }
+  .style figcaption { padding-top: .4rem; }
+  .style p { margin: .1rem 0 0; }
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .6rem; margin-bottom: .65rem; }
 </style>
 </head>
 <body>
-<main id="main" class="frame">
-
+<main>
 <h1>PhysZip Videos</h1>
-<p>This repository lets your coding agent turn a research paper into a five-minute narrated video.</p>
-<div class="prompt-actions"><span>Paste this prompt into Claude Code or another agent.</span><button id="copy" type="button">Copy prompt</button></div>
+<p>Your coding agent turns a research paper into a five-minute narrated video. Paste this into Claude Code or another agent. <button id="copy" type="button">Copy</button></p>
 <blockquote><p id="prompt">Use https://github.com/{{GITHUB}} to make a video about arXiv:____</p></blockquote>
-<p class="metadata"><a href="https://github.com/{{GITHUB}}">The repository on GitHub</a></p>
+<p>The first cut is accurate, but it may be dull, and it will likely miss what makes the result interesting. Tell the agent what is wrong. It writes down what you say and uses it on your next video. If you agree, those notes are shared on <a href="https://github.com/{{GITHUB}}">GitHub</a>, so everyone's agent learns from them.</p>
 
-<div class="expect">
-  <p>A video made in one pass is informative. It may not be entertaining, and it will likely miss what makes the result interesting, as distinct from what the result is. Expect to go back and forth with the agent.</p>
-  <p>As you do, the agent writes down what made the video better or worse and uses it on your next one. If you agree, those notes are shared, and everyone's agent starts from what all of us have learned.</p>
-</div>
+<h2>How it works</h2>
 
-<section>
-<h2>How a video is made</h2>
+<h3>1. You say who the video is for</h3>
+<ul>{{LEVELS}}</ul>
+<p>Or tell the agent who you are, and it tailors the video to your background.</p>
 
-<h3>1. Who the video is for</h3>
-<p>The agent asks before it writes anything.</p>
-<dl class="pairs">{{LEVELS}}</dl>
-<p>Or tell the agent who you are. It looks up your position and your published work and tailors level b to you.</p>
+<h3>2. The agent writes the script</h3>
+<p>It follows the paper's own order and motivation and does not invent a story. A second agent then reads the script against the paper and checks these things. Anyone can add a check.</p>
+<ul>{{CHECKS}}</ul>
 
-<h3>2. The script</h3>
-<p>The script is finished and checked before any audio or animation is made. It follows the paper, which already has an order, a motivation and a presentation, and the agent does not invent a story of its own. Level a draws mostly on the motivation, introduction and conclusions. Level b gives a short motivation and then the rest of the paper. Level c goes through the paper itself.</p>
-<p>A second agent, which has seen only the paper and the script, then answers these checks. The script goes back to the writer until each one passes.</p>
-<ol class="checks">{{CHECKS}}</ol>
-<p>You can <a href="https://github.com/{{GITHUB}}/blob/main/checks/README.md">add a check</a>, which is one short text file, or change the <a href="https://github.com/{{GITHUB}}/blob/main/guide/philosophy.md">philosophy of how the videos are made</a>.</p>
-
-<h3>3. Pictures and voice</h3>
-<p>There are {{NSTYLES}} animation styles, and {{DEFAULTSTYLE}} is the default. Each one credits the work it builds on, and the agent installs whatever a style needs, so you never leave this repository. You can <a href="https://github.com/{{GITHUB}}/blob/main/styles/README.md">add a style</a>.</p>
-<div class="wheelbar"><span class="metadata">Each clip shows the same three seconds.</span><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+<h3>3. The agent makes the video</h3>
+<p>Choose an animation style and a voice. Anyone can add either.</p>
+<div class="row"><span class="small">Styles</span><button type="button" id="prev" aria-label="Previous style">&larr;</button><button type="button" id="next" aria-label="Next style">&rarr;</button></div>
 <div class="wheel" id="wheel" tabindex="0" aria-label="Animation styles">{{STYLES}}</div>
-<p>There are {{NVOICES}} voices, and all of them run on your own computer. Two recognisers listen to every sentence, one for the words and one for the pronunciation of each technical term. You can <a href="https://github.com/{{GITHUB}}/blob/main/voices/README.md">add a voice</a>.</p>
-<ul class="voices">{{VOICES}}</ul>
-{{EXAMPLE}}
-</section>
+<div class="row" id="voices"><span class="small">Voices</span>{{VOICES}}</div>
+<p class="small">{{VOICECREDIT}}</p>
 
-<section>
 <h2>If you wrote the paper</h2>
-<p>Tell the agent the paper is yours. You know the motivation, and much of it is not in the paper. The agent asks what you want the video to do, drafts a high-level outline from the paper's order, and edits the outline and then the script with you.</p>
-<p>You end with a paper, a script, and a record of how one became the other. If you share that record, others can see how a paper was boiled down into a video. With enough of them, common choices show, and the instructions improve from that side as well.</p>
-</section>
+<p>Say so. The agent asks what you want the video to do, drafts an outline, and edits the script with you. If you share the paper with its script, others can see how a paper was boiled down into a video.</p>
 
-<section id="contribute">
 <h2>Contribute</h2>
-<dl class="pairs">
-  <div><dt>A lesson</dt><dd>What made a video good or bad. Your agent collects these as you give it feedback.</dd></div>
-  <div><dt>A check</dt><dd>A question the second reader answers about every script.</dd></div>
-  <div><dt>A paper and its script</dt><dd>The notes, outline, script, review and feedback log of a video you made. It names the paper and leaves out its text and your video.</dd></div>
-  <div><dt>A style or a voice</dt><dd>A folder or an entry in the repository, with credit to its source.</dd></div>
-</dl>
-<p><b>Nothing is sent without your yes.</b> The agent prepares the contribution as a file, shows you what is in it, and asks each time. On a yes it opens a public GitHub issue. You can also <a href="https://github.com/{{GITHUB}}/issues/new/choose">open an issue yourself</a>.</p>
-</section>
-
-<footer>
-  <p class="metadata">{{CREDITS}}</p>
-  <p class="metadata">The code and text of the project are under the MIT licence. <a href="https://github.com/{{GITHUB}}">github.com/{{GITHUB}}</a></p>
-</footer>
+<p>You can share a lesson from a video you made, a check, a style, a voice, or your paper with its script. The agent shows you what it would send and asks first. It goes in as a <a href="https://github.com/{{GITHUB}}/issues/new/choose">GitHub issue</a>.</p>
+<p class="small">MIT licence. Credits are in the <a href="https://github.com/{{GITHUB}}#credits">repository</a>.</p>
 </main>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("prompt").textContent); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy prompt", 1600); } catch (e) {} };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("prompt").textContent); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy", 1600); } catch (e) {} };
 
-  // the wheel: the buttons move one style; a clip plays only while it is in view
-  const wheel = $("wheel"), step = () => (wheel.querySelector(".style").offsetWidth + parseFloat(getComputedStyle(wheel).columnGap || 0));
+  // styles: the arrows move one clip, and a clip plays only while it is in view
+  const wheel = $("wheel"), step = () => wheel.querySelector(".style").offsetWidth + parseFloat(getComputedStyle(wheel).columnGap || 0);
   $("prev").onclick = () => wheel.scrollBy({ left: -step(), behavior: "smooth" });
   $("next").onclick = () => wheel.scrollBy({ left: step(), behavior: "smooth" });
-  wheel.addEventListener("keydown", e => { if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("prev").click(); });
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clips = [...wheel.querySelectorAll("video")];
-  if (still) clips.forEach(v => { v.controls = true; });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) clips.forEach(v => { v.controls = true; });
   else if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.4 });
     clips.forEach(v => io.observe(v));
@@ -147,11 +86,11 @@
 
   // voices: one plays at a time
   const player = new Audio(); let on = null;
-  const stop = () => { if (on) { on.setAttribute("aria-pressed", "false"); on.textContent = "Play"; on = null; } };
+  const stop = () => { if (on) { on.setAttribute("aria-pressed", "false"); on = null; } };
   player.onended = stop;
-  document.querySelectorAll(".voices button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#voices button").forEach(b => b.onclick = () => {
     const same = on === b; player.pause(); stop(); if (same) return;
-    player.src = b.dataset.src; player.play().catch(() => {}); on = b; b.setAttribute("aria-pressed", "true"); b.textContent = "Stop";
+    player.src = b.dataset.src; player.play().catch(() => {}); on = b; b.setAttribute("aria-pressed", "true");
   });
 })();
 </script>

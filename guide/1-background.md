@@ -1,9 +1,14 @@
 # 1. Background: who the video is for
 
-The same paper makes three different videos depending on who watches. The person says which one they
+The same paper makes four different videos depending on who watches. The person says which one they
 want. Ask once, at the start.
 
-## The three levels
+## The four levels
+
+**g. General audience.** A curious person with no training in physics. They want the popular-science
+account. The script is built from the paper's motivation and conclusions, in everyday language and
+without equations. Every technical word is replaced by a plain one or explained with an everyday
+comparison. A comparison may be added to explain a step. The order and the claims still come from the paper.
 
 **a. Outside the subfield.** A first-year graduate student, or a researcher from another subfield. They
 want an intuitive, high-level picture. The script is built mostly from the paper's motivation,

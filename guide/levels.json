@@ -1,4 +1,10 @@
 {
+  "g": {
+    "name": "General audience",
+    "viewer": "A curious person with no training in physics.",
+    "wants": "A popular-science account, with no background assumed.",
+    "script": "Built from the paper's motivation and conclusions, in everyday language and without equations. Every technical word is replaced by a plain one or explained with an everyday comparison. It still says what the paper did and what is new."
+  },
   "a": {
     "name": "Outside the subfield",
     "viewer": "A first-year graduate student, or a researcher who works in another subfield.",

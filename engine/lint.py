@@ -151,8 +151,8 @@ def main():
     header = text.split("\n---\n")[0]
     if text.count("\n---\n") < 2:
         out.append(("ERROR", "format", "SCRIPT.md needs: header, a line with only ---, the sections, a line with only ---, then notes"))
-    if cfg.get("level") not in ("a", "b", "c"):
-        out.append(("ERROR", "video.json", 'no "level": ask the user whether the video is for level a, b or c (guide/1-background.md) and set it'))
+    if cfg.get("level") not in json.loads((Path(__file__).resolve().parent.parent / "guide" / "levels.json").read_text()):
+        out.append(("ERROR", "video.json", 'no "level": ask the user whether the video is for level g, a, b or c (guide/1-background.md) and set it'))
     if cfg.get("mode") == "author":
         for name, why in (("AUTHOR.md", "the author's answers are"), ("OUTLINE.md", "the outline the author agreed to is")):
             f = folder / name
