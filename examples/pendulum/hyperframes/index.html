@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Figtree"; src: url("lib/Figtree.ttf"); font-weight: 300 900; }
+      :root { --cream: #f3eee3; --ink: #15130f; --red: #f0452a; --blue: #2b4bf2; --sun: #ffc533; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Figtree", sans-serif; color: var(--ink); }
+      .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+      .abs { position: absolute; }
+      #wipe { position: absolute; inset: 0; visibility: hidden; z-index: 50; }
+
+      /* type */
+      .big { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+      .mask { overflow: hidden; padding-bottom: 0.08em; }
+      .mask > span { display: inline-block; }
+      .cap { font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 32px; white-space: nowrap; }
+      .pill { display: inline-block; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 40px; padding: 18px 36px; border-radius: 999px; white-space: nowrap; }
+
+      /* a pendulum: the box is the pivot, .arm turns about its top */
+      .pend { position: absolute; width: 0; height: 0; }
+      .pend .arm { position: absolute; left: -3px; top: 0; width: 6px; background: currentColor; transform-origin: 50% 0; }
+      .pend .bob { position: absolute; left: 50%; bottom: 0; border-radius: 50%; transform: translate(-50%, 50%); }
+      .pend .pin { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: currentColor; }
+
+      /* scene 3 rows */
+      .row { position: absolute; left: 120px; right: 120px; height: 170px; }
+      .row .name { position: absolute; left: 0; top: 34px; font-size: 76px; }
+      .row .tag { position: absolute; left: 500px; font-size: 28px; opacity: 0.6; }
+      .row .bar { position: absolute; left: 700px; height: 46px; transform-origin: 0 50%; }
+      .row .val { position: absolute; font-weight: 900; font-size: 46px; }
+
+      /* scene 4 cards */
+      .card { position: absolute; top: 300px; width: 780px; height: 700px; border-radius: 28px; overflow: hidden; color: var(--cream); }
+      .card h2 { position: absolute; left: 44px; top: 30px; font-size: 84px; }
+      .card .cap { position: absolute; transform: translateX(-50%); font-size: 30px; }
+
+      [data-math] svg { display: block; height: 100%; width: auto; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080">
+
+      <!-- 1. The observation -->
+      <div class="scene" id="s1">
+        <div class="abs big" style="left:120px; top:190px; font-size:150px">
+          <div class="mask"><span data-layout-allow-overflow id="h1a">Same time.</span></div>
+          <div class="mask"><span data-layout-allow-overflow id="h1b">Every swing.</span></div>
+        </div>
+        <div class="abs cap" id="stripcap" style="left:120px; top:610px">One tick for each swing</div>
+        <div class="abs" id="strip" style="left:120px; top:700px; width:820px; height:8px; background:var(--ink); transform-origin:0 50%"></div>
+        <div id="ticks"></div>
+        <div class="abs pill" id="chip" style="left:120px; top:830px; border:4px solid var(--ink)">Small swings, a few degrees each way</div>
+        <div class="pend" id="p1a" style="left:1280px; top:0; color:var(--ink)"><div class="arm" style="height:640px"><div class="bob" data-layout-allow-overflow style="width:104px; height:104px; background:var(--red)"></div></div><div class="pin"></div></div>
+        <div class="pend" id="p1b" style="left:1640px; top:0; color:var(--ink)"><div class="arm" style="height:640px"><div class="bob" data-layout-allow-overflow style="width:104px; height:104px; background:var(--blue)"></div></div><div class="pin"></div></div>
+        <div class="abs cap" id="l1a" style="left:1280px; top:800px; transform:translateX(-50%)">Narrow</div>
+        <div class="abs cap" id="l1b" style="left:1640px; top:800px; transform:translateX(-50%)">Wide</div>
+      </div>
+
+      <!-- 2. The pull toward the middle -->
+      <div class="scene" id="s2" style="background:var(--blue); color:var(--cream)">
+        <div class="abs big" style="left:120px; top:240px; font-size:124px">
+          <div class="mask"><span data-layout-allow-overflow id="h2a">Gravity pulls</span></div>
+          <div class="mask"><span data-layout-allow-overflow id="h2b">it back.</span></div>
+        </div>
+        <div class="abs big" style="left:120px; top:620px; font-size:84px; color:var(--sun)">
+          <div class="mask"><span data-layout-allow-overflow id="h2c">The force grows</span></div>
+          <div class="mask"><span data-layout-allow-overflow id="h2d">with the distance.</span></div>
+        </div>
+        <div class="abs" style="left:1378px; top:0; width:4px; height:900px; background:repeating-linear-gradient(to bottom, var(--cream) 0 16px, transparent 16px 32px); opacity:.45"></div>
+        <div class="abs cap" style="left:1380px; top:930px; transform:translateX(-50%)">Middle</div>
+        <div class="pend" id="p2" style="left:1380px; top:0; color:var(--cream)"><div class="arm" style="height:560px"><div class="bob" data-layout-allow-overflow style="width:110px; height:110px; background:var(--sun)"></div></div><div class="pin"></div></div>
+        <!-- force arrow and distance bar: both anchored at the middle and scaled with the swing -->
+        <div class="abs" id="force" style="left:1380px; top:690px; width:136px; height:72px; transform-origin:0 50%">
+          <div class="abs" style="left:48%; right:0; top:24px; height:24px; background:var(--sun)"></div>
+          <div class="abs" style="left:10%; top:0; width:0; height:0; border-top:36px solid transparent; border-bottom:36px solid transparent; border-right:56px solid var(--sun)"></div>
+        </div>
+        <div class="abs" id="dist" style="left:1380px; top:818px; width:136px; height:20px; background:var(--cream); transform-origin:0 50%"></div>
+        <div class="abs cap" id="lf" style="left:1580px; top:706px; color:var(--sun)">Force</div>
+        <div class="abs cap" id="ld" style="left:1580px; top:808px">Distance</div>
+      </div>
+
+      <!-- 3. A narrow swing and a wide one -->
+      <div class="scene" id="s3">
+        <div class="row" id="r1" style="top:110px">
+          <div class="name big">Distance</div>
+          <div class="tag cap" style="top:22px">Narrow</div><div class="tag cap" style="top:98px">Wide</div>
+          <div class="bar n" style="top:14px; width:330px; background:var(--ink)"></div><div class="val n" style="left:1050px; top:8px">1&times;</div>
+          <div class="bar w" style="top:90px; width:660px; background:var(--ink)"></div><div class="val w" style="left:1380px; top:84px">2&times;</div>
+        </div>
+        <div class="row" id="r2" style="top:340px">
+          <div class="name big">Force</div>
+          <div class="tag cap" style="top:22px">Narrow</div><div class="tag cap" style="top:98px">Wide</div>
+          <div class="bar n" style="top:14px; width:330px; background:var(--red)"></div><div class="val n" style="left:1050px; top:8px">1&times;</div>
+          <div class="bar w" style="top:90px; width:660px; background:var(--red)"></div><div class="val w" style="left:1380px; top:84px">2&times;</div>
+        </div>
+        <div class="row" id="r3" style="top:570px">
+          <div class="name big">Speed</div>
+          <div class="tag cap" style="top:22px">Narrow</div><div class="tag cap" style="top:98px">Wide</div>
+          <div class="bar n" style="top:14px; width:330px; background:var(--blue)"></div><div class="val n" style="left:1050px; top:8px">1&times;</div>
+          <div class="bar w" style="top:90px; width:660px; background:var(--blue)"></div><div class="val w" style="left:1380px; top:84px">2&times;</div>
+        </div>
+        <div class="row" id="r4" style="top:800px">
+          <div class="name big">Time</div>
+          <div class="tag cap" style="top:22px">Narrow</div><div class="tag cap" style="top:98px">Wide</div>
+          <div class="bar n" style="top:14px; width:495px; background:var(--sun); outline:4px solid var(--ink); outline-offset:-4px"></div>
+          <div class="bar w" style="top:90px; width:495px; background:var(--sun); outline:4px solid var(--ink); outline-offset:-4px"></div>
+          <div class="abs pill" id="same" style="left:1250px; top:30px; font-size:54px; color:var(--red); border:6px solid var(--red)">The same</div>
+        </div>
+      </div>
+
+      <!-- 4. What sets the period -->
+      <div class="scene" id="s4" style="background:var(--sun)">
+        <div class="abs cap" id="k4" style="left:126px; top:300px">The time to swing over and come back</div>
+        <div class="abs big" id="period" style="left:120px; top:360px; font-size:290px; transform-origin:0 0">Period</div>
+        <div class="abs" id="track" style="left:126px; top:760px; width:900px; height:8px; background:var(--ink)"></div>
+        <div class="abs" id="runner" style="left:100px; top:738px; width:52px; height:52px; border-radius:50%; background:var(--red)"></div>
+        <div class="pend" id="p4" style="left:1500px; top:0; color:var(--ink)"><div class="arm" style="height:620px"><div class="bob" data-layout-allow-overflow style="width:110px; height:110px; background:var(--ink)"></div></div><div class="pin"></div></div>
+
+        <div class="abs cap" id="dep" style="left:530px; top:132px">depends on two things</div>
+        <div class="abs" id="formula4" data-math="period" style="left:1440px; top:40px; height:220px; color:var(--ink)"></div>
+
+        <div class="card" id="cardL" style="left:120px; background:var(--blue)">
+          <h2 class="big">Length</h2>
+          <div class="pend lp" style="left:230px; top:150px; color:var(--cream)"><div class="arm" id="pS" style="height:110px"><div class="bob" data-layout-allow-overflow style="width:56px; height:56px; background:var(--sun)"></div></div><div class="pin"></div></div>
+          <div class="pend lp" style="left:640px; top:150px; color:var(--cream)"><div class="arm" id="pLng" style="height:440px"><div class="bob" data-layout-allow-overflow style="width:56px; height:56px; background:var(--sun)"></div></div><div class="pin"></div></div>
+          <div class="cap lp" style="left:230px; top:318px">Short</div>
+          <div class="cap lp" style="left:640px; top:640px">4&times; as long</div>
+          <div class="abs big" style="left:44px; top:470px; font-size:60px; line-height:1.12; color:var(--sun)">
+            <div class="mask"><span data-layout-allow-overflow id="x4">4&times; the length,</span></div>
+            <div class="mask"><span data-layout-allow-overflow id="x2">2&times; the period.</span></div>
+          </div>
+        </div>
+        <div class="card" id="cardG" style="left:1020px; background:var(--red)">
+          <h2 class="big">Gravity</h2>
+          <div class="pend gp" style="left:230px; top:150px; color:var(--cream)"><div class="arm" id="pE" style="height:320px"><div class="bob" data-layout-allow-overflow style="width:56px; height:56px; background:var(--cream)"></div></div><div class="pin"></div></div>
+          <div class="pend gp" style="left:560px; top:150px; color:var(--cream)"><div class="arm" id="pM" style="height:320px"><div class="bob" data-layout-allow-overflow style="width:56px; height:56px; background:var(--cream)"></div></div><div class="pin"></div></div>
+          <div class="cap gp" style="left:230px; top:540px">Earth</div>
+          <div class="cap gp" style="left:560px; top:540px">Moon</div>
+          <div class="cap gp" style="left:390px; top:610px">weaker gravity, slower swing</div>
+        </div>
+      </div>
+
+      <!-- 5. Summary -->
+      <div class="scene" id="s5">
+        <div class="abs cap" id="k5" style="left:960px; top:150px; transform:translateX(-50%); color:var(--red); font-size:40px">For small swings</div>
+        <div class="abs" id="formula5" data-math="period" style="left:660px; top:240px; height:310px"></div>
+        <div class="abs" style="left:0; right:0; top:640px; text-align:center"><span class="pill" id="n1" style="background:var(--ink); color:var(--cream)">Set by the length and by gravity</span></div>
+        <div class="abs" style="left:0; right:0; top:770px; text-align:center"><span class="pill" id="n2" style="background:var(--red); color:var(--cream)">The width of the swing does not change it</span></div>
+        <div class="pend" id="p5a" style="left:250px; top:0; color:var(--ink)"><div class="arm" style="height:560px"><div class="bob" data-layout-allow-overflow style="width:100px; height:100px; background:var(--blue)"></div></div><div class="pin"></div></div>
+        <div class="pend" id="p5b" style="left:1670px; top:0; color:var(--ink)"><div class="arm" style="height:560px"><div class="bob" data-layout-allow-overflow style="width:100px; height:100px; background:var(--red)"></div></div><div class="pin"></div></div>
+      </div>
+
+      <div id="wipe" data-layout-allow-occlusion></div>
+      <audio id="voice" src="lib/narration.wav" data-start="0" data-track-index="1"></audio>
+    </div>
+
+    <script src="lib/timeline.js"></script>
+    <script src="lib/math.js"></script>
+    <script src="lib/narrated.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+      // ---- the moves this video uses ----
+      const show = (sel, a, b) => { tl.set(sel, { visibility: "visible" }, a); if (b != null) tl.set(sel, { visibility: "hidden" }, b); };
+      const rise = (sel, t, d = 0.7) => tl.fromTo(sel, { yPercent: 115 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+      const sink = (sel, t, d = 0.4) => tl.to(sel, { yPercent: -115, duration: d, ease: "expo.in" }, t);
+      const pop = (sel, t, extra = {}) => tl.fromTo(sel, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)", ...extra }, t);
+      const fade = (sel, t, to = 1, d = 0.4) => tl.to(sel, { opacity: to, duration: d, ease: "power2.out" }, t);
+      const grow = (sel, t, d = 0.7) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "expo.out" }, t);
+      // A pendulum from time a to b: amp in degrees, period in seconds. sine.inOut with yoyo is the exact small-swing motion.
+      const swing = (sel, amp, period, a, b) => tl.fromTo(sel, { rotation: amp }, { rotation: -amp, duration: period / 2, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.ceil((b - a) / (period / 2)) - 1) }, a);
+      const swingFromRest = (sel, amp, period, a, b) => {
+        const n = Math.max(1, Math.floor((b - a - period / 4) / (period / 2)));
+        tl.fromTo(sel, { rotation: 0 }, { rotation: amp, duration: period / 4, ease: "sine.out" }, a);
+        tl.fromTo(sel, { rotation: amp }, { rotation: -amp, duration: period / 2, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: false }, a + period / 4);
+        tl.to(sel, { rotation: 0, duration: period / 4, ease: "sine.in" }, a + period / 4 + n * period / 2);
+      };
+      // The next scene's colour sweeps across, and the scenes change behind it.
+      function cut(from, to, t, color) {
+        tl.set("#wipe", { backgroundColor: css(color), visibility: "visible", scaleX: 0, transformOrigin: "0% 50%" }, t - 0.4);
+        tl.to("#wipe", { scaleX: 1, duration: 0.4, ease: "expo.inOut" }, t - 0.4);
+        tl.set(from, { visibility: "hidden" }, t); tl.set(to, { visibility: "visible" }, t);
+        tl.set("#wipe", { transformOrigin: "100% 50%" }, t);
+        tl.to("#wipe", { scaleX: 0, duration: 0.4, ease: "expo.inOut" }, t);
+        tl.set("#wipe", { visibility: "hidden" }, t + 0.4);
+      }
+      gsap.set(".cap, .pill, .val", { opacity: 0 });
+
+      // ---- 1. The observation ----
+      const T2 = cs("2.1") - 0.15, T3 = cs("3.1") - 0.15, T4 = cs("4.1") - 0.15, T5 = cs("7.1") - 0.15;
+      show("#s1", 0);
+      swing("#p1a .arm", 4.6, 2, 0, T2);
+      rise("#h1a", cw("1.1", "same") - 0.25); rise("#h1b", cw("1.1", "every") - 0.25);
+      fade("#stripcap", cs("1.1") + 0.4);
+      tl.fromTo("#strip", { scaleX: 0 }, { scaleX: 1, duration: T2 - 0.2, ease: "none" }, 0);
+      for (let i = 1; i * 2 < T2; i++) {            // one tick each time the weight is back where it started
+        const k = document.createElement("div"); k.className = "abs";
+        k.style.cssText = `left:${120 + 820 * (i * 2) / (T2 - 0.2) - 6}px; top:664px; width:12px; height:80px; background:var(--red); transform-origin:50% 100%`;
+        document.getElementById("ticks").appendChild(k);
+        tl.fromTo(k, { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "back.out(2.5)" }, i * 2);
+      }
+      pop("#chip", cw("1.2", "small") - 0.2);
+      tl.fromTo("#p1b", { y: -900 }, { y: 0, duration: 0.8, ease: "expo.out" }, cs("1.3") - 0.3);
+      swing("#p1b .arm", 9.2, 2, cs("1.3") - 0.3 - ((cs("1.3") - 0.3) % 2), T2);     // in step with the first one
+      gsap.set("#p1b", { opacity: 0 }); tl.set("#p1b", { opacity: 1 }, cs("1.3") - 0.3);
+      fade("#l1b", cw("1.3", "wide") - 0.1); fade("#l1a", cw("1.3", "narrow") - 0.1);
+
+      // ---- 2. The pull toward the middle ----
+      cut("#s1", "#s2", T2, "--blue");
+      swing("#p2 .arm", -14, 4.4, T2, T3);
+      const half = { duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: Math.ceil((T3 - T2) / 2.2) - 1 };
+      tl.fromTo("#dist", { scaleX: 1 }, { scaleX: -1, ...half }, T2);
+      tl.fromTo("#force", { scaleX: 1 }, { scaleX: -1, ...half }, T2);
+      tl.set("#force, #dist", { opacity: 0 }, 0);
+      rise("#h2a", cw("2.1", "gravity") + 0.1); rise("#h2b", cw("2.1", "back") - 0.25);
+      fade("#force", cw("2.1", "pulls")); fade("#lf", cw("2.1", "pulls") + 0.1);
+      rise("#h2c", cw("2.2", "force") - 0.25); rise("#h2d", cw("2.2", "distance") - 0.3);
+      fade("#dist", cw("2.2", "distance") - 0.2); fade("#ld", cw("2.2", "distance") - 0.1);
+
+      // ---- 3. A narrow swing and a wide one ----
+      cut("#s2", "#s3", T3, "--cream");
+      gsap.set("#s3 .name, #s3 .tag", { opacity: 0 });
+      const row = (name, tags, barN, barW, valN, valW, tName, tN, tW) => {
+        tl.fromTo(name, { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, tName);
+        fade(tags, tName + 0.1, 0.6);
+        grow(barN, tN); grow(barW, tW);
+        if (valN) { fade(valN, tN + 0.3); fade(valW, tW + 0.3); }
+      };
+      gsap.set("#s3 .bar", { scaleX: 0 });
+      row("#r1 .name", "#r1 .tag", "#r1 .bar.n", "#r1 .bar.w", "#r1 .val.n", "#r1 .val.w", cs("3.1") + 0.15, cw("3.1", "narrow") - 0.1, cw("3.1", "twice") - 0.1);
+      row("#r2 .name", "#r2 .tag", "#r2 .bar.n", "#r2 .bar.w", "#r2 .val.n", "#r2 .val.w", cw("3.2", "force") - 0.3, cw("3.2", "force"), cw("3.2", "twice", 2) - 0.1);
+      row("#r3 .name", "#r3 .tag", "#r3 .bar.n", "#r3 .bar.w", "#r3 .val.n", "#r3 .val.w", cw("3.2", "moves") - 0.3, cw("3.2", "moves"), cw("3.2", "twice", 3) - 0.1);
+      row("#r4 .name", "#r4 .tag", "#r4 .bar.n", "#r4 .bar.w", null, null, cw("3.3", "time") - 0.5, cw("3.3", "time") - 0.2, cw("3.3", "time") - 0.2);
+      pop("#same", cw("3.3", "same") - 0.15, { rotation: -6 });
+
+      // ---- 4. What sets the period ----
+      cut("#s3", "#s4", T4, "--sun");
+      gsap.set("#cardL, #cardG", { y: 900 }); gsap.set("#dep, #formula4, .lp.cap, .gp.cap", { opacity: 0 });
+      fade("#k4", cs("4.1") + 0.25);
+      pop("#period", cw("4.1", "period") - 0.25, { transformOrigin: "0% 50%" });
+      swing("#p4 .arm", 10, 2, T4, cs("5.1"));
+      tl.fromTo("#runner", { x: 0 }, { x: 900, duration: 1, ease: "sine.inOut", yoyo: true, repeat: Math.ceil((cs("5.1") - T4)) - 1 }, T4);
+      // 5.1: the word moves up, and the two things it depends on come in as cards
+      const t51 = cs("5.1") - 0.2;
+      tl.to("#k4, #track, #runner, #p4", { opacity: 0, duration: 0.3 }, t51);
+      tl.to("#period", { scale: 0.34, x: 0, y: -262, duration: 0.7, ease: "expo.inOut", transformOrigin: "0% 0%" }, t51);
+      fade("#dep", cw("5.1", "two") - 0.1);
+      tl.to("#cardL", { y: 0, duration: 0.7, ease: "expo.out" }, cw("5.1", "length") - 0.3);
+      tl.to("#cardG", { y: 0, duration: 0.7, ease: "expo.out" }, cw("5.1", "gravity") - 0.3);
+      // 5.2: gravity. Earth and Moon, the Moon about two and a half times slower (g is one sixth)
+      const t52 = cs("5.2") - 0.2, t61 = cs("6.1") - 0.2;
+      fade(".gp.cap", t52, 1);
+      swingFromRest("#pE", 10, 1.4, t52, t61); swingFromRest("#pM", 10, 1.4 * Math.sqrt(6), t52, t61 + 1.2);
+      // 6: length. Four times as long, twice the period
+      fade(".gp.cap", t61, 0, 0.3); fade(".lp.cap", t61, 1);
+      swingFromRest("#pS", 10, 1.3, t61, DURATION); swingFromRest("#pLng", 10, 2.6, t61, DURATION);
+      pop("#formula4", cw("6.2", "square") - 0.3, { transformOrigin: "50% 50%" });
+      rise("#x4", cw("6.3", "four") - 0.25); rise("#x2", cw("6.3", "twice") - 0.25);
+
+      // ---- 5. Summary ----
+      cut("#s4", "#s5", T5, "--cream");
+      fade("#k5", cs("7.1") + 0.25);
+      pop("#formula5", cs("7.1") + 0.3, { transformOrigin: "50% 50%" });
+      swing("#p5a .arm", 4.6, 2, T5, DURATION); swing("#p5b .arm", 9.2, 2, T5, DURATION);
+      pop("#n1", cw("7.1", "length") - 0.3); pop("#n2", cs("7.2") - 0.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

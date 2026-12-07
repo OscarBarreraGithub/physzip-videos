@@ -21,7 +21,9 @@ elif [ $CHECK = 0 ]; then
   curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null 2>&1; export PATH="$HOME/.local/bin:$PATH"
   command -v uv >/dev/null && say uv "$(uv --version | cut -d' ' -f2)" || miss uv "install it from https://docs.astral.sh/uv/"
 else miss uv "run ./setup.sh"; fi
-[ $ok = 1 ] || { echo "Install what is missing, then run ./setup.sh again."; exit 1; }
+[ $ok = 1 ] || { echo "Install what is missing, then run ./setup.sh again. guide/0-setup.md says how to help a person through each one."; exit 1; }
+free=$(df -Pk . 2>/dev/null | awk 'NR==2 {print int($4 / 1048576)}')
+[ $CHECK = 0 ] && [ ! -x .venv/bin/python ] && [ -n "$free" ] && [ "$free" -lt 4 ] && say disk "note: about $free GB free here, and the first setup needs about 3 GB"
 
 PY=.venv/bin/python
 if [ $CHECK = 0 ]; then

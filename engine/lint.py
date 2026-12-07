@@ -131,6 +131,28 @@ def check_sentence(sent, nxt, where, out):
         out.append(("note", where, f'two pronunciations exist for: {", ".join(het)}. List the intended sounds under "ipa" if the wrong one would change the meaning'))
 
 
+def general_audience(sections, out):
+    """Level g: words a general audience rarely meets, and sentences long for a listener who is new to the subject.
+    The 2% limit is the De-Jargonizer's (Rakedzon and others, PLoS ONE 2017); the 25 words are GOV.UK's."""
+    from wordfreq import zipf_frequency
+    rare, total = {}, 0
+    for sec in sections:
+        for num, line in sec["lines"]:
+            for k, sent in enumerate(narrate.sentences(line), 1):
+                ws = words(sent)
+                total += len(ws)
+                if len(ws) > 25:
+                    out.append(("warn", f"{num}.{k}", f"{len(ws)} words in one sentence: for a general audience keep sentences to about 25 words"))
+                for w in ws:
+                    key = w.lower().strip("'’-")
+                    if len(key) > 3 and zipf_frequency(key, "en") < 3.0:
+                        rare.setdefault(key, f"{num}.{k}")
+    for key, where in rare.items():
+        out.append(("warn", where, f'"{key}" is a rare word: use an everyday word instead, or say what it means in the same sentence'))
+    if total and len(rare) / total > 0.02:
+        out.append(("warn", "script", f"{len(rare)} rare words in {total} ({100 * len(rare) / total:.1f}%): popular-science writing keeps this under about 2%"))
+
+
 def scene_strings(folder):
     """String literals of three or more words in the scene files: the words drawn on screen."""
     found = []
@@ -186,6 +208,8 @@ def main():
                 check_sentence(s, sents[k] if k < len(sents) else None, f"{num}.{k}", out)
     for fname, s in scene_strings(folder):
         check_text(s, f'on screen in {fname}: "{s[:50]}"', out, spoken=False)
+    if cfg.get("level") == "g":
+        general_audience(sections, out)
 
     # the same finding on the same line once
     seen, rows = set(), []

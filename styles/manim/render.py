@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 import gates  # noqa: E402
+import mux  # noqa: E402
 
 
 def manim_bin():
@@ -54,28 +55,9 @@ def run_manim(folder, media, draft=False):
 def render(folder):
     tl = timeline(folder)
     pic = run_manim(folder, folder / "out" / "manim-media")
-    out = folder / "out" / f"{folder.name}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(pic), "-i", str(folder / "audio" / "narration.wav"), "-i", str(folder / "out" / "captions.srt"),
-                    "-map", "0:v", "-map", "1:a", "-map", "2:s", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text",
-                    "-metadata:s:s:0", "language=eng", "-movflags", "+faststart", str(out)], check=True)
+    r = mux.finish(folder, pic, "Manim", tl["duration"], "end construct() with self.to_end()")
     shutil.rmtree(folder / "out" / "manim-media", ignore_errors=True)
-    probe = lambda entries, stream: subprocess.run(["ffprobe", "-v", "error", *stream, "-show_entries", entries, "-of", "csv=p=0", str(out)],
-                                                   capture_output=True, text=True).stdout.strip()
-    dur, size = float(probe("format=duration", []) or 0), probe("stream=width,height", ["-select_streams", "v:0"])
-    black = subprocess.run(["ffmpeg", "-v", "info", "-i", str(out), "-vf", "blackdetect=d=1.5:pix_th=0.06:pic_th=0.9995", "-an", "-f", "null", "-"],
-                           capture_output=True, text=True).stderr.count("black_start")
-    problems = []
-    if abs(dur - tl["duration"]) > 0.5:
-        problems.append(f"the picture is {dur:.1f} s and the narration {tl['duration']:.1f} s: end construct() with self.to_end()")
-    if size != "1920,1080":
-        problems.append(f"the frame is {size}")
-    if black:
-        problems.append(f"{black} stretches of black longer than 1.5 s")
-    summary = f"{out.name}: {dur:.1f} s, {size.replace(',', 'x')}, Manim style" + ("; " + "; ".join(problems) if problems else "; length, size and no long black stretch confirmed")
-    print(summary)
-    gates.record(folder, "render", not problems, summary, "picture", file=str(out))
-    return 0 if not problems else 1
+    return r
 
 
 def sheets(folder):

@@ -103,7 +103,7 @@ export function cueAt(TL, t) { // the sentence being spoken (or last spoken) at 
 // ---- gates: each check records its result in out/gates.json with a fingerprint of what it looked at ----
 const sha = files => { const h = createHash('sha256'); for (const f of files) if (existsSync(f)) h.update(readFileSync(f)); return h.digest('hex').slice(0, 16); };
 export const pictureHash = dir => sha([path.join(dir, 'timeline.js'), path.join(dir, 'math.js'), ...sceneFiles(dir).map(f => path.join(dir, 'scenes', f)), path.join(ENGINE, 'lib.js'), path.join(ENGINE, 'player.js'), path.join(loadStyle(dir).home, 'style.js'),
-  ...(existsSync(path.join(dir, 'manim')) ? readdirSync(path.join(dir, 'manim')).filter(f => f.endsWith('.py')).sort().map(f => path.join(dir, 'manim', f)) : [])]);
+  ...[['manim', '.py'], ['hyperframes', '.html'], ['whiteboard', '.py']].flatMap(([sub, ext]) => existsSync(path.join(dir, sub)) ? readdirSync(path.join(dir, sub)).filter(f => f.endsWith(ext)).sort().map(f => path.join(dir, sub, f)) : [])]);
 export function gate(dir, name, ok, summary, extra = {}) {
   const file = path.join(dir, 'out', 'gates.json');
   mkdirSync(path.dirname(file), { recursive: true });

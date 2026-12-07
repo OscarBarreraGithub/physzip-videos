@@ -12,12 +12,13 @@ folder() { # a video is named by its folder under videos/ or examples/, or by a 
   echo "no video called '$n' (looked for videos/$n/SCRIPT.md and examples/$n/SCRIPT.md)" >&2; exit 2
 }
 py() { [ -x "$PY" ] || { echo "not set up yet: run ./setup.sh" >&2; exit 2; }; PYTHONWARNINGS=ignore "$PY" -I "$ROOT/engine/$1" "${@:2}"; }
-style_engine() { # canvas, or the engine a style names in its style.json
+style_render() { # empty for a canvas style; for a style drawn by another engine, the render.py in its folder
   "$PY" -I -c 'import json,os,sys
 d,root=sys.argv[1],sys.argv[2]
 c=json.load(open(d+"/video.json")) if os.path.exists(d+"/video.json") else {}
-f=root+"/styles/"+(os.environ.get("STYLE") or c.get("style") or "slate")+"/style.json"
-print(json.load(open(f)).get("engine","canvas") if os.path.exists(f) else "canvas")' "$1" "$ROOT"; }
+home=root+"/styles/"+(os.environ.get("STYLE") or c.get("style") or "slate")
+f=home+"/style.json"
+print(home+"/render.py" if os.path.exists(f) and json.load(open(f)).get("engine","canvas")!="canvas" else "")' "$1" "$ROOT"; }
 js() { [ -d "$ROOT/node_modules/mathjax-full" ] || { echo "not set up yet: run ./setup.sh" >&2; exit 2; }; node "$ROOT/engine/$1" "${@:2}"; }
 
 case "$cmd" in
@@ -42,13 +43,13 @@ case "$cmd" in
   stills)   d=$(folder "${1:-}") || exit 2; [ -n "${2:-}" ] || { echo 'which frames? for example: ./video stills NAME "3.1@0.9,4.2@0.5"' >&2; exit 2; }
             [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; STILLS="$2" js render.mjs "$d" ;;
   sheet)    d=$(folder "${1:-}") || exit 2
-            if [ "$(style_engine "$d")" = manim ]; then "$PY" -I "$ROOT/styles/manim/render.py" --sheets "$d"
+            r=$(style_render "$d"); if [ -n "$r" ]; then "$PY" -I "$r" --sheets "$d"
             else [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; js sheet.mjs "$d" "${@:2}"; fi ;;
   audit)    d=$(folder "${1:-}") || exit 2
-            if [ "$(style_engine "$d")" != canvas ]; then echo "the layout audit reads canvas scenes; this video uses another engine. Look at the contact sheets: ./video sheet $(basename "$d")"; exit 0; fi
+            if [ -n "$(style_render "$d")" ]; then echo "the layout audit reads canvas scenes; this video uses another engine. Look at the contact sheets: ./video sheet $(basename "$d")"; exit 0; fi
             [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; js audit.mjs "$d" ;;
   render)   d=$(folder "${1:-}") || exit 2
-            if [ "$(style_engine "$d")" = manim ]; then "$PY" -I "$ROOT/styles/manim/render.py" "$d"
+            r=$(style_render "$d"); if [ -n "$r" ]; then "$PY" -I "$r" "$d"
             else [ -f "$d/math.json" ] && { js tex.mjs "$d" >/dev/null || exit 1; }; js render.mjs "$d" "${@:2}"; fi ;;
   preview)  d=$(folder "${1:-}") || exit 2; [ -f "$d/math.json" ] && js tex.mjs "$d" >/dev/null; node -e "import('$ROOT/engine/page.mjs').then(m => { m.writeIndex('$d'); console.log('open in a browser: file://$d/index.html'); process.exit(0); })" ;;
   status)   d=$(folder "${1:-}") || exit 2; py gates.py "$d" "${@:2}" ;;

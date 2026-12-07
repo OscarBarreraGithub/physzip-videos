@@ -39,9 +39,17 @@ Run `./video` with no arguments for the list of commands. NAME is the folder of 
 
 ### 0. Set up (once)
 
-    ./setup.sh          about 3 GB of models, ten minutes on a first run
-    ./video doctor      what is installed
+Do this yourself, without asking. Tell the person in one sentence that it takes about ten minutes the
+first time.
+
+    ./video doctor      what is installed. If it ends with "ready", setup is done.
+    ./setup.sh          installs everything into this folder: about 3 GB of models, ten minutes on a first run
+    ./video selftest    builds a one-minute example; every check has to pass
     ./video lessons     what earlier videos taught. Read it before every script.
+
+If a step fails, run it again once, then follow guide/0-setup.md. It has the usual problems and the
+words to use with a person who has never opened a terminal: one plain sentence on what happened, one
+step at a time, and a check after each step.
 
 ### 1. Get the paper
 
@@ -97,7 +105,9 @@ The report will state that the writer reviewed their own script.
 ### 5. Style and voice
 
 Use `"style": "slate"` and `"voice": "phonon:Russell"` unless the person named others.
-`./video styles` lists the five styles with their credits. `voices/voices.json` lists the voices.
+`./video styles` lists the styles with their credits: `slate`, `manim`, `hyperframes` (motion graphics)
+and `whiteboard`. A style other than Slate is installed with `./video styles setup ID` the first time it
+is used. `voices/voices.json` lists the voices.
 If the person is unsure about the voice, `./video audition NAME phonon:Russell phonon:Maeve kokoro:af_heart`
 makes the same lines in several voices.
 
@@ -119,8 +129,9 @@ that names it. Then:
     ./video audit NAME      measures every frame: text off the frame, overlapping, too small, shown too briefly
     ./video stills NAME "3.1@0.9"     a full-size frame when you need a closer look
 
-guide/3-pictures.md has the drawing functions and the rules. The Manim style is written differently; see
-styles/manim/README.md.
+guide/3-pictures.md has the drawing functions and the rules. Those are for Slate. Each other style is
+written in its own tool and has no `scenes/` folder and no audit: read the README in its folder
+(styles/manim, styles/hyperframes, styles/whiteboard) and copy its example from examples/pendulum.
 
 ### 8. Render and hand over
 

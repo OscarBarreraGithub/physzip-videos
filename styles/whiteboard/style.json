@@ -1,0 +1,28 @@
+{
+  "name": "Whiteboard",
+  "summary": "Handwriting and hand-drawn figures, written on as the narrator speaks. Drawn by handanim instead of the canvas engine.",
+  "engine": "handanim",
+  "status": "Experimental. It has made the one-minute example and no full-length video yet. Its own check stops text that leaves the frame or lies over other text.",
+  "credit": [
+    {
+      "what": "Hand-drawn animation engine",
+      "who": "handanim by Subhrajyoty Roy",
+      "url": "https://github.com/subroy13/handanim",
+      "licence": "MIT"
+    },
+    {
+      "what": "Feasibly Single Line handwriting typeface, shipped with handanim",
+      "who": "Single Line Studio (Ali Hamidi)",
+      "url": "https://www.fontspace.com/feasibly-single-line-font-f89298",
+      "licence": "Freeware, free for personal and commercial use"
+    },
+    {
+      "what": "Equation typesetting",
+      "who": "MathJax",
+      "url": "https://github.com/mathjax/MathJax-src",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "limited": true,
+  "unchecked": "The layout audit does not read the whiteboard style. The style's own check stops text that leaves the frame, text that lies over other text and text that is too small. It does not measure drawings, so a figure that crosses text would only show on the contact sheets."
+}

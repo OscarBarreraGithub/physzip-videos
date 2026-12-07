@@ -25,8 +25,9 @@ someone makes a video and says what was wrong with it.
 
 ## How a video is made
 
-1. **Background.** You say who the video is for: (a) outside the subfield, (b) in the subfield, or
-   (c) already familiar with the idea. Or you say who you are and the agent pitches it to you.
+1. **Background.** You say who the video is for: (g) a general audience, (a) outside the subfield,
+   (b) in the subfield, or (c) already familiar with the idea. Or you say who you are and the agent
+   pitches it to you.
    [guide/1-background.md](guide/1-background.md)
 2. **Script.** The script follows the paper's own order and motivation. A second agent then reads the
    paper and the script and answers a list of checks: is background assumed that the viewer lacks, did
@@ -34,7 +35,8 @@ someone makes a video and says what was wrong with it.
    [guide/2-script.md](guide/2-script.md), [checks/](checks/)
 3. **Voice.** Every sentence is listened to by a speech recogniser, and every technical term is compared
    sound by sound with a pronouncing dictionary. [guide/4-voice.md](guide/4-voice.md), [voices/](voices/)
-4. **Pictures.** Five animation styles. The layout of every frame is measured.
+4. **Pictures.** Four animation styles, three of them built on other people's tools: Manim, HyperFrames
+   and handanim. In the default style the layout of every frame is measured.
    [guide/3-pictures.md](guide/3-pictures.md), [styles/](styles/)
 
 If you wrote the paper, say so. The agent then asks what you want the video to do, drafts an outline,
@@ -58,13 +60,18 @@ macOS or Linux, ffmpeg, Node 18 or newer, and about 3 GB of disk for the models.
 the rest into this folder. Everything runs on a CPU; no account or API key is needed.
 `./video selftest` builds a one-minute example and requires every check to pass.
 
+Your agent does the setup for you. If something on your computer is missing, it tells you in plain
+words what to do, one step at a time. [guide/0-setup.md](guide/0-setup.md)
+
 ## Credits
 
 The animation styles and the voices come from other people's work. Each style names its sources in its
 `style.json`, and each voice in `voices/voices.json`. In short: Manim (3Blue1Brown and the Manim
-Community), rough.js and the Excalidraw look, MathJax, Typst, Phonon (Gradium), Kokoro (hexgrad),
-faster-whisper, wav2vec2 phoneme models (Facebook AI), eSpeak NG, and the Newsreader, Figtree, Caveat
-and JetBrains Mono typefaces.
+Community), HyperFrames (HeyGen), GSAP, handanim (Subhrajyoty Roy), MathJax, Typst, Phonon (Gradium),
+Kokoro (hexgrad), faster-whisper, wav2vec2 phoneme models (Facebook AI), eSpeak NG, wordfreq, and the
+Newsreader, Figtree, JetBrains Mono and Feasibly typefaces. The guides borrow rules from other
+people's writing on explainer videos and on science for a general audience;
+[guide/sources.md](guide/sources.md) lists them.
 
 MIT licence for the code and the text of this repository. A fetched paper stays in your `videos/` folder
 and belongs to its authors.

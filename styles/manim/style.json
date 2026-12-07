@@ -23,5 +23,6 @@
       "licence": "Apache-2.0"
     }
   ],
-  "limited": true
+  "limited": true,
+  "unchecked": "The layout audit does not read the Manim style. Text that runs off the frame stops that style's render. Text that overlaps would only show on the contact sheets."
 }

@@ -9,6 +9,7 @@ Usage: PY -I engine/gates.py videos/NAME            the table; exits 1 unless ev
 """
 import hashlib
 import json
+import re
 import os
 import sys
 import time
@@ -41,7 +42,9 @@ def fingerprint(folder, of):
     if of == "review":   # what the second reader read: the narration text, the level and the checks
         cfg = json.loads((folder / "video.json").read_text()) if (folder / "video.json").exists() else {}
         body = (folder / "SCRIPT.md").read_text().split("\n---\n")
-        return _sha(sorted((ENGINE.parent / "checks").glob("[0-9]*.md")), (body[1] if len(body) > 1 else body[0]) + str(cfg.get("level")))
+        level = str(cfg.get("level"))      # a check that names its levels counts only for videos at those levels
+        applies = lambda f: (lambda m: not m or level in [x.strip() for x in m.group(1).split(",")])(re.search(r"^Levels:\s*(.+)$", f.read_text(), re.M))
+        return _sha([f for f in sorted((ENGINE.parent / "checks").glob("[0-9]*.md")) if applies(f)], (body[1] if len(body) > 1 else body[0]) + level)
     if of == "audio":    # what the listening checks read: the narration and the pronunciation settings
         cfg = json.loads((folder / "video.json").read_text()) if (folder / "video.json").exists() else {}
         return _sha([folder / "audio" / "narration.wav"], json.dumps([cfg.get("ipa"), cfg.get("say"), cfg.get("heard")], sort_keys=True))
@@ -49,7 +52,7 @@ def fingerprint(folder, of):
         return _sha([folder / "SCRIPT.md", folder / "audio" / "narration.wav"])
     # "picture": the same files, in the same order, as pictureHash in page.mjs
     return _sha([folder / "timeline.js", folder / "math.js", *scenes(folder), ENGINE / "lib.js", ENGINE / "player.js",
-                 ENGINE.parent / "styles" / style_of(folder)[0] / "style.js", *sorted((folder / "manim").glob("*.py"))])
+                 ENGINE.parent / "styles" / style_of(folder)[0] / "style.js", *sorted((folder / "manim").glob("*.py")), *sorted((folder / "hyperframes").glob("*.html")), *sorted((folder / "whiteboard").glob("*.py"))])
 
 
 def record(folder, name, ok, summary, of, **extra):
@@ -105,7 +108,7 @@ def report(folder, rows):
             "- Nobody has listened to the narration. The checks compare words and sounds; they cannot judge whether the voice is pleasant, natural or well paced.",
             "- Nobody has watched the video in motion. The checks look at still frames.",
             *(["- The script was reviewed by the agent that wrote it, because no second agent could be started. That is a weaker review."] if "writer" in rev.get("reviewer", "") else []),
-            *([f"- The layout audit does not read the {style_cfg.get('name', style)} style. Text that runs off the frame stops that style's render. Text that overlaps would only show on the contact sheets."] if style_cfg.get("engine", "canvas") != "canvas" else []),
+            *([f"- {style_cfg.get('unchecked') or 'The layout audit does not read this style.'}"] if style_cfg.get("engine", "canvas") != "canvas" else []),
             "<!-- Add: physics or maths you simplified and are unsure of, numbers you could not trace to the paper. -->", "",
             "## Weakest parts", "",
             "<!-- The two or three places you would improve first, by line number. -->", "",

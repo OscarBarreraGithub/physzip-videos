@@ -29,6 +29,17 @@ script has a file in `videos/NAME/scenes/`. Files load in name order; `00_shared
   around an equation.
 - **On-screen words follow the script's style rules.** The linter reads them too.
 - **Something should move at least every five seconds.**
+- **Show where before how.** Before a mechanism, show which part of the whole picture it belongs to.
+- **Label every arrow, mark and icon, or remove it.**
+- **Spell out an abbreviation on screen the first time it is spoken.** That costs no narration time.
+- **Words that are shown and not spoken need time to be read:** half a second, and three tenths of a
+  second for each word.
+- **Walk through an equation.** Show it whole, hold it for two seconds, then light up one term at a
+  time, starting with the notation the viewer knows and ending with what is new in the paper.
+- **Cover the words and look again.** If the pictures alone no longer tell the story, the scene is
+  only decorated text.
+
+guide/sources.md says where the last six rules come from.
 
 ## Drawing functions (engine/lib.js)
 
@@ -58,5 +69,6 @@ much text at once. Fix every error. A warning that is intended can be listed in 
 
 ## Styles
 
-`"style"` in `video.json` picks the look. The same scene files work in the four canvas styles. The Manim
-style has its own scene file. See styles/README.md.
+`"style"` in `video.json` picks the look. Everything above is for Slate, the default. The Manim, motion
+graphics and whiteboard styles are each written in another project's tool, with their own scene file
+and their own checks. See styles/README.md.

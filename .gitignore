@@ -21,3 +21,7 @@ lessons/mine.md
 contributions/
 # installed for a style
 styles/*/.venv
+# the motion graphics style: the page is a source; what it loads is copied in on every run
+!**/hyperframes/index.html
+**/hyperframes/lib/
+.hyperframes/

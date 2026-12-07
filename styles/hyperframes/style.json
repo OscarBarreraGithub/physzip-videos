@@ -1,0 +1,34 @@
+{
+  "name": "Motion graphics",
+  "summary": "Bold type, flat colour and shapes that move with easing. Written as a web page and rendered by HyperFrames instead of the canvas engine.",
+  "engine": "hyperframes",
+  "status": "Experimental. It has made the one-minute example and no full-length video yet. HyperFrames' own check reads the layout at every sentence in place of the layout audit.",
+  "credit": [
+    {
+      "what": "Rendering, and the check of layout and contrast",
+      "who": "HyperFrames by HeyGen",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "licence": "Apache-2.0"
+    },
+    {
+      "what": "Animation library, loaded from its public CDN",
+      "who": "GSAP by GreenSock",
+      "url": "https://github.com/greensock/GSAP",
+      "licence": "GSAP standard licence, free of charge"
+    },
+    {
+      "what": "Figtree typeface",
+      "who": "Erik Kennedy",
+      "url": "https://fonts.google.com/specimen/Figtree",
+      "licence": "SIL Open Font License 1.1"
+    },
+    {
+      "what": "Equation typesetting",
+      "who": "MathJax",
+      "url": "https://github.com/mathjax/MathJax-src",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "limited": true,
+  "unchecked": "The layout audit does not read the motion graphics style. HyperFrames' own check looked at one moment late in each sentence for text off the frame, text hidden behind something and low contrast. A fault between those moments would only show in the video."
+}

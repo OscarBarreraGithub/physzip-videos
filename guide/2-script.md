@@ -21,12 +21,38 @@ of it.
 
 ## Depth by level
 
-| | level a | level b | level c |
-|---|---|---|---|
-| motivation and introduction | most of the video | a short opening | a few sentences |
-| body of the paper | what was done, in a few beats | section by section | the key steps, in detail |
-| results and conclusions | what came out and why it matters | each result | results and their limits |
-| terms of the subfield | explained before use | used | used |
+| | level g | level a | level b | level c |
+|---|---|---|---|---|
+| motivation and introduction | most of the video | most of the video | a short opening | a few sentences |
+| body of the paper | what was done, in one or two beats | what was done, in a few beats | section by section | the key steps, in detail |
+| results and conclusions | what came out and why it matters | what came out and why it matters | each result | results and their limits |
+| terms of the subfield | replaced by everyday words | explained before use | used | used |
+| equations | none | few, on the picture | as needed | as needed |
+
+## Results and numbers
+
+- Before a result, say what is compared with what, and which direction is better.
+- At most two numbers in a sentence. A third goes on the picture or in the next sentence.
+- Say what a number was measured on, in the same sentence: which sample, which energy, which setting.
+- Keep percent and percentage points apart, and say what a rate or a cost is per.
+
+## For a general audience (level g)
+
+- Open with the paper's own reason for the work, in a form the viewer cares about, inside the first
+  thirty seconds.
+- Replace a technical word with an everyday one. Explaining the word and then using it loses the viewer
+  about as much as never explaining it. Keep the few terms the story cannot do without.
+- Watch for everyday words with a technical sense: theory, uncertainty, error, positive, significant,
+  model. The viewer hears the everyday sense.
+- Round every number, and put a familiar thing beside a very large or very small one. The viewer does
+  no arithmetic.
+- An added comparison has to be true of both things, known to viewers anywhere, and removable without
+  breaking the passage.
+- Say once that this is one paper, and whether it is a preprint or published. Keep what it found apart
+  from what might follow.
+
+`./video lint` lists rare words and long sentences at this level, and `checks/6-general-audience.md`
+is the second reader's check. guide/sources.md says where these rules come from.
 
 ## Format
 
