@@ -5,174 +5,183 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhysZip Videos</title>
 <meta name="description" content="Turn a research paper into a five-minute narrated explainer with your own coding agent, and help improve the instructions for everyone.">
+<script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
 <style>
+  /* The look of phys.zip: Georgia on white, hairline rules, underlined links, plain controls. */
   :root {
-    --bg: #faf8f3; --card: #ffffff; --ink: #1d1b18; --dim: #5d584f; --faint: #8b857a; --line: #e2ddd2;
-    --accent: #1b5e8a; --accent-ink: #ffffff; --warm: #a8421c; --note: #f1ece0; --ok: #2c6e49;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+    --ink: #181a1d; --muted: #545961; --rule: #c5c9cf; --heading: #1c2430; --link: #163e88; --brand: #632938;
+    font-family: Georgia, "Times New Roman", serif; font-size: 112.5%; line-height: 1.45; color: var(--ink); background: #fff;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #121316; --card: #1a1c20; --ink: #ecebe6; --dim: #a9a69e; --faint: #7d7a73; --line: #2c2e33;
-      --accent: #7cc0e8; --accent-ink: #0d1114; --warm: #e8956d; --note: #1e2024; --ok: #7fc79a; }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  main { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-  main:last-of-type { padding-bottom: 80px; }
-  header { max-width: 720px; margin: 0 auto; padding: 72px 20px 8px; }
-  h1 { font: 600 44px/1.1 var(--serif); letter-spacing: -0.01em; margin: 0 0 14px; }
-  h2 { font: 600 28px/1.2 var(--serif); margin: 64px 0 14px; }
-  h3 { font: 600 19px/1.3 var(--sans); margin: 40px 0 8px; display: flex; gap: 12px; align-items: baseline; }
-  h3 .n { font: 600 14px/1 var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; width: 26px; height: 26px; display: inline-grid; place-items: center; flex: none; transform: translateY(-1px); }
-  p { margin: 0 0 14px; }
-  .lede { font-size: 20px; color: var(--dim); margin-bottom: 26px; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  .use { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .use small { display: block; color: var(--faint); font-size: 13px; margin-bottom: 8px; }
-  .use .row { display: flex; gap: 12px; align-items: flex-start; }
-  .use code { font: 14.5px/1.5 var(--mono); flex: 1; overflow-wrap: anywhere; }
-  button, .btn { font: 600 14px/1 var(--sans); padding: 10px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
-  button:hover, .btn:hover { border-color: var(--accent); }
-  button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  button:focus-visible, a:focus-visible, .wheel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .links { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .expect { background: var(--note); border-left: 3px solid var(--warm); border-radius: 0 12px 12px 0; padding: 20px 22px 8px; margin-top: 40px; }
-  .expect h2 { margin: 0 0 10px; font-size: 22px; }
-  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
-  .level { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 15px; line-height: 1.5; }
-  .level b { display: block; font-size: 16px; margin-bottom: 6px; }
-  .level .k { font: 600 13px/1 var(--mono); color: var(--accent); margin-right: 6px; }
-  .level span { color: var(--dim); display: block; margin-top: 8px; }
-  ul.checks { list-style: none; padding: 0; margin: 14px 0; border-top: 1px solid var(--line); }
-  ul.checks li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-  ul.checks b { display: block; }
-  ul.checks span { color: var(--dim); }
-  .wide { width: min(1120px, 100vw); margin-left: 50%; transform: translateX(-50%); padding: 0 20px; }
-  .wheelbar { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 18px auto 10px; padding: 0 20px; font-size: 14px; color: var(--faint); }
-  .wheelbar div { display: flex; gap: 8px; }
-  .wheelbar button { padding: 8px 12px; font-size: 16px; }
-  .wheel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 20px 18px; scrollbar-width: thin; }
-  .style { flex: 0 0 min(440px, 82vw); scroll-snap-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .style video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-  .style .t { padding: 14px 16px 16px; font-size: 14.5px; line-height: 1.5; }
-  .style .t b { font-size: 17px; }
-  .tag { font: 600 11px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 3px 8px; margin-left: 8px; vertical-align: 2px; }
-  .style p { margin: 6px 0 0; color: var(--dim); }
-  .style .credit { color: var(--faint); font-size: 13px; margin-top: 10px; }
-  .style .status { font-size: 13px; color: var(--warm); margin-top: 8px; }
-  .voices { display: grid; gap: 8px; margin: 16px 0; }
-  .voice { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
-  .voice button { width: 40px; height: 40px; border-radius: 50%; padding: 0; flex: none; font-size: 14px; }
-  .voice button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .voice div { font-size: 15px; line-height: 1.4; }
-  .voice small { color: var(--faint); display: block; }
-  .example { margin: 20px 0 0; }
-  .example video { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #000; display: block; }
-  .example figcaption { font-size: 14px; color: var(--faint); margin-top: 8px; }
-  table { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 14px 0; }
-  td { border-top: 1px solid var(--line); padding: 11px 12px 11px 0; vertical-align: top; }
-  td:first-child { font-weight: 600; width: 34%; }
-  tr:last-child td { border-bottom: 1px solid var(--line); }
-  td span { color: var(--dim); }
-  form { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 22px; display: grid; gap: 14px; }
-  label { font-size: 14px; font-weight: 600; display: grid; gap: 6px; }
-  label small { font-weight: 400; color: var(--faint); }
-  select, textarea, input[type=text] { font: 15px/1.5 var(--sans); padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
-  textarea { min-height: 170px; resize: vertical; }
-  .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 15px; }
-  .consent input { margin-top: 5px; }
-  .send { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  #result { font-size: 14.5px; margin: 0; min-height: 1.4em; }
-  #result.ok { color: var(--ok); } #result.bad { color: var(--warm); }
-  footer { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
-  @media (max-width: 680px) { h1 { font-size: 34px; } header { padding-top: 44px; } .levels { grid-template-columns: 1fr; } td:first-child { width: 42%; } }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 5rem; }
+  html.embedded { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  .frame { margin-inline: clamp(.8rem, 2.6vw, 2.5rem); }
+  a { color: var(--link); text-underline-offset: .12em; }
+  a:visited { color: #573c70; }
+  button { cursor: pointer; }
+  input, select, textarea, button { font: inherit; }
+  button, select, input[type="text"], textarea { border: 1px solid #858a90; border-radius: 2px; background-color: #fff; color: var(--ink); padding: .18rem .4rem; max-width: 100%; }
+  button, select { background-color: #f3f4f5; }
+  button:active { background-color: #e3e6e9; }
+  button.primary { background: var(--link); color: #fff; border-color: var(--link); padding: .32rem .72rem; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3, p { margin: 0 0 .65rem; }
+  h1, h2, h3 { line-height: 1.18; }
+  h1, h2 { color: var(--heading); }
+  h1 { font-size: clamp(1.8rem, 4.5vw, 2.35rem); }
+  h2 { font-size: 1.45rem; }
+  h3 { font-size: 1.12rem; margin-top: 1.3rem; }
+  p, li, dd { max-width: 72ch; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
+  main { padding-block: 1.5rem 2rem; }
+  main > section { border-top: 1px solid var(--rule); margin-top: 1.35rem; padding-top: .85rem; }
+  .metadata, .field small { font-size: .91rem; color: var(--muted); }
+  .notice { color: #6d470b; }
+
+  .masthead { color: var(--heading); background: #f6f7f8; border-top: 3px solid var(--brand); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }
+  .embedded .masthead { display: none; }
+  .masthead a, .masthead a:visited { color: inherit; }
+  .navrow, .navrow nav { display: flex; flex-wrap: wrap; align-items: center; }
+  .navrow { padding-block: .65rem; gap: .25rem 1.75rem; }
+  .navrow nav { gap: .25rem .9rem; }
+  .navrow nav a[aria-current="page"] { font-weight: bold; }
+  .wordmark, .wordmark:visited { color: var(--brand); font-size: 1.7rem; font-weight: bold; letter-spacing: -.045em; line-height: 1; text-decoration: none; }
+  .account { margin-left: auto; }
+
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; }
+  blockquote { max-width: 90ch; margin: .5rem 0; padding: .55rem .75rem; border-inline-start: 2px solid var(--rule); background: #f5f6f8; }
+  blockquote p { margin: 0; }
+  .expect { margin-top: 1.1rem; border-inline-start: 2px solid var(--brand); padding-inline-start: .85rem; }
+  .expect p:last-child { margin-bottom: 0; }
+
+  .pairs { margin: .6rem 0 1rem; }
+  .pairs > div { margin-block: .45rem; }
+  .pairs dt { font-weight: bold; }
+  .pairs dd { margin: 0; }
+  ol.checks { padding-inline-start: 2.5rem; margin-block: .5rem 1rem; }
+  ol.checks li { margin-block: .3rem; }
+
+  .wheelbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .65rem; margin-top: .9rem; }
+  .wheel { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; border-block: 1px solid var(--rule); padding-block: .85rem; margin-block: .5rem 1rem; }
+  .style { flex: 0 0 min(24rem, 84vw); scroll-snap-align: start; margin: 0; }
+  .style video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; outline: 1px solid var(--rule); }
+  .style figcaption { padding-top: .5rem; }
+  .style p { margin: .15rem 0 0; }
+  .voices { list-style: none; padding: 0; margin: .5rem 0 1rem; max-width: 50rem; border-top: 1px solid var(--rule); }
+  .voices li { display: flex; gap: .85rem; align-items: baseline; padding-block: .5rem .55rem; border-bottom: 1px solid var(--rule); max-width: none; }
+  .voices button { flex: none; min-width: 3.5rem; }
+  .voices button[aria-pressed="true"] { font-weight: bold; border: 2px solid var(--ink); padding: calc(.18rem - 1px) calc(.4rem - 1px); }
+  .example { margin: 1rem 0 0; }
+  .example video { display: block; width: min(100%, 36rem); aspect-ratio: 16 / 9; background: #111; border: 0; }
+  .example figcaption { margin-top: .4rem; max-width: 72ch; }
+
+  .field { display: grid; gap: .2rem; margin: .75rem 0; }
+  .field input, .field select { width: min(100%, 34rem); }
+  .field textarea { width: min(100%, 44rem); min-height: 7rem; resize: vertical; }
+  .field small { display: block; max-width: 40rem; }
+  .check { display: block; margin: .55rem 0; }
+  .check input { margin-inline: 0 .4rem; }
+  .action-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .65rem; }
+  .feedback { margin: .45rem 0; }
+  .feedback:empty { display: none; }
+  .feedback.error { color: #8b2727; }
+  footer { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: .85rem; }
+  footer p { max-width: 55rem; }
+
+  @media (min-width: 42em) { .pairs > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem; } }
+  @media (max-width: 42rem) { .navrow { gap: .3rem 1rem; } .account { font-size: .92rem; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>PhysZip Videos</h1>
-  <p class="lede">A research paper goes in. A five-minute narrated explainer comes out, made by your own coding agent from a shared set of instructions that everyone can improve.</p>
-  <div class="use">
-    <small>Paste this into Claude Code or another coding agent, with the paper you want</small>
-    <div class="row"><code id="prompt">Use https://github.com/{{GITHUB}} to make a video about arXiv:____</code><button id="copy" type="button">Copy</button></div>
+<header class="masthead">
+  <div class="frame navrow">
+    <a class="wordmark" href="https://phys.zip/" aria-label="PhysZip home">phys.zip</a>
+    <nav aria-label="Main navigation"><a href="https://phys.zip/catalog">Catalog</a><a href="#main" aria-current="page">Videos</a></nav>
+    <a class="account" href="https://github.com/{{GITHUB}}">GitHub</a>
   </div>
-  <div class="links"><a class="btn primary" href="https://github.com/{{GITHUB}}">The repository on GitHub</a><a class="btn" href="#contribute">Contribute</a></div>
 </header>
-<main>
+<main id="main" class="frame">
 
-<section class="expect">
-  <h2>What to expect</h2>
-  <p>A video made in one pass will be informative. It may not be entertaining, and it will likely miss what makes the result interesting, as distinct from what the result is. Expect to go back and forth with the agent before you have something you would show to other people.</p>
-  <p>That back and forth is what this project is for. When you tell the agent what is good and what is bad, it writes that down and uses it on your next video. If you agree, it shares what it wrote down, and everyone's agent starts from it. The aim is a shared skill for making explainer videos that gets better each time someone uses it and says what went wrong.</p>
+<h1>PhysZip Videos</h1>
+<p>This repository lets your coding agent turn a research paper into a five-minute narrated video.</p>
+<div class="prompt-actions"><span>Paste this prompt into Claude Code or another agent.</span><button id="copy" type="button">Copy prompt</button></div>
+<blockquote><p id="prompt">Use https://github.com/{{GITHUB}} to make a video about arXiv:____</p></blockquote>
+<p class="metadata"><a href="https://github.com/{{GITHUB}}">The repository on GitHub</a> &middot; <a href="#contribute">Contribute</a></p>
+
+<div class="expect">
+  <p>A video made in one pass is informative. It may not be entertaining, and it will likely miss what makes the result interesting, as distinct from what the result is. Expect to go back and forth with the agent.</p>
+  <p>As you do, the agent writes down what made the video better or worse and uses it on your next one. If you agree, those notes are shared, and everyone's agent starts from what all of us have learned.</p>
+</div>
+
+<section>
+<h2>How a video is made</h2>
+
+<h3>1. Who the video is for</h3>
+<p>The agent asks before it writes anything.</p>
+<dl class="pairs">{{LEVELS}}</dl>
+<p>Or tell the agent who you are. It looks up your position and your published work and tailors level b to you.</p>
+
+<h3>2. The script</h3>
+<p>The script is finished and checked before any audio or animation is made. It follows the paper, which already has an order, a motivation and a presentation, and the agent does not invent a story of its own. Level a draws mostly on the motivation, introduction and conclusions. Level b gives a short motivation and then the rest of the paper. Level c goes through the paper itself.</p>
+<p>A second agent, which has seen only the paper and the script, then answers these checks. The script goes back to the writer until each one passes.</p>
+<ol class="checks">{{CHECKS}}</ol>
+<p>You can <a href="https://github.com/{{GITHUB}}/blob/main/checks/README.md">add a check</a>, which is one short text file, or change the <a href="https://github.com/{{GITHUB}}/blob/main/guide/philosophy.md">philosophy of how the videos are made</a>.</p>
+
+<h3>3. Pictures and voice</h3>
+<p>There are {{NSTYLES}} animation styles, and {{DEFAULTSTYLE}} is the default. Each one credits the work it builds on, and the agent installs whatever a style needs, so you never leave this repository. You can <a href="https://github.com/{{GITHUB}}/blob/main/styles/README.md">add a style</a>.</p>
+<div class="wheelbar"><span class="metadata">Each clip shows the same three seconds.</span><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+<div class="wheel" id="wheel" tabindex="0" aria-label="Animation styles">{{STYLES}}</div>
+<p>There are {{NVOICES}} voices, and all of them run on your own computer. Two recognisers listen to every sentence, one for the words and one for the pronunciation of each technical term. You can <a href="https://github.com/{{GITHUB}}/blob/main/voices/README.md">add a voice</a>.</p>
+<ul class="voices">{{VOICES}}</ul>
+{{EXAMPLE}}
 </section>
 
-<h2>How a video is made</h2>
-<p>The agent has to work out what makes a paper a good five-minute video. It does this in three steps, and it shows its work at each one.</p>
-
-<h3><span class="n">1</span>Who the video is for</h3>
-<p>The same paper makes a different video for different viewers. The agent asks once, before it writes anything.</p>
-<div class="levels">{{LEVELS}}</div>
-<p>You can also tell the agent who you are. It looks up your position and your published work, and writes the middle level for you: it skips what your own papers show you know, and builds what you have not worked on.</p>
-
-<h3><span class="n">2</span>The script, before anything else</h3>
-<p>The whole script is written and checked before any audio or animation exists. It follows the paper. The authors already worked out the order, the motivation and the presentation, and the agent uses those and does not invent a story of its own. How far into the paper it goes depends on the level: mostly the motivation, introduction and conclusions for the first, the whole paper after a short motivation for the second, and the paper's own mechanics for the third.</p>
-<p>Then a second agent is started. It has seen only the paper and the script, so it reads as a viewer would. It answers these checks, and the script goes back to the writer until each one passes.</p>
-<ul class="checks">{{CHECKS}}</ul>
-<p>This list, and the short statement of <a href="https://github.com/{{GITHUB}}/blob/main/guide/philosophy.md">how the videos are made</a>, are the parts of the project that are easiest to add to. A check is one short text file.</p>
-
-<h3><span class="n">3</span>Pictures and voice</h3>
-<p>There are {{NSTYLES}} animation styles. {{DEFAULTSTYLE}} is the default. Several of them are built on other people's work, which each card names. When you ask for a style, the agent installs what it needs, so this one repository is all you use. You can add a style of your own.</p>
-</main>
-<div class="wheelbar"><span>Each clip shows the same three seconds of the example</span><div><button type="button" id="prev" aria-label="Previous style">&larr;</button><button type="button" id="next" aria-label="Next style">&rarr;</button></div></div>
-<div class="wide"><div class="wheel" id="wheel" tabindex="0" aria-label="Animation styles">{{STYLES}}</div></div>
-<main>
-<p style="margin-top:26px">There are {{NVOICES}} voices to start with, and they all run on your own computer. An agent cannot hear, so two recognisers listen to every sentence of the narration: one checks the words, and one checks the sounds of each technical term against a pronouncing dictionary.</p>
-<div class="voices">{{VOICES}}</div>
-{{EXAMPLE}}
-
+<section>
 <h2>If you wrote the paper</h2>
-<p>Tell the agent the paper is yours. You know why the work was done, what surprised you and what readers get wrong, and none of that is written in the paper. So the agent asks you a few questions about what you want the video to do, drafts a one-page outline from the paper's own order, and changes it with you until it is right. The script is written after that, and you see it before any audio is made.</p>
-<p>At the end you have a paper, a script, and a record of how one became the other: what was kept, what was cut, and what you changed and why. If you share that record, other people can see how a paper was boiled down into a video. With enough of them side by side, the common decisions show, and the instructions improve from that direction as well.</p>
+<p>Tell the agent the paper is yours. You know the motivation, and much of it is not in the paper. The agent asks what you want the video to do, drafts a high-level outline from the paper's order, and edits the outline and then the script with you.</p>
+<p>You end with a paper, a script, and a record of how one became the other. If you share that record, others can see how a paper was boiled down into a video. With enough of them, common choices show, and the instructions improve from that side as well.</p>
+</section>
 
-<h2 id="contribute">Make it better for everyone</h2>
-<p>When a video comes out badly and you work out why, that is worth more to the next person than to you. These are the things you can add.</p>
-<table>
-  <tr><td>A lesson</td><td>What made a video bad or good, and the rule you would add. <span>Your agent collects these as you give it feedback.</span></td></tr>
-  <tr><td>A check</td><td>A question for the second reader to answer about every script.</td></tr>
-  <tr><td>A paper and its script</td><td>The notes, outline, script, review and feedback log of a video you made. <span>It names the paper. It does not include the paper's text or your video.</span></td></tr>
-  <tr><td>A style or a voice</td><td>A folder or an entry in the repository, with credit to where it came from.</td></tr>
-</table>
-<p><b>Nothing is sent without your yes.</b> Your agent prepares a contribution as a file, shows you exactly what is in it, and asks. It sends only after you agree, and it asks each time.</p>
-<p>There are two places to send it. A <a href="https://github.com/{{GITHUB}}/issues/new/choose">GitHub issue</a> is public, and anyone can reply. Or it can go privately to PhysZip, where we read it and publish what is useful. You can do either from here, without an agent.</p>
+<section id="contribute">
+<h2>Contribute</h2>
+<dl class="pairs">
+  <div><dt>A lesson</dt><dd>What made a video good or bad. Your agent collects these as you give it feedback.</dd></div>
+  <div><dt>A check</dt><dd>A question the second reader answers about every script.</dd></div>
+  <div><dt>A paper and its script</dt><dd>The notes, outline, script, review and feedback log of a video you made. It names the paper and leaves out its text and your video.</dd></div>
+  <div><dt>A style or a voice</dt><dd>A folder or an entry in the repository, with credit to its source.</dd></div>
+</dl>
+<p><b>Nothing is sent without your yes.</b> The agent prepares the contribution as a file, shows you what is in it, and asks each time.</p>
+<p>It can go to a public <a href="https://github.com/{{GITHUB}}/issues/new/choose">GitHub issue</a>, or privately to PhysZip, where we read it and publish what is useful. You can also send one from here.</p>
 
 <form id="form">
-  <label>What is it
+  <label class="field">What is it
     <select id="kind"><option value="lesson">A lesson from making a video</option><option value="pair">A paper and its script</option><option value="changes">A check, or a change to the instructions</option><option value="other">Something else</option></select>
   </label>
-  <label>Title <input type="text" id="title" maxlength="120" placeholder="The script explained a term two lines after using it"></label>
-  <label>The contribution <small>Write it here, or paste the file your agent prepared with ./video contribute.</small>
+  <label class="field">Title <input type="text" id="title" maxlength="120" placeholder="The script explained a term two lines after using it"></label>
+  <label class="field">The contribution <small>Write it here, or paste the file your agent prepared with ./video contribute.</small>
     <textarea id="body" placeholder="What happened, and what an agent should do next time."></textarea>
   </label>
-  <label>Contact <small>Optional. Only if you would like credit or a reply.</small> <input type="text" id="contact" maxlength="120"></label>
-  <label class="consent"><input type="checkbox" id="consent"> <span>I have read what is written above and I agree to share it.</span></label>
-  <div class="send"><button type="button" class="primary" id="private">Send privately to PhysZip</button><button type="button" id="public">Open as a public GitHub issue</button></div>
-  <p id="result" role="status"></p>
+  <label class="field">Contact <small>Optional, for credit or a reply.</small> <input type="text" id="contact" maxlength="120"></label>
+  <label class="check"><input type="checkbox" id="consent">I have read what is written above and I agree to share it.</label>
+  <div class="action-row"><button type="button" class="primary" id="private">Send privately to PhysZip</button><button type="button" id="public">Open as a public GitHub issue</button></div>
+  <p id="result" class="feedback" role="status"></p>
 </form>
-</main>
+</section>
+
 <footer>
-  <p>{{CREDITS}}</p>
-  <p>The code and text of the project are under the MIT licence. <a href="https://github.com/{{GITHUB}}">github.com/{{GITHUB}}</a></p>
+  <p class="metadata">{{CREDITS}}</p>
+  <p class="metadata">The code and text of the project are under the MIT licence. <a href="https://github.com/{{GITHUB}}">github.com/{{GITHUB}}</a></p>
 </footer>
+</main>
 <script>
 (() => {
   const GITHUB = "{{GITHUB}}", SUBMIT = "{{PHYSZIP}}", $ = id => document.getElementById(id);
-  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("prompt").textContent); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy", 1600); } catch (e) {} };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("prompt").textContent); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy prompt", 1600); } catch (e) {} };
 
-  // the wheel: arrows move one card; a clip plays only while its card is in view
-  const wheel = $("wheel"), step = () => (wheel.querySelector(".style").offsetWidth + 16);
+  // the wheel: the buttons move one style; a clip plays only while it is in view
+  const wheel = $("wheel"), step = () => (wheel.querySelector(".style").offsetWidth + parseFloat(getComputedStyle(wheel).columnGap || 0));
   $("prev").onclick = () => wheel.scrollBy({ left: -step(), behavior: "smooth" });
   $("next").onclick = () => wheel.scrollBy({ left: step(), behavior: "smooth" });
   wheel.addEventListener("keydown", e => { if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("prev").click(); });
@@ -186,15 +195,15 @@
 
   // voices: one plays at a time
   const player = new Audio(); let on = null;
-  const stop = () => { if (on) { on.setAttribute("aria-pressed", "false"); on.textContent = "▶"; on = null; } };
+  const stop = () => { if (on) { on.setAttribute("aria-pressed", "false"); on.textContent = "Play"; on = null; } };
   player.onended = stop;
-  document.querySelectorAll(".voice button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".voices button").forEach(b => b.onclick = () => {
     const same = on === b; player.pause(); stop(); if (same) return;
-    player.src = b.dataset.src; player.play().catch(() => {}); on = b; b.setAttribute("aria-pressed", "true"); b.textContent = "■";
+    player.src = b.dataset.src; player.play().catch(() => {}); on = b; b.setAttribute("aria-pressed", "true"); b.textContent = "Stop";
   });
 
   // the form: nothing is sent until a button is pressed with the box ticked
-  const say = (cls, msg) => { $("result").className = cls; $("result").textContent = msg; };
+  const say = (cls, msg) => { $("result").className = "feedback" + (cls === "bad" ? " error" : ""); $("result").textContent = msg; };
   const read = () => {
     const d = { kind: $("kind").value, title: $("title").value.trim(), body: $("body").value.trim(), contact: $("contact").value.trim(), consent: $("consent").checked, via: "form" };
     if (!d.title || !d.body) { say("bad", "Give it a title and write the contribution first."); return null; }

@@ -31,12 +31,12 @@ def uri(path, mime):
 def main():
     cfg = json.loads((ROOT / "contribute.json").read_text())
     levels = json.loads((ROOT / "guide" / "levels.json").read_text())
-    lv = "".join(f'<div class="level"><b><span class="k">{k}</span>{e(v["name"])}</b>{e(v["viewer"])} <span>{e(v["script"])}</span></div>' for k, v in levels.items())
+    lv = "".join(f'<div><dt><code>{k}</code>&ensp;{e(v["name"])}</dt><dd>{e(v["viewer"])} <span class="metadata">{e(v["wants"])}</span></dd></div>' for k, v in levels.items())
     cks = ""
     for cid, title, text in review.checks(None):
         m = re.search(r"Pass when (.+?)\s*$", text.strip(), re.S)
         line = re.sub(r"\s+", " ", m.group(1)) if m else ""
-        cks += f"<li><b>{e(title)}</b><span>{e(line[:1].upper() + line[1:])}</span></li>"
+        cks += f"<li><b>{e(title)}.</b> {e(line[:1].upper() + line[1:])}</li>"
     sts, names = "", []
     all_styles = styles_mod.all_styles()
     for i, s in enumerate(all_styles):
@@ -46,10 +46,12 @@ def main():
             continue
         names.append(s["name"])
         credit = "; ".join(f'{e(c["what"])}: ' + (f'<a href="{e(c["url"])}">{e(c["who"])}</a>' if c.get("url") else e(c["who"])) for c in s.get("credit", []))
-        limited = s.get("limited") and s.get("status")
-        sts += (f'<article class="style"><video muted loop playsinline preload="auto" src="{uri(clip, "video/mp4")}" aria-label="{e(s["name"])} style, three second clip"></video>'
-                f'<div class="t"><b>{e(s["name"])}</b>' + ('<span class="tag">default</span>' if i == 0 else "") + f'<p>{e(s["summary"])}</p>'
-                + (f'<div class="status">{e(s["status"])}</div>' if limited else "") + f'<div class="credit">{credit}</div></div></article>')
+        # the page marks the default itself, and shows only the first sentence of a limited style's status
+        summary = s["summary"].replace(" The default.", "")
+        status = " ".join(re.split(r"(?<=\.)\s+", s.get("status", ""))[:1]) if s.get("limited") else ""
+        sts += (f'<figure class="style"><video muted loop playsinline preload="auto" src="{uri(clip, "video/mp4")}" aria-label="{e(s["name"])} style, three second clip"></video>'
+                f'<figcaption><b>{e(s["name"])}</b>' + (' <span class="metadata">the default</span>' if i == 0 else "") + f'<p>{e(summary)}</p>'
+                + (f'<p class="notice">{e(status)}</p>' if status else "") + f'<p class="metadata">{credit}</p></figcaption></figure>')
     book = json.loads((ROOT / "voices" / "voices.json").read_text())
     vs = ""
     for v in book["voices"]:
@@ -57,9 +59,9 @@ def main():
         if not clip.exists() or not v.get("checked"):
             print(f"skipping voice {v['id']}: no checked clip (./video voices {v['id']})")
             continue
-        vs += (f'<div class="voice"><button type="button" aria-pressed="false" aria-label="Play the {e(v["name"])} voice" data-src="{uri(clip, "audio/mpeg")}">&#9654;</button>'
-               f'<div><b>{e(v["name"])}</b>' + ('<span class="tag">default</span>' if v["id"] == book.get("default") else "") +
-               f' &nbsp;{e(v["about"])}<small><code>{e(v["voice"])}</code> &middot; <a href="{e(v["url"])}">{e(v["model"])}</a> by {e(v["by"])}, {e(v["licence"])}</small></div></div>')
+        vs += (f'<li class="voice"><button type="button" aria-pressed="false" aria-label="Play the {e(v["name"])} voice" data-src="{uri(clip, "audio/mpeg")}">Play</button>'
+               f'<div><b>{e(v["name"])}</b>' + (' <span class="metadata">the default</span>' if v["id"] == book.get("default") else "") + f'&ensp;{e(v["about"].replace(" The default.", ""))} '
+               f'<span class="metadata"><code>{e(v["voice"])}</code> &middot; <a href="{e(v["url"])}">{e(v["model"])}</a> by {e(v["by"])}, {e(v["licence"])}</span></div></li>')
     example = ""
     mp4 = ROOT / "examples" / "pendulum" / "out" / "pendulum.mp4"
     if mp4.exists():
@@ -70,8 +72,7 @@ def main():
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=960:540", "-q:v", "5", str(poster)], check=True)
             dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True).stdout or 0)
             example = (f'<figure class="example"><video controls preload="metadata" poster="{uri(poster, "image/jpeg")}" src="{uri(small, "video/mp4")}"></video>'
-                       f'<figcaption>The {round(dur)}-second example the repository builds to test itself, in the default style and voice. '
-                       'Its script went through three rounds with the second reader, who found nine things to fix in the first.</figcaption></figure>')
+                       f'<figcaption class="metadata">A {int(dur)}-second example in the default style and voice.</figcaption></figure>')
     credits = ("The animation styles and voices build on other people's work: Manim by Grant Sanderson (3Blue1Brown) and the Manim Community, rough.js and the Excalidraw look, "
                "MathJax, Typst, Phonon by Gradium, Kokoro by hexgrad, faster-whisper, the wav2vec2 phoneme models from Facebook AI, eSpeak NG, "
                "and the Newsreader, Figtree, Caveat and JetBrains Mono typefaces. Each style and voice names its sources and their licences.")
